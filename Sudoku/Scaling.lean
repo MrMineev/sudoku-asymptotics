@@ -110,21 +110,31 @@ structure Scaled (z : Cell m → ℂ) (δ : ℝ) (a b : Fin m → ℂ) : Prop wh
   cols : ∀ j, ∑ i, (rescale z a b (i,j) - 1) = 0
 
 open Scaling in
-theorem scale_lines (hm : 0 < m) (hd : 0 ≤ δ) (hs : δ ≤ 1 / 100)
-    (hz : LineBound (z - 1) δ) : ∃ a b, Scaled z δ a b := by
+theorem scale_lines_normalized (hm : 0 < m) (hd : 0 ≤ δ) (hs : δ ≤ 1 / 100)
+    (hz : LineBound (z - 1) δ) : ∃ a b, Scaled z δ a b ∧ ∑ j, (b j - 1) = 0 := by
   obtain ⟨p, hp, he⟩ := exists_step_fixed hm hd hs hz
   have h := correct_sums hm (remainder z p)
   unfold step at he
   rw [he] at h
   have cancel (x y w : ℂ) : x - 1 - y - w + y + w = x - 1 := by ring
   simp only [remainder, cancel] at h
-  refine ⟨fun i ↦ 1 + p.1 i, fun j ↦ 1 + p.2 j, ?_, ?_, h.1, h.2⟩
+  refine ⟨fun i ↦ 1 + p.1 i, fun j ↦ 1 + p.2 j, ⟨?_, ?_, h.1, h.2⟩, ?_⟩
   · intro i
     rw [add_sub_cancel_left]
     exact (norm_le_pi_norm p.1 i).trans ((norm_fst_le p).trans hp)
   · intro j
     rw [add_sub_cancel_left]
     exact (norm_le_pi_norm p.2 j).trans ((norm_snd_le p).trans hp)
+  · simp only [add_sub_cancel_left]
+    rw [← he]
+    simp only [correct, sum_sub_distrib, sum_const, card_univ, Fintype.card_fin,
+      nsmul_eq_mul, avg, mul_div_cancel₀ _ (Nat.cast_ne_zero.mpr hm.ne' : (m : ℂ) ≠ 0),
+      sub_self]
+
+theorem scale_lines (hm : 0 < m) (hd : 0 ≤ δ) (hs : δ ≤ 1 / 100)
+    (hz : LineBound (z - 1) δ) : ∃ a b, Scaled z δ a b := by
+  obtain ⟨a, b, h, _⟩ := scale_lines_normalized hm hd hs hz
+  exact ⟨a, b, h⟩
 
 namespace Scaled
 variable {a b : Fin m → ℂ}

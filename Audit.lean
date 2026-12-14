@@ -20,6 +20,10 @@ run_cmd do
       ``Sudoku.response_bound, ``Sudoku.regular_pair, ``Sudoku.ratioResponse_bound,
       ``Sudoku.ratio_deriv, ``Sudoku.exceptional_slope, ``Sudoku.logChange_deriv,
       ``Sudoku.ratio_eq_exp, ``Sudoku.exceptional_log, ``Sudoku.exceptional_ratio,
+      ``Sudoku.Mild.local_change, ``Sudoku.Mean.local_minor, ``Sudoku.Mean.column,
+      ``Sudoku.Mean.variation_bound, ``Sudoku.Mean.permanent_bound,
+      ``Sudoku.scale_lines_normalized, ``Sudoku.Scaling.energy, ``Sudoku.Scaling.product_cost,
+      ``Sudoku.Scaling.scaled_squares, ``Sudoku.phase_estimate, ``Sudoku.intermediate_bound,
       ``Sudoku.balance_inversion, ``Sudoku.band_iff_fourier, ``Sudoku.permanent_ratio,
       ``Sudoku.permanent_ne_zero, ``Sudoku.column_flatness, ``Sudoku.row_flatness,
       ``Sudoku.exchange_column, ``Sudoku.exchange_row, ``Sudoku.normalized_minor] do

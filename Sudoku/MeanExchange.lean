@@ -118,6 +118,33 @@ theorem Mild.sibling_bound {A : Square ℂ (n + 1)} (ha : Mild A w L 0)
       3 * L * envelope w A := by
   simpa using sibling ha hw le_rfl (exchange hw n) j i
 
+theorem Mild.local_change {A B : Square ℂ n} (ha : Mild A w 3 3)
+    (hw : 0 < w) (j : Fin n) (h : ∀ r c, c ≠ j → A r c = B r c) :
+    w * ‖B.permanent - A.permanent‖ ≤
+      (‖∑ i, (B i j - A i j)‖ + 18 / w * ∑ i, ‖B i j - A i j‖) * envelope w A := by
+  cases n with
+  | zero => exact Fin.elim0 j
+  | succ n =>
+    let f (i) := B i j - A i j
+    let p (i) := (Sudoku.minor A i j).permanent
+    have hp : w * ‖p 0‖ ≤ envelope w A :=
+      (mul_le_mul_of_nonneg_left (norm_le_envelope _ _) hw.le).trans (envelope_minor _ _ _ _)
+    have he : B.permanent - A.permanent =
+        (∑ i, f i) * p 0 + ∑ i, f i * (p i - p 0) := by
+      rw [expand_change h, expand_column A j]
+      simp only [p, f, mul_sub, sub_mul, sum_sub_distrib, sum_mul]
+      ring
+    have hs (i) : w * ‖p i - p 0‖ ≤ 18 / w * envelope w A := by
+      rw [div_mul_eq_mul_div, le_div_iff₀ hw]
+      linarith only [show w ^ 2 * ‖p i - p 0‖ ≤ 3 * (3 + 3) * envelope w A from
+        sibling ha hw (by norm_num) (exchange hw n) j i]
+    have ht := weighted_sum (f := f) (g := fun i ↦ p i - p 0) hw.le hs
+    rw [he]
+    apply (mul_le_mul_of_nonneg_left (norm_add_le _ _) hw.le).trans
+    rw [norm_mul, mul_add, mul_left_comm]
+    exact (add_le_add (mul_le_mul_of_nonneg_left hp (norm_nonneg _)) ht).trans_eq
+      (by unfold f; ring)
+
 theorem mean_minor_error {A : Square ℂ (n + 1)} (ha : Mild A w L 0)
     (hn : ((n + 1 : ℕ) : ℝ) = 128 * w) (i j : Fin (n + 1)) :
     ((n + 1 : ℕ) : ℝ) *

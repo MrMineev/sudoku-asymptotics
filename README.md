@@ -100,6 +100,31 @@ and column sums of the perturbation. Each deletion increases it by at
 most $\delta$. These uniform bounds do not yet give the finer estimates
 in terms of individual entries and the Frobenius norm needed in the draft.
 
+## Intermediate Fourier region
+
+For a centred perturbation $E$ with absolute line means at most $1/4096$
+and entries of modulus at most three, [MeanFrobenius](Sudoku/MeanFrobenius.lean)
+proves
+
+$$|\operatorname{per}(J+E)|\le m!\exp(75530240\|E\|_F^2/m^2).$$
+
+[MeanVariation](Sudoku/MeanVariation.lean) bounds each column derivative
+by choosing a reference minor of minimum local cost in that column.
+This avoids a uniform entrywise loss when only a few cells are large.
+
+For unit phases $z$ put $A=\sum_c(1-\Re z_c)$, and let $A_\ell$ be the
+same sum over a row or column. Write $R=\sum_\ell|\sum_{c\in\ell}(z_c-1)|^2$.
+[ScaleEnergy](Sudoku/ScaleEnergy.lean) controls the squared scaling
+increments by $2R/m^2$. [PhaseEstimate](Sudoku/PhaseEstimate.lean) then gives
+
+$$|\operatorname{per}(z)/m!|^{m^2}\le\exp(-mA+302120960A+2416967688R)$$
+
+when the absolute line means of $z-1$ are at most $1/45056$.
+With means at most $10^{-10}$ and all imaginary line sums bounded by
+$s\ge1$, [BadLines](Sudoku/BadLines.lean) replaces the last term of the
+exponent by $4\cdot10^{11}ms^2+(m/4)\sum_{\ell:A_\ell\ge9}A_\ell$.
+These are pointwise bounds; summation over the mesh remains separate.
+
 ## Remaining proof obligations
 
 [`Sudoku.statement_of_graphs`](Sudoku/GraphSum.lean) takes two explicit
