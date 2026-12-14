@@ -18,6 +18,7 @@ public import Sudoku.FullRadial
 public import Sudoku.SparseCumulants
 public import Sudoku.PermanentJets
 public import Sudoku.LastThree
+public import Sudoku.WordEstimate
 public import Sudoku.GraphSum
 public import Sudoku.Fourier
 public import Sudoku.Submatrices
