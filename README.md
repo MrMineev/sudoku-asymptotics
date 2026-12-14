@@ -220,8 +220,8 @@ relative errors. Suppose $G_S$ is a proposed analytic log approximation after
 averaging the cells in $S$. If each new cell changes the exponent by at most
 $1/16$ from its centre on the support and averaging $e^{G_S}$ gives
 $e^{G_{S\cup\{j\}}}$ to relative error $\epsilon$, then the cumulative relative
-error is at most $(1+\epsilon)^{|S|}-1$. This is a general lemma: constructing
-and evaluating such approximations for the permanent ratio remains open.
+error is at most $(1+\epsilon)^{|S|}-1$. The application to the permanent
+ratio below uses the first three conditional cumulants.
 
 [FrozenSum](Sudoku/FrozenSum.lean) expands the raw average exactly by the
 set of exceptional cells. [FrozenRatio](Sudoku/FrozenRatio.lean) shows that
