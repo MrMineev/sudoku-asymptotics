@@ -132,7 +132,17 @@ then shows its imaginary line sums are at most one in modulus.
 arbitrary unit phases. For $q\ge16m^2$ and $6(\delta+16/q)\le10^{-20}$,
 the sum of absolute values on the part admitting line means at most
 $\delta$ is bounded by $q^{2m}$ times the sum on the balanced region.
-The latter sum and the part without a close gauge still need estimates.
+
+[TiltSum](Sudoku/TiltSum.lean) bounds the **unnormalized** balanced sum
+with at least $K$ cells satisfying $|z_c-1|\ge\rho\ge0$ by
+
+$$4^m\exp(4\cdot10^{11}m-Kt)
+\left[\max\{I(m-302120960),e^{-1}I(m/5)\}+e^{-t}I(m/5)\right]^{m^2},$$
+
+where $t=m\rho^2/128$ and $I(r)=\sum_{j=0}^{q-1}\exp(-r(1-\Re\zeta^j))$.
+The proof applies for $m\ge 2\cdot10^{10}$. It sums over bad lines
+but uses an exponential tilt instead of listing outlier locations.
+The scalar sums and the part without a close gauge still need estimates.
 
 ## Remaining proof obligations
 

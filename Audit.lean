@@ -26,6 +26,9 @@ run_cmd do
       ``Sudoku.Scaling.scaled_squares, ``Sudoku.phase_estimate, ``Sudoku.intermediate_bound,
       ``Sudoku.phase_shift, ``Sudoku.mesh_near, ``Sudoku.mesh_im, ``Sudoku.Mesh.balance,
       ``Sudoku.Mesh.cover, ``Sudoku.Mesh.invariant, ``Sudoku.Mesh.cover_sum,
+      ``Sudoku.Mesh.charge_identity, ``Sudoku.Mesh.charge, ``Sudoku.Mesh.tilted,
+      ``Sudoku.Mesh.cell_bound, ``Sudoku.Mesh.cell_sum, ``Sudoku.Mesh.weight_sum,
+      ``Sudoku.Mesh.balanced_sum, ``Sudoku.Mesh.close_sum,
       ``Sudoku.balance_inversion, ``Sudoku.band_iff_fourier, ``Sudoku.permanent_ratio,
       ``Sudoku.permanent_ne_zero, ``Sudoku.column_flatness, ``Sudoku.row_flatness,
       ``Sudoku.exchange_column, ``Sudoku.exchange_row, ``Sudoku.normalized_minor] do
