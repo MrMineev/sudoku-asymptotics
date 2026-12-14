@@ -16,6 +16,10 @@ run_cmd do
       ``Sudoku.envelope_change, ``Sudoku.factorial_le_envelope, ``Sudoku.Budget.attain,
       ``Sudoku.permanent_ne_zero_of_means, ``Sudoku.column_change_of_means,
       ``Sudoku.LineBound.block, ``Sudoku.exceptions_nonzero, ``Sudoku.mean_comparison,
+      ``Sudoku.envelope_transpose, ``Sudoku.mean_minor_error, ``Sudoku.permanent_derivative,
+      ``Sudoku.response_bound, ``Sudoku.regular_pair, ``Sudoku.ratioResponse_bound,
+      ``Sudoku.ratio_deriv, ``Sudoku.exceptional_slope, ``Sudoku.logChange_deriv,
+      ``Sudoku.ratio_eq_exp, ``Sudoku.exceptional_log, ``Sudoku.exceptional_ratio,
       ``Sudoku.balance_inversion, ``Sudoku.band_iff_fourier, ``Sudoku.permanent_ratio,
       ``Sudoku.permanent_ne_zero, ``Sudoku.column_flatness, ``Sudoku.row_flatness,
       ``Sudoku.exchange_column, ``Sudoku.exchange_row, ``Sudoku.normalized_minor] do

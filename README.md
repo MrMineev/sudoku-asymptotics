@@ -43,6 +43,7 @@ independent uniform boxes. It does not use $S(m)$.
 | [Scaling](Sudoku/Scaling.lean) | Complex row and column scaling by contraction when every line has mean absolute deviation from one at most $1/100$, including sparse exceptions |
 | [Central](Sudoku/Central.lean) | A rescaling-invariant region containing the $1/220$ neighbourhood of all ones, on which both permanents are nonzero |
 | [Exceptions](Sudoku/Exceptions.lean) | Both permanents stay nonzero with exceptional entries when each absolute line mean is small |
+| [ExceptionalPath](Sudoku/ExceptionalPath.lean) | The continued logarithm of the comparison ratio changes by at most a constant per exceptional entry |
 | [Kernel](Sudoku/Kernel.lean) | Symmetric stochastic transition from row words to column words |
 | [Diagrams](Sudoku/Diagrams.lean) | Expansion of $Q$ over subsets of band–stack pairs |
 | [Leaves](Sudoku/Leaves.lean) | Every graph with a degree-one vertex contributes zero |
@@ -63,6 +64,21 @@ The proof maximizes $(n/128)^d$ times the modulus of the permanent after
 deleting $d$ rows and columns. Comparison to $J$ rules out deep minors.
 For a shallow maximizing minor, expanding its parent would give a larger
 weighted value. Thus the original matrix attains the maximum.
+
+[MeanExchange](Sudoku/MeanExchange.lean) and [Response](Sudoku/Response.lean)
+use the same maximum for a centred matrix $A-J$ with the above line bound
+and $|A_{ij}-1|\le L$. For **any** direction $V$ they give
+
+$$\left|n^2 D_V\log\operatorname{per}(A)-n\sum_{i,j}V_{ij}\right|
+\le 196608 L\sum_{i,j}|V_{ij}|.$$
+
+For $R(z)=(\operatorname{per}(z)/m!)^{m^2}/\mathrm{blockAverage}(z)$,
+the leading terms [cancel](Sudoku/RatioResponse.lean). Suppose $z,w$
+agree outside $F$ and are within $\delta$ of one there, and have modulus
+at most one on $F$. If $m>0$ and $\delta+3|F|/m\le 1/45056$, then
+[`exceptional_log`](Sudoku/ExceptionalPath.lean) gives
+$|\Delta\log R|\le 4718592|F|$ along the straight segment from $z$ to $w$.
+This controls the cost of changing these cells, not the total Fourier tail.
 
 Write $J$ for the all-ones matrix and $A=J+E$ for a complex matrix with
 $\max_{i,j}|E_{ij}|\le\delta\le 1/20$.

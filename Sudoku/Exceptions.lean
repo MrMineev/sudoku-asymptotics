@@ -17,8 +17,8 @@ open Finset
 noncomputable section
 variable {m q : ℕ} {δ : ℝ} {z : Cell m → ℂ}
 
-private theorem sum_slots (f : Fin m → ℝ) :
-    ∑ s, f (slotEquiv m s).1 = (m : ℝ) ^ 2 * ∑ i, f i := by
+theorem sum_slots {R : Type} [CommSemiring R] (f : Fin m → R) :
+    ∑ s, f (slotEquiv m s).1 = (m : R) ^ 2 * ∑ i, f i := by
   rw [Equiv.sum_comp (slotEquiv m) (fun s ↦ f s.1), Fintype.sum_prod_type]
   simp [Symbol, mul_sum]
 
