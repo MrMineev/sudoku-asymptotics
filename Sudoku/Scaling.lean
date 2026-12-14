@@ -164,14 +164,10 @@ theorem deviation (h : Scaled z δ a b) (hs : δ ≤ 1 / 100) (e : Cell m) :
 
 end Scaled
 
-theorem scale_exceptions (hm : 0 < m) (hd : 0 ≤ δ) (F : Finset (Cell m))
-    (hnear : ∀ e ∉ F, ‖z e - 1‖ ≤ δ) (hfar : ∀ e ∈ F, ‖z e‖ ≤ 11 / 10)
-    (hs : δ + 3 * F.card / (m : ℝ) ≤ 1 / 100) :
-    ∃ a b, Scaled z (δ + 3 * F.card / (m : ℝ)) a b ∧
-      (∀ e ∉ F, ‖rescale z a b e - 1‖ ≤ 11 * (δ + 3 * F.card / (m : ℝ))) ∧
-      ∀ e ∈ F, ‖rescale z a b e - 1‖ ≤ 3 := by
+theorem lineBound_exceptions (hm : 0 < m) (hd : 0 ≤ δ) (F : Finset (Cell m))
+    (hnear : ∀ e ∉ F, ‖z e - 1‖ ≤ δ) (hfar : ∀ e ∈ F, ‖z e‖ ≤ 11 / 10) :
+    LineBound (z - 1) (δ + 3 * F.card / (m : ℝ)) := by
   let η := δ + 3 * F.card / (m : ℝ)
-  have hη : δ ≤ η := le_add_of_nonneg_right (by positivity)
   have hline (f : Fin m → Cell m) (hf : Function.Injective f) :
       ∑ i, ‖(z - 1) (f i)‖ ≤ (m : ℝ) * η := by
     have hc : (univ.filter fun i ↦ f i ∈ F).card ≤ F.card :=
@@ -190,10 +186,19 @@ theorem scale_exceptions (hm : 0 < m) (hd : 0 ≤ δ) (F : Finset (Cell m))
     unfold η
     rw [mul_add, mul_div_cancel₀ _ (by positivity : (m : ℝ) ≠ 0)]
     linarith [Nat.cast_le (α := ℝ) |>.mpr hc]
-  have hz : LineBound (z - 1) η := by
-    constructor
-    · exact fun i ↦ hline (fun j ↦ (i,j)) (fun _ _ h ↦ congrArg Prod.snd h)
-    · exact fun j ↦ hline (fun i ↦ (i,j)) (fun _ _ h ↦ congrArg Prod.fst h)
+  constructor
+  · exact fun i ↦ hline (fun j ↦ (i,j)) (fun _ _ h ↦ congrArg Prod.snd h)
+  · exact fun j ↦ hline (fun i ↦ (i,j)) (fun _ _ h ↦ congrArg Prod.fst h)
+
+theorem scale_exceptions (hm : 0 < m) (hd : 0 ≤ δ) (F : Finset (Cell m))
+    (hnear : ∀ e ∉ F, ‖z e - 1‖ ≤ δ) (hfar : ∀ e ∈ F, ‖z e‖ ≤ 11 / 10)
+    (hs : δ + 3 * F.card / (m : ℝ) ≤ 1 / 100) :
+    ∃ a b, Scaled z (δ + 3 * F.card / (m : ℝ)) a b ∧
+      (∀ e ∉ F, ‖rescale z a b e - 1‖ ≤ 11 * (δ + 3 * F.card / (m : ℝ))) ∧
+      ∀ e ∈ F, ‖rescale z a b e - 1‖ ≤ 3 := by
+  let η := δ + 3 * F.card / (m : ℝ)
+  have hη : δ ≤ η := le_add_of_nonneg_right (by positivity)
+  have hz := lineBound_exceptions hm hd F hnear hfar
   obtain ⟨a, b, h⟩ := scale_lines hm (hd.trans hη) hs hz
   refine ⟨a, b, h, fun e he ↦ (h.deviation hs e).trans ?_, ?_⟩
   · linarith [(hnear e he).trans hη]

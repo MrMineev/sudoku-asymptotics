@@ -34,9 +34,12 @@ theorem blockSquare_permanent (z : Cell m → ℂ) :
 def CenteredAtOne (z : Cell m → ℂ) : Prop :=
   (∀ i, ∑ j, (z (i,j) - 1) = 0) ∧ (∀ j, ∑ i, (z (i,j) - 1) = 0)
 
-def central (m : ℕ) : Set (Cell m → ℂ) :=
+def saturation (P : (Cell m → ℂ) → Prop) : Set (Cell m → ℂ) :=
   {z | ∃ a b : Fin m → ℂ, (∀ i, a i ≠ 0) ∧ (∀ j, b j ≠ 0) ∧
-    CenteredAtOne (rescale z a b) ∧ Near (permMatrix (rescale z a b)) (1 / 20)}
+    P (rescale z a b)}
+
+def central (m : ℕ) : Set (Cell m → ℂ) :=
+  saturation fun z ↦ CenteredAtOne z ∧ Near (permMatrix z) (1 / 20)
 
 theorem mem_central (hm : 0 < m) (hz : ∀ e, ‖z e - 1‖ ≤ 1 / 220) :
     z ∈ central m := by
@@ -54,20 +57,37 @@ theorem rescale_rescale (z : Cell m → ℂ) (a b c d : Fin m → ℂ) :
   simp only [rescale, Pi.mul_apply]
   ring
 
-theorem central_invariant (z : Cell m → ℂ) (a b : Fin m → ℂ)
+theorem saturation_invariant (P : (Cell m → ℂ) → Prop) (z : Cell m → ℂ) (a b : Fin m → ℂ)
     (ha : ∀ i, a i ≠ 0) (hb : ∀ j, b j ≠ 0) :
-    rescale z a b ∈ central m ↔ z ∈ central m := by
+    rescale z a b ∈ saturation P ↔ z ∈ saturation P := by
   constructor
-  · rintro ⟨c, d, hc, hd, hu, hv⟩
-    rw [rescale_rescale] at hu hv
+  · rintro ⟨c, d, hc, hd, hu⟩
+    rw [rescale_rescale] at hu
     exact ⟨a * c, b * d, fun i ↦ mul_ne_zero (ha i) (hc i),
-      fun j ↦ mul_ne_zero (hb j) (hd j), hu, hv⟩
-  · rintro ⟨c, d, hc, hd, hu, hv⟩
+      fun j ↦ mul_ne_zero (hb j) (hd j), hu⟩
+  · rintro ⟨c, d, hc, hd, hu⟩
     refine ⟨c / a, d / b, fun i ↦ div_ne_zero (hc i) (ha i),
       fun j ↦ div_ne_zero (hd j) (hb j), ?_⟩
     rw [rescale_rescale, show a * (c / a) = c by funext i; exact mul_div_cancel₀ _ (ha i),
       show b * (d / b) = d by funext j; exact mul_div_cancel₀ _ (hb j)]
-    exact ⟨hu, hv⟩
+    exact hu
+
+theorem central_invariant (z : Cell m → ℂ) (a b : Fin m → ℂ)
+    (ha : ∀ i, a i ≠ 0) (hb : ∀ j, b j ≠ 0) :
+    rescale z a b ∈ central m ↔ z ∈ central m :=
+  saturation_invariant _ z a b ha hb
+
+theorem nonzero_of_rescale {a b : Fin m → ℂ}
+    (hp : (permMatrix (rescale z a b)).permanent ≠ 0)
+    (hu : blockAverage (rescale z a b) ≠ 0) :
+    (permMatrix z).permanent ≠ 0 ∧ blockAverage z ≠ 0 := by
+  rw [permanent_rescale] at hp
+  rw [block_rescale] at hu
+  constructor
+  · intro he
+    simp [he] at hp
+  · intro he
+    simp [he] at hu
 
 theorem central_nonzero (hz : z ∈ central m) :
     (permMatrix z).permanent ≠ 0 ∧ blockAverage z ≠ 0 := by
@@ -79,13 +99,7 @@ theorem central_nonzero (hz : z ∈ central m) :
   rw [blockSquare_permanent] at ht
   have hu : blockAverage (rescale z a b) ≠ 0 :=
     div_ne_zero ht (Nat.cast_ne_zero.mpr (Nat.factorial_ne_zero _))
-  rw [permanent_rescale] at hp
-  rw [block_rescale] at hu
-  constructor
-  · intro he
-    simp [he] at hp
-  · intro he
-    simp [he] at hu
+  exact nonzero_of_rescale hp hu
 
 theorem central_comparison {ζ : ℂ} (hz : IsPrimitiveRoot ζ q) (hq : m ^ 3 < q) :
     (skeletonCount m : ℂ) =

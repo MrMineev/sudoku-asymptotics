@@ -13,6 +13,9 @@ run_cmd do
       ``Sudoku.Scaling.step_lip, ``Sudoku.scale_lines, ``Sudoku.Scaled.deviation,
       ``Sudoku.scale_exceptions, ``Sudoku.blockSquare_permanent, ``Sudoku.mem_central,
       ``Sudoku.central_invariant, ``Sudoku.central_nonzero, ``Sudoku.central_comparison,
+      ``Sudoku.envelope_change, ``Sudoku.factorial_le_envelope, ``Sudoku.Budget.attain,
+      ``Sudoku.permanent_ne_zero_of_means, ``Sudoku.column_change_of_means,
+      ``Sudoku.LineBound.block, ``Sudoku.exceptions_nonzero, ``Sudoku.mean_comparison,
       ``Sudoku.balance_inversion, ``Sudoku.band_iff_fourier, ``Sudoku.permanent_ratio,
       ``Sudoku.permanent_ne_zero, ``Sudoku.column_flatness, ``Sudoku.row_flatness,
       ``Sudoku.exchange_column, ``Sudoku.exchange_row, ``Sudoku.normalized_minor] do

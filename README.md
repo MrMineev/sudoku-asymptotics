@@ -42,6 +42,7 @@ independent uniform boxes. It does not use $S(m)$.
 | [TableAverage](Sudoku/TableAverage.lean) | Exact split of $T_m$ into a normalized complex average times the factorial prefactor and a Fourier tail |
 | [Scaling](Sudoku/Scaling.lean) | Complex row and column scaling by contraction when every line has mean absolute deviation from one at most $1/100$, including sparse exceptions |
 | [Central](Sudoku/Central.lean) | A rescaling-invariant region containing the $1/220$ neighbourhood of all ones, on which both permanents are nonzero |
+| [Exceptions](Sudoku/Exceptions.lean) | Both permanents stay nonzero with exceptional entries when each absolute line mean is small |
 | [Kernel](Sudoku/Kernel.lean) | Symmetric stochastic transition from row words to column words |
 | [Diagrams](Sudoku/Diagrams.lean) | Expansion of $Q$ over subsets of band–stack pairs |
 | [Leaves](Sudoku/Leaves.lean) | Every graph with a degree-one vertex contributes zero |
@@ -49,6 +50,19 @@ independent uniform boxes. It does not use $S(m)$.
 | [Reduction](Sudoku/Reduction.lean) | Given the band estimate, the target is equivalent to $Q\to1$ |
 
 ## Permanent estimates
+
+[MeanFlatness](Sudoku/MeanFlatness.lean) proves that a complex $n\times n$
+matrix $A$ has nonzero permanent if every row and column of $A-J$ has
+absolute sum at most $n/4096$. No separate bound on individual entries
+is needed. If $B$ differs only in column $j$, then
+
+$$n\left|\frac{\operatorname{per} B}{\operatorname{per} A}-1\right|
+\le 128\sum_i |B_{ij}-A_{ij}|.$$
+
+The proof maximizes $(n/128)^d$ times the modulus of the permanent after
+deleting $d$ rows and columns. Comparison to $J$ rules out deep minors.
+For a shallow maximizing minor, expanding its parent would give a larger
+weighted value. Thus the original matrix attains the maximum.
 
 Write $J$ for the all-ones matrix and $A=J+E$ for a complex matrix with
 $\max_{i,j}|E_{ij}|\le\delta\le 1/20$.
