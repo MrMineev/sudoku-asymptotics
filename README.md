@@ -73,10 +73,24 @@ proves that the logarithm $g$ continued from zero satisfies
 
 The proof uses [an entry-sensitive ratio bound](Sudoku/LocalRatio.lean)
 and [chooses a reference row separately for each column](Sudoku/Variation.lean).
-This controls the sum needed for the [logarithmic derivative](Sudoku/Segment.lean)
-without first deriving the draft's full pointwise estimate for each
-normalized minor. That pointwise estimate and the second-order expansion
-with a cubic remainder remain to be formalized.
+This controls the [logarithmic derivative](Sudoku/Segment.lean) without
+needing the full pointwise estimate.
+
+For $m\ge2$, [`logPer_quadratic`](Sudoku/Quadratic.lean) now gives the
+second-order expansion with a weighted cubic error. Write
+$a_j=\sum_i|E_{ij}|^2$ and $\bar a=m^{-1}\sum_j a_j$. Then
+
+```math
+m^3\left|g(1)-\frac{\sum_{i,j} E_{ij}^2}{2m(m-1)}\right|
+\le 57624\sum_{i,j}|E_{ij}|(a_j+\bar a).
+```
+
+The numerator uses complex squares, not squared moduli.
+The proof bounds the [error in a column exchange](Sudoku/ExchangeError.lean)
+and applies it to [ratios of first minors](Sudoku/MinorExpansion.lean).
+In the [normalized minor expansion](Sudoku/Normalized.lean), the same
+correction occurs at every position in a row. It cancels against the
+zero row sum, removing a nonnegative term from the draft's cubic bound.
 
 ## Remaining proof obligations
 

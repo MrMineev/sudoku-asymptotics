@@ -11,7 +11,9 @@ run_cmd do
       ``Sudoku.permanent_ne_zero, ``Sudoku.column_flatness, ``Sudoku.row_flatness,
       ``Sudoku.exchange_column, ``Sudoku.exchange_row, ``Sudoku.normalized_minor,
       ``Sudoku.local_ratio, ``Sudoku.variation_bound, ``Sudoku.per_deriv,
-      ``Sudoku.permanent_log_bound] do
+      ``Sudoku.permanent_log_bound, ``Sudoku.exchange_error, ``Sudoku.minor_exchange,
+      ``Sudoku.normalized_expansion_bound, ``Sudoku.entrywise_minor, ``Sudoku.cubicCost_eq,
+      ``Sudoku.slope_quadratic, ``Sudoku.logPer_quadratic] do
     let deps ← collectAxioms name
     for ax in deps do
       unless [``propext, ``Classical.choice, ``Quot.sound].contains ax do
