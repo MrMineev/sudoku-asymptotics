@@ -223,6 +223,24 @@ $e^{G_{S\cup\{j\}}}$ to relative error $\epsilon$, then the cumulative relative
 error is at most $(1+\epsilon)^{|S|}-1$. This is a general lemma: constructing
 and evaluating such approximations for the permanent ratio remains open.
 
+[FrozenSum](Sudoku/FrozenSum.lean) expands the raw average exactly by the
+set of exceptional cells. [FrozenRatio](Sudoku/FrozenRatio.lean) shows that
+freezing $k$ of them preserves holomorphy on the enlarged disc and increases
+the pointwise bound by at most $e^{4718592k}$. A common scalar rescaling
+puts both matrices in the unit disc before applying the exceptional-entry bound.
+
+Consequently [comparison_bound](Sudoku/FrozenBound.lean) needs only **one**
+scheme, for the matrix with no exceptions. If its initial relative error
+on the enlarged polydisc is $A$, the relative error of the raw average
+against $\exp(G_{\rm all}(\mathbf 1))$ is at most
+
+$$
+(1+A)(1+\epsilon)^{m^2}
+\left(1+(1+e^{4718592})e^{-m^{1/10}/4}\right)^{m^2}-1.
+$$
+
+Thus no separate approximation is needed for matrices with a few exceptions.
+
 ## Remaining proof obligations
 
 [`Sudoku.statement_of_peak`](Sudoku/PeakReduction.lean) takes two explicit
