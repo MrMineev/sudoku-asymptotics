@@ -205,6 +205,24 @@ The product weights are not gauge invariant. [RatioCharge](Sudoku/RatioCharge.le
 bounds the ratio in terms of the original row and column costs, so the
 one-cell decay pays for this truncation without rotating the weights.
 
+### Keeping cancellation in partial averages
+
+[NearLaw](Sudoku/NearLaw.lean) bounds the absolute cost of a far cell by
+$\exp(-m^{1/10}/4)$. After restricting a cell to $|w-1|<\rho=m^{-9/20}$
+and normalizing its complex mass to one, the sum of absolute weights is
+at most four. Applying that bound separately at every cell would lose
+an exponential factor. Instead [AnalyticWeights](Sudoku/AnalyticWeights.lean)
+uses Schwarz's lemma on the disc of radius $64\rho$. The normalized
+average contracts the supremum norm there, even after a small exponential tilt.
+
+[EnvelopeStep](Sudoku/EnvelopeStep.lean) uses that contraction to transport
+relative errors. Suppose $G_S$ is a proposed analytic log approximation after
+averaging the cells in $S$. If each new cell changes the exponent by at most
+$1/16$ from its centre on the support and averaging $e^{G_S}$ gives
+$e^{G_{S\cup\{j\}}}$ to relative error $\epsilon$, then the cumulative relative
+error is at most $(1+\epsilon)^{|S|}-1$. This is a general lemma: constructing
+and evaluating such approximations for the permanent ratio remains open.
+
 ## Remaining proof obligations
 
 [`Sudoku.statement_of_peak`](Sudoku/PeakReduction.lean) takes two explicit

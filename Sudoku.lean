@@ -8,6 +8,8 @@ public import Sudoku.Cutoff
 public import Sudoku.PeakReduction
 public import Sudoku.CellMoments
 public import Sudoku.ProductTail
+public import Sudoku.NearLaw
+public import Sudoku.EnvelopeStep
 public import Sudoku.GraphSum
 public import Sudoku.Fourier
 public import Sudoku.Submatrices

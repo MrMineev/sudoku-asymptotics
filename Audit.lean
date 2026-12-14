@@ -49,6 +49,13 @@ run_cmd do
       ``Sudoku.ratio_variation, ``Sudoku.centered_ratio, ``Sudoku.scaled_energy,
       ``Sudoku.phase_ratio, ``Sudoku.Mesh.energy_bill, ``Sudoku.Mesh.small_representative,
       ``Sudoku.Mesh.ratio_bill, ``Sudoku.Mesh.raw_error,
+      ``Sudoku.AnalyticWeights.schwarz_gap, ``Sudoku.AnalyticWeights.Controlled.bound,
+      ``Sudoku.AnalyticWeights.LocalLaw.exp_tilt, ``Sudoku.Mesh.cell_variation,
+      ``Sudoku.Mesh.far_variation, ``Sudoku.Mesh.near_mass, ``Sudoku.Mesh.near_law,
+      ``Sudoku.AnalyticWeights.LocalLaw.partial_insert,
+      ``Sudoku.AnalyticWeights.LocalLaw.partial_regular,
+      ``Sudoku.AnalyticWeights.LocalLaw.transport, ``Sudoku.AnalyticWeights.Scheme.propagate,
+      ``Sudoku.AnalyticWeights.Scheme.majorize, ``Sudoku.AnalyticWeights.Scheme.approximate,
       ``Sudoku.balance_inversion, ``Sudoku.band_iff_fourier, ``Sudoku.permanent_ratio,
       ``Sudoku.permanent_ne_zero, ``Sudoku.column_flatness, ``Sudoku.row_flatness,
       ``Sudoku.exchange_column, ``Sudoku.exchange_row, ``Sudoku.normalized_minor] do
