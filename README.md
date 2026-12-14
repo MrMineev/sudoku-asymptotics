@@ -123,7 +123,16 @@ when the absolute line means of $z-1$ are at most $1/45056$.
 With means at most $10^{-10}$ and all imaginary line sums bounded by
 $s\ge1$, [BadLines](Sudoku/BadLines.lean) replaces the last term of the
 exponent by $4\cdot10^{11}ms^2+(m/4)\sum_{\ell:A_\ell\ge9}A_\ell$.
-These are pointwise bounds; summation over the mesh remains separate.
+
+[MeshGauge](Sudoku/MeshGauge.lean) minimizes $A$ over mesh row and column
+rotations. Each row can copy the rotation of a cheapest row, so the
+minimizer still has small absolute line means. A single-line rotation
+then shows its imaginary line sums are at most one in modulus.
+[GaugeCover](Sudoku/GaugeCover.lean) allows the initial gauge to be
+arbitrary unit phases. For $q\ge16m^2$ and $6(\delta+16/q)\le10^{-20}$,
+the sum of absolute values on the part admitting line means at most
+$\delta$ is bounded by $q^{2m}$ times the sum on the balanced region.
+The latter sum and the part without a close gauge still need estimates.
 
 ## Remaining proof obligations
 
