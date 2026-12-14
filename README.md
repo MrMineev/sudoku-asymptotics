@@ -197,6 +197,14 @@ In particular $|e_n|\le 2^n n!m^{-\lceil n/2\rceil}$. Each identity
 or bound through degree $d$ requires $m^2+d<q$. These are complex
 weights, not probabilities.
 
+[ProductTail](Sudoku/ProductTail.lean) replaces the gauge-invariant cutoff
+by a test on the original cells. Discarding matrices with at least
+$\lfloor m^{19/20}\rfloor+1$ entries satisfying $|z_{ij}-1|\ge m^{-9/20}$
+changes $P_m$ by at most $\exp(-m^{21/20}/256)$ eventually.
+The product weights are not gauge invariant. [RatioCharge](Sudoku/RatioCharge.lean)
+bounds the ratio in terms of the original row and column costs, so the
+one-cell decay pays for this truncation without rotating the weights.
+
 ## Remaining proof obligations
 
 [`Sudoku.statement_of_peak`](Sudoku/PeakReduction.lean) takes two explicit
