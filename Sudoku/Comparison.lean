@@ -58,27 +58,33 @@ theorem ratio_invariant (m : ℕ) : GaugeInvariant (comparisonRatio (m := m)) :=
     mul_div_mul_right _ _ ha']
   rfl
 
+theorem root_add (hz : IsPrimitiveRoot ζ q) [NeZero q] (u v : Fin q) :
+    ζ ^ (u + v).val = ζ ^ u.val * ζ ^ v.val := by
+  rw [Fin.val_add, ← pow_add]
+  exact (congrArg (fun r ↦ ζ ^ ((u.val + v.val) % r)) hz.eq_orderOf).trans
+    (pow_mod_orderOf ζ _)
+
+theorem phase_shift (hz : IsPrimitiveRoot ζ q) [NeZero q] (a b : Shifts m q)
+    (k : Cell m → Fin q) :
+    phase ζ (Equiv.addRight (fun e : Cell m ↦ a e.1 + b e.2) k) =
+      rescale (phase ζ k) (linePhase ζ a) (linePhase ζ b) := by
+  funext e
+  change ζ ^ (k e + (a e.1 + b e.2)).val = _
+  rw [root_add hz, root_add hz, ← mul_assoc]
+  rfl
+
 private theorem translate_sum (hz : IsPrimitiveRoot ζ q) [NeZero q]
     {F : (Cell m → ℂ) → ℂ} (hf : GaugeInvariant F) (a b : Shifts m q) :
     ∑ k : Cell m → Fin q, F (phase ζ k) *
         multinomialWeight (rescale (phase ζ k) (linePhase ζ a) (linePhase ζ b)) =
       ∑ k : Cell m → Fin q, F (phase ζ k) * multinomialWeight (phase ζ k) := by
   let d : Cell m → Fin q := fun e ↦ a e.1 + b e.2
-  have h (u v : Fin q) : ζ ^ (u + v).val = ζ ^ u.val * ζ ^ v.val := by
-    rw [Fin.val_add, ← pow_add]
-    exact (congrArg (fun r ↦ ζ ^ ((u.val + v.val) % r)) hz.eq_orderOf).trans
-      (pow_mod_orderOf ζ _)
-  have he (k : Cell m → Fin q) :
-      phase ζ (Equiv.addRight d k) = rescale (phase ζ k) (linePhase ζ a) (linePhase ζ b) := by
-    funext e
-    change ζ ^ (k e + (a e.1 + b e.2)).val = _
-    rw [h, h, ← mul_assoc]
-    rfl
   rw [← Equiv.sum_comp (Equiv.addRight d)
     (fun k ↦ F (phase ζ k) * multinomialWeight (phase ζ k))]
   apply sum_congr rfl
   intro k _
-  rw [he, hf _ (linePhase ζ a) (linePhase ζ b) (fun _ ↦ pow_ne_zero _ (hz.ne_zero (NeZero.ne q)))
+  rw [phase_shift hz a b, hf _ (linePhase ζ a) (linePhase ζ b)
+    (fun _ ↦ pow_ne_zero _ (hz.ne_zero (NeZero.ne q)))
     (fun _ ↦ pow_ne_zero _ (hz.ne_zero (NeZero.ne q)))]
 
 theorem compare_margins (hz : IsPrimitiveRoot ζ q) (hq : m ^ 3 < q)

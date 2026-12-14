@@ -40,6 +40,10 @@ independent uniform boxes. It does not use $S(m)$.
 | [Margins](Sudoku/Margins.lean) | Row and column phase sums impose the margins exactly when $q>m^3$ |
 | [Comparison](Sudoku/Comparison.lean) | Invariant test functions give the same sum before and after the margin projection |
 | [TableAverage](Sudoku/TableAverage.lean) | Exact split of $T_m$ into a normalized complex average times the factorial prefactor and a Fourier tail |
+| [Scaling](Sudoku/Scaling.lean) | Complex row and column scaling by contraction when every line has mean absolute deviation from one at most $1/100$, including sparse exceptions |
+| [Central](Sudoku/Central.lean) | A rescaling-invariant region containing the $1/220$ neighbourhood of all ones, on which both permanents are nonzero |
+| [Exceptions](Sudoku/Exceptions.lean) | Both permanents stay nonzero with exceptional entries when each absolute line mean is small |
+| [ExceptionalPath](Sudoku/ExceptionalPath.lean) | The continued logarithm of the comparison ratio changes by at most a constant per exceptional entry |
 | [Kernel](Sudoku/Kernel.lean) | Symmetric stochastic transition from row words to column words |
 | [Diagrams](Sudoku/Diagrams.lean) | Expansion of $Q$ over subsets of band–stack pairs |
 | [Leaves](Sudoku/Leaves.lean) | Every graph with a degree-one vertex contributes zero |
@@ -47,6 +51,34 @@ independent uniform boxes. It does not use $S(m)$.
 | [Reduction](Sudoku/Reduction.lean) | Given the band estimate, the target is equivalent to $Q\to1$ |
 
 ## Permanent estimates
+
+[MeanFlatness](Sudoku/MeanFlatness.lean) proves that a complex $n\times n$
+matrix $A$ has nonzero permanent if every row and column of $A-J$ has
+absolute sum at most $n/4096$. No separate bound on individual entries
+is needed. If $B$ differs only in column $j$, then
+
+$$n\left|\frac{\operatorname{per} B}{\operatorname{per} A}-1\right|
+\le 128\sum_i |B_{ij}-A_{ij}|.$$
+
+The proof maximizes $(n/128)^d$ times the modulus of the permanent after
+deleting $d$ rows and columns. Comparison to $J$ rules out deep minors.
+For a shallow maximizing minor, expanding its parent would give a larger
+weighted value. Thus the original matrix attains the maximum.
+
+[MeanExchange](Sudoku/MeanExchange.lean) and [Response](Sudoku/Response.lean)
+use the same maximum for a centred matrix $A-J$ with the above line bound
+and $|A_{ij}-1|\le L$. For **any** direction $V$ they give
+
+$$\left|n^2 D_V\log\operatorname{per}(A)-n\sum_{i,j}V_{ij}\right|
+\le 196608 L\sum_{i,j}|V_{ij}|.$$
+
+For $R(z)=(\operatorname{per}(z)/m!)^{m^2}/\mathrm{blockAverage}(z)$,
+the leading terms [cancel](Sudoku/RatioResponse.lean). Suppose $z,w$
+agree outside $F$ and are within $\delta$ of one there, and have modulus
+at most one on $F$. If $m>0$ and $\delta+3|F|/m\le 1/45056$, then
+[`exceptional_log`](Sudoku/ExceptionalPath.lean) gives
+$|\Delta\log R|\le 4718592|F|$ along the straight segment from $z$ to $w$.
+This controls the cost of changing these cells, not the total Fourier tail.
 
 Write $J$ for the all-ones matrix and $A=J+E$ for a complex matrix with
 $\max_{i,j}|E_{ij}|\le\delta\le 1/20$.
@@ -68,16 +100,226 @@ and column sums of the perturbation. Each deletion increases it by at
 most $\delta$. These uniform bounds do not yet give the finer estimates
 in terms of individual entries and the Frobenius norm needed in the draft.
 
+## Intermediate Fourier region
+
+For a centred perturbation $E$ with absolute line means at most $1/4096$
+and entries of modulus at most three, [MeanFrobenius](Sudoku/MeanFrobenius.lean)
+proves
+
+$$|\operatorname{per}(J+E)|\le m!\exp(75530240\|E\|_F^2/m^2).$$
+
+[MeanVariation](Sudoku/MeanVariation.lean) bounds each column derivative
+by choosing a reference minor of minimum local cost in that column.
+This avoids a uniform entrywise loss when only a few cells are large.
+
+For unit phases $z$ put $A=\sum_c(1-\Re z_c)$, and let $A_\ell$ be the
+same sum over a row or column. Write $R=\sum_\ell|\sum_{c\in\ell}(z_c-1)|^2$.
+[ScaleEnergy](Sudoku/ScaleEnergy.lean) controls the squared scaling
+increments by $2R/m^2$. [PhaseEstimate](Sudoku/PhaseEstimate.lean) then gives
+
+$$|\operatorname{per}(z)/m!|^{m^2}\le\exp(-mA+302120960A+2416967688R)$$
+
+when the absolute line means of $z-1$ are at most $1/45056$.
+With means at most $10^{-10}$ and all imaginary line sums bounded by
+$s\ge1$, [BadLines](Sudoku/BadLines.lean) replaces the last term of the
+exponent by $4\cdot10^{11}ms^2+(m/4)\sum_{\ell:A_\ell\ge9}A_\ell$.
+
+[MeshGauge](Sudoku/MeshGauge.lean) minimizes $A$ over mesh row and column
+rotations. Each row can copy the rotation of a cheapest row, so the
+minimizer still has small absolute line means. A single-line rotation
+then shows its imaginary line sums are at most one in modulus.
+[GaugeCover](Sudoku/GaugeCover.lean) allows the initial gauge to be
+arbitrary unit phases. For $q\ge16m^2$ and $6(\delta+16/q)\le10^{-20}$,
+the sum of absolute values on the part admitting line means at most
+$\delta$ is bounded by $q^{2m}$ times the sum on the balanced region.
+
+[TiltSum](Sudoku/TiltSum.lean) bounds the **unnormalized** balanced sum
+with at least $K$ cells satisfying $|z_c-1|\ge\rho\ge0$ by
+
+$$4^m\exp(4\cdot10^{11}m-Kt)
+\left[\max\{I(m-302120960),e^{-1}I(m/5)\}+e^{-t}I(m/5)\right]^{m^2},$$
+
+where $t=m\rho^2/128$ and $I(r)=\sum_{j=0}^{q-1}\exp(-r(1-\Re\zeta^j))$.
+The proof applies for $m\ge 2\cdot10^{10}$. It sums over bad lines
+but uses an exponential tilt instead of listing outlier locations.
+
+[Scalar](Sudoku/Scalar.lean) compares the exponential twice with powers
+of $(1+\Re z)/2$. Their mesh averages are exact central binomial
+coefficients divided by powers of four. With $p_n=(n/e)^n/n!$,
+[Poisson](Sudoku/Poisson.lean) proves $I(r)\le q p_n e^{401/n}$
+for integers $1\le n\le r$ with $4n<q$. Consequently the bracket above
+is at most $q p_m e^{700000001/m}$ when $t\ge1+\log m$.
+
+[Cutoff](Sudoku/Cutoff.lean) takes $q=m^4$, $\rho=m^{-9/20}$ and
+$K=\lfloor m^{19/20}\rfloor+1$. The comparison region consists of
+matrices admitting a unit-modulus representative with fewer than $K$
+outliers. It is [pole-free](Sudoku/SparseRegion.lean) for large $m$.
+`Mesh.cutoff_error` bounds the Fourier contribution outside this region
+that admits a unit gauge with all absolute line means at most $10^{-22}$
+by the skeleton prefactor times $\exp(-m^{21/20}/256)$, eventually.
+
+Without such a gauge, [Spread](Sudoku/Spread.lean) finds two rows or
+columns with large rectangle defects. [Deletion](Sudoku/Deletion.lean)
+bounds the absolute integrand by that of a two-line minor times
+$\exp(-c m^2)$ for a fixed $c>0$. Summing over all choices costs at
+most $m^4$, and restricting the mesh to the minor preserves uniformity.
+[TotalBound](Sudoku/TotalBound.lean) then controls the absolute mesh
+average by induction, keeping $q$ fixed across dimensions.
+
+Thus [OuterTail](Sudoku/OuterTail.lean) gives, for all sufficiently large $m$,
+
+```math
+\left|T_m-\frac{(N!)^{2m}}{(m^3)!}P_m\right|
+\le \frac{(N!)^{2m}}{(m^3)!}\exp(-m^{21/20}/512),
+```
+
+where $P_m$ is the complex table average of the comparison ratio
+restricted to the pole-free region. It still includes sparse exceptions.
+
+## Independent cell weights
+
+[ProductTable](Sudoku/ProductTable.lean) replaces the multinomial weight
+in any gauge-invariant average by a product of one-cell weights, exactly
+for $q>m^3$ and $m>0$. Writing $w$ for a uniform mesh point, the weight is
+
+```math
+W_m(w)=\frac{m!}{m^m w^m}\sum_{j=0}^{m^2}\frac{(mw)^j}{j!}.
+```
+
+[RowModes](Sudoku/RowModes.lean) shows why the finite cutoff works:
+rotating just one row forces its degree to equal $m^2$. Thus all
+surviving terms have total degree $m^3$ and each cell degree is at most
+$m^2$. [ProductPeak](Sudoku/ProductPeak.lean) applies this to $P_m$.
+
+For $e_n=\mathbb E[W_m(w)(w-1)^n]$, [CellMoments](Sudoku/CellMoments.lean)
+proves $e_0=1$, $e_1=0$ and $me_{n+2}=-(n+1)(e_{n+1}+e_n)$.
+In particular $|e_n|\le 2^n n!m^{-\lceil n/2\rceil}$. Each identity
+or bound through degree $d$ requires $m^2+d<q$. These are complex
+weights, not probabilities.
+
+[ProductTail](Sudoku/ProductTail.lean) replaces the gauge-invariant cutoff
+by a test on the original cells. Discarding matrices with at least
+$\lfloor m^{19/20}\rfloor+1$ entries satisfying $|z_{ij}-1|\ge m^{-9/20}$
+changes $P_m$ by at most $\exp(-m^{21/20}/256)$ eventually.
+The product weights are not gauge invariant. [RatioCharge](Sudoku/RatioCharge.lean)
+bounds the ratio in terms of the original row and column costs, so the
+one-cell decay pays for this truncation without rotating the weights.
+
+### Keeping cancellation in partial averages
+
+[NearLaw](Sudoku/NearLaw.lean) bounds the absolute cost of a far cell by
+$\exp(-m^{1/10}/4)$. After restricting a cell to $|w-1|<\rho=m^{-9/20}$
+and normalizing its complex mass to one, the sum of absolute weights is
+at most four. Applying that bound separately at every cell would lose
+an exponential factor. Instead [AnalyticWeights](Sudoku/AnalyticWeights.lean)
+uses Schwarz's lemma on the disc of radius $64\rho$. The normalized
+average contracts the supremum norm there, even after a small exponential tilt.
+
+[EnvelopeStep](Sudoku/EnvelopeStep.lean) uses that contraction to transport
+relative errors. Suppose $G_S$ is a proposed analytic log approximation after
+averaging the cells in $S$. If each new cell changes the exponent by at most
+$1/16$ from its centre on the support and averaging $e^{G_S}$ gives
+$e^{G_{S\cup\{j\}}}$ to relative error $\epsilon$, then the cumulative relative
+error is at most $(1+\epsilon)^{|S|}-1$. The application to the permanent
+ratio below uses the first three conditional cumulants.
+
+[FrozenSum](Sudoku/FrozenSum.lean) expands the raw average exactly by the
+set of exceptional cells. [FrozenRatio](Sudoku/FrozenRatio.lean) shows that
+freezing $k$ of them preserves holomorphy on the enlarged disc and increases
+the pointwise bound by at most $e^{4718592k}$. A common scalar rescaling
+puts both matrices in the unit disc before applying the exceptional-entry bound.
+
+Consequently [comparison_bound](Sudoku/FrozenBound.lean) needs only **one**
+scheme, for the matrix with no exceptions. If its initial relative error
+on the enlarged polydisc is $A$, the relative error of the raw average
+against $\exp(G_{\rm all}(\mathbf 1))$ is at most
+
+$$
+(1+A)(1+\epsilon)^{m^2}
+\left(1+(1+e^{4718592})e^{-m^{1/10}/4}\right)^{m^2}-1.
+$$
+
+Thus no separate approximation is needed for matrices with a few exceptions.
+
+### A third-order scheme
+
+[CumulantStep](Sudoku/CumulantStep.lean) takes $G_S$ to be the sum of the
+first three conditional cumulants of $f$, divided by their respective
+factorials, averaging the cells in $S$. Subtract the corresponding terms
+for $S\cup\{j\}$ before exponentiating. For the three differences $a,b,c$,
+the polynomial $1+a+b+c+a^2/2+ab+a^3/6$ averages to exactly one over $j$.
+If their norms are bounded by $t,t^2,t^3$ with $t\le 1/100$,
+[cumulant_bound](Sudoku/CumulantBound.lean) gives the preceding bound with
+$\epsilon=400t^4$. In particular, $t=O(m^{-9/10})$ would suffice.
+
+[StableAverage](Sudoku/StableAverage.lean) proves a shortcut to the increment
+bounds. Suppose $f$ changes by at most $d$ on changing any one coordinate
+in the enlarged polydisc. For $|a|\le 1/(16d)$, the relative change of
+$\exp(af)$ is at most $1/8$. Averaging out a cell preserves this same
+bound and nonvanishing: divide the difference by the second value, and
+apply Schwarz contraction with the second value as tilt.
+
+The quotient of the exponential averages before and after adding a cell
+is thus bounded by 3 throughout that disc in $a$. Its first three cumulants
+are the differences of the respective cumulants, by the product rule.
+[Oscillation](Sudoku/Oscillation.lean) applies Cauchy's estimates to the
+quotient, proving the increment hypotheses with $t=64d$.
+
+[LogRatio](Sudoku/LogRatio.lean) constructs a continuous logarithm $H$ of the
+comparison ratio on a fixed polydisc, normalized by $H(\mathbf 1)=0$.
+The scaled derivative bound is proportional to the entry radius.
+Integrating it between neighbours gives
+[$d=10^{11}r^2$](Sudoku/LogOscillation.lean) on the polydisc of radius $64r$,
+where $r=m^{-9/20}$. Thus the accumulated fourth-order error is small
+enough even after taking the power $2m$.
+
+[CumulantReduction](Sudoku/CumulantReduction.lean) proves unconditionally
+that the raw comparison average is $\exp(L_m)(1+o(1/m))$, where
+
+$$
+L_m=\mathbb E H+\tfrac12(\mathbb E H^2-(\mathbb E H)^2)
++\tfrac16(\mathbb E H^3-3\mathbb E H\,\mathbb E H^2+2(\mathbb E H)^3)
+$$
+
+uses the normalized complex product weights on the near mesh.
+
+Replace each mesh point $z$ by $1+a(z-1)$ and denote the resulting sum of
+cumulants by $L_m(a)$, so $L_m(1)=L_m$. On $|a|\le R=10^{-7}m^{9/20}$
+this function is [holomorphic](Sudoku/RadialAnalytic.lean) and
+[bounded by $m^2$](Sudoku/RadialBound.lean), by telescoping the conditional
+cumulant increments one cell at a time. The
+[Taylor remainder](Sudoku/RadialTail.lean) after degree six at $a=1$ is
+at most $2m^2/R^7=O(m^{-23/20})$ for $R\ge 2$.
+
+For these coefficients we can restore the full mesh, where the one-cell
+moments are exact. [MeshBlend](Sudoku/MeshBlend.lean) interpolates the
+weights as $p_{\rm full}+t(p_{\rm near}-p_{\rm full})$. For large $m$
+their total variation stays below four even for $|t|\le m^4$.
+For $|a|\le 10^{-8}$ the same cumulant bound applies to these weights.
+[FullRadial](Sudoku/FullRadial.lean) uses Taylor's estimate in $t$ to
+bound the change from $t=0$ to $t=1$ by $2/m^2$, then Cauchy's estimate
+in $a$ to get an $o(1/m)$ error for each fixed coefficient. This does
+not require a logarithm on the full mesh at $a=1$.
+
+[CoordinateJets](Sudoku/CoordinateJets.lean) expands the $n$th radial
+derivative into mixed derivatives indexed by ordered $n$-tuples of cells.
+The [weight of a tuple](Sudoku/RepeatedCells.lean) is the product of the
+one-cell moments at its multiplicities. Since the first moment vanishes,
+every contributing cell occurs at least twice. Thus each derivative
+through degree six uses at most three distinct cells.
+[LogJets](Sudoku/LogJets.lean) applies this identity to the first three
+powers of the logarithm. [SparseCumulants](Sudoku/SparseCumulants.lean)
+combines their derivatives by the product rule and proves the constant
+and linear coefficients vanish.
+
 ## Remaining proof obligations
 
-[`Sudoku.statement_of_graphs`](Sudoku/GraphSum.lean) takes two explicit
+[`Sudoku.Mesh.statement_of_sparse`](Sudoku/SparseCumulants.lean) takes two explicit
 hypotheses. Neither is an axiom or a proved theorem.
 
-1. **`BandEstimate`**: the bracket in the target equals $T_m$ up to a
-   factor $\exp(o(1/m))$. The precision matters because of the power $2m$.
-   [`band_iff_fourier`](Sudoku/Fourier.lean) gives the equivalent estimate
-   for a finite average of the normalized permanent power over roots of
-   unity. Evaluating that average asymptotically remains open in Lean.
+1. **`SparseEstimate`**: $\sum_{j=2}^6 \mathrm{sparseCoeff}(m,j)=-m/2+3/4-1/(12m)+o(1/m)$.
+   This implies `PeakEstimate`, which is
+   [equivalent](Sudoku/PeakReduction.lean) to `BandEstimate`.
 2. **`GraphEstimate`**: for some constant $C$, eventually the sum of absolute
    diagram weights with $a$ active bands and $b$ active stacks is at most
    $(C/m)^{a+b}$ for all $2\le a,b\le m$. The spectral energy bound and its
