@@ -6,7 +6,8 @@ run_cmd do
   for name in [``SudokuTarget.statement_iff_ratio, ``Sudoku.boardEquiv,
       ``Sudoku.band_count, ``Sudoku.balance_prob, ``Sudoku.sum_K, ``Sudoku.count_exact,
       ``Sudoku.Q_graphs, ``Sudoku.graph_error, ``Sudoku.statement_iff_dependence,
-      ``Sudoku.statement_of_graphs] do
+      ``Sudoku.statement_of_graphs, ``Sudoku.skeleton_coefficient,
+      ``Sudoku.balance_inversion, ``Sudoku.band_iff_fourier] do
     let deps ← collectAxioms name
     for ax in deps do
       unless [``propext, ``Classical.choice, ``Quot.sound].contains ax do
