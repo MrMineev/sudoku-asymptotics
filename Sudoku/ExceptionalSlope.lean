@@ -52,6 +52,24 @@ theorem PoleFree.ratio_ne (h : PoleFree z) : comparisonRatio z ≠ 0 := by
     (Nat.cast_ne_zero.mpr (Nat.factorial_ne_zero _))))
     (div_ne_zero hb (Nat.cast_ne_zero.mpr (Nat.factorial_ne_zero _)))
 
+theorem Scaled.slope {f : ℝ → Cell m → ℂ} {v : Cell m → ℂ} {t : ℝ} {L : ℝ}
+    (h : Scaled (f t) δ a b) (hm : 0 < m) (hs : δ ≤ 1/45056) (hl : 0 ≤ L)
+    (hp : PoleFree (f t)) (hbnd : LineBound (f t - 1) δ)
+    (he : ∀ e, ‖rescale (f t) a b e - 1‖ ≤ L)
+    (hv : ∀ e, HasDerivAt (fun s ↦ f s e) (v e) t) :
+    ‖ratioResponse (f t) v‖ ≤ 786432 * L * ∑ e, ‖v e‖ := by
+  have hs' : δ ≤ 1 / 100 := by linarith
+  obtain ⟨ha, hb⟩ := h.nonzero hs'
+  have hreg := regular_pair ⟨h.rows, h.cols⟩ he (h.lineBound hs hbnd)
+  have h₁ := ratio_deriv hv hp.1 hp.2
+  have h₂ := ratio_deriv (f := fun s ↦ rescale (f s) a b) (v := rescale v a b)
+    (fun e ↦ ((hv e).mul_const (a e.1)).mul_const (b e.2)) hreg.1.nonzero hreg.2.nonzero
+  simp only [ratio_invariant m _ a b ha hb] at h₂
+  rw [mul_left_cancel₀ hp.ratio_ne (h₁.unique h₂)]
+  apply (ratioResponse_linear hm hl hreg.1 hreg.2 _).trans
+  exact (mul_le_mul_of_nonneg_left (h.direction hs' v)
+    (by positivity : 0 ≤ 393216 * L)).trans_eq (by ring)
+
 theorem exceptional_slope {f : ℝ → Cell m → ℂ} {v : Cell m → ℂ} {t : ℝ}
     (hm : 0 < m) (hd : 0 ≤ δ) (F : Finset (Cell m))
     (hs : δ + 3 * F.card / (m : ℝ) ≤ 1 / 45056)
@@ -66,17 +84,23 @@ theorem exceptional_slope {f : ℝ → Cell m → ℂ} {v : Cell m → ℂ} {t :
   refine ⟨hp, ?_⟩
   have hs' : δ + 3 * F.card / (m : ℝ) ≤ 1 / 100 := by linarith
   obtain ⟨a, b, h, hr, he⟩ := scale_exceptions hm hd F hnear hfar hs'
-  obtain ⟨ha, hb⟩ := h.nonzero hs'
-  have hreg := regular_pair (z := rescale (f t) a b) ⟨h.rows, h.cols⟩
+  exact (h.slope hm hs (by norm_num : (0 : ℝ) ≤ 3) hp
+    (lineBound_exceptions hm hd F hnear hfar)
     (fun e ↦ if hx : e ∈ F then he e hx else (hr e hx).trans (by linarith))
-    (h.lineBound hs (lineBound_exceptions hm hd F hnear hfar))
-  have h₁ := ratio_deriv hv hp.1 hp.2
-  have h₂ := ratio_deriv (f := fun s ↦ rescale (f s) a b) (v := rescale v a b)
-    (fun e ↦ ((hv e).mul_const (a e.1)).mul_const (b e.2)) hreg.1.nonzero hreg.2.nonzero
-  simp only [ratio_invariant m _ a b ha hb] at h₂
-  rw [mul_left_cancel₀ hp.ratio_ne (h₁.unique h₂)]
-  apply (ratioResponse_bound hm hreg.1 hreg.2 _).trans
-  linarith [h.direction hs' v]
+    hv).trans_eq (by ring)
+
+theorem near_slope {f : ℝ → Cell m → ℂ} {v : Cell m → ℂ} {t : ℝ}
+    (hm : 0 < m) (hd : 0 ≤ δ) (hs : δ ≤ 1/45056) (hn : ∀ e, ‖f t e - 1‖ ≤ δ)
+    (hv : ∀ e, HasDerivAt (fun s ↦ f s e) (v e) t) :
+    PoleFree (f t) ∧ ‖ratioResponse (f t) v‖ ≤ 8650752 * δ * ∑ e, ‖v e‖ := by
+  have hp := (exceptional_slope hm hd ∅ (by simpa using hs)
+    (fun e _ ↦ hn e) (by simp) hv).1
+  have hb : LineBound (f t - 1) δ := by
+    simpa using lineBound_exceptions hm hd ∅ (fun e _ ↦ hn e) (by simp)
+  obtain ⟨a,b,h⟩ := scale_lines hm hd (by linarith) hb
+  have he (e) : ‖rescale (f t) a b e - 1‖ ≤ 11*δ :=
+    (h.deviation (by linarith) e).trans (by linarith [hn e])
+  exact ⟨hp,(h.slope hm hs (by positivity) hp hb he hv).trans_eq (by ring)⟩
 
 end
 end

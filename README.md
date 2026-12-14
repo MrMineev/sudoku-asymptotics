@@ -264,17 +264,33 @@ is thus bounded by 3 throughout that disc in $a$. Its first three cumulants
 are the differences of the respective cumulants, by the product rule.
 [Oscillation](Sudoku/Oscillation.lean) applies Cauchy's estimates to the
 quotient, proving the increment hypotheses with $t=64d$.
-It remains to control the one-cell change of the log comparison ratio and
-evaluate its three full cumulants.
+
+[LogRatio](Sudoku/LogRatio.lean) constructs a continuous logarithm $H$ of the
+comparison ratio on a fixed polydisc, normalized by $H(\mathbf 1)=0$.
+The scaled derivative bound is proportional to the entry radius.
+Integrating it between neighbours gives
+[$d=10^{11}r^2$](Sudoku/LogOscillation.lean) on the polydisc of radius $64r$,
+where $r=m^{-9/20}$. Thus the accumulated fourth-order error is small
+enough even after taking the power $2m$.
+
+[CumulantReduction](Sudoku/CumulantReduction.lean) proves unconditionally
+that the raw comparison average is $\exp(L_m)(1+o(1/m))$, where
+
+$$
+L_m=\mathbb E H+\tfrac12(\mathbb E H^2-(\mathbb E H)^2)
++\tfrac16(\mathbb E H^3-3\mathbb E H\,\mathbb E H^2+2(\mathbb E H)^3)
+$$
+
+uses the normalized complex product weights on the near mesh.
 
 ## Remaining proof obligations
 
-[`Sudoku.statement_of_peak`](Sudoku/PeakReduction.lean) takes two explicit
+[`Sudoku.Mesh.statement_of_cumulants`](Sudoku/CumulantReduction.lean) takes two explicit
 hypotheses. Neither is an axiom or a proved theorem.
 
-1. **`PeakEstimate`**: $P_m=\exp(-m/2+3/4-1/(12m))(1+o(1/m))$.
-   [`band_iff_peak`](Sudoku/PeakReduction.lean) proves this is equivalent
-   to `BandEstimate`. The precision matters because of the power $2m$.
+1. **`CumulantEstimate`**: $L_m=-m/2+3/4-1/(12m)+o(1/m)$.
+   This implies `PeakEstimate`, which is
+   [equivalent](Sudoku/PeakReduction.lean) to `BandEstimate`.
 2. **`GraphEstimate`**: for some constant $C$, eventually the sum of absolute
    diagram weights with $a$ active bands and $b$ active stacks is at most
    $(C/m)^{a+b}$ for all $2\le a,b\le m$. The spectral energy bound and its

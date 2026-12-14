@@ -16,9 +16,9 @@ open Finset
 noncomputable section
 variable {m : ℕ} {z : Cell m → ℂ}
 
-theorem regular_pair (hc : CenteredAtOne z) (hn : ∀ e, ‖z e - 1‖ ≤ 3)
+theorem regular_pair {L : ℝ} (hc : CenteredAtOne z) (hn : ∀ e, ‖z e - 1‖ ≤ L)
     (hl : LineBound (z - 1) (1 / 4096)) :
-    Regular (permMatrix z) 3 ∧ Regular (blockSquare z) 3 := by
+    Regular (permMatrix z) L ∧ Regular (blockSquare z) L := by
   have he (n : ℕ) : (n : ℝ) * (1 / 4096) = n / 128 / 32 := by ring
   refine ⟨⟨⟨fun i ↦ (hl.cols i).trans_eq (he m), fun j ↦ (hl.rows j).trans_eq (he m)⟩,
     ⟨fun i j ↦ hn (j,i), fun i ↦ ?_, fun j ↦ ?_⟩⟩,
@@ -44,16 +44,16 @@ private theorem block_sum {R : Type} [CommSemiring R] (f : ℂ → R) (v : Cell 
   rw [← mul_sum, sum_slots (fun j ↦ ∑ i, f (v (j,i)))]
   ring
 
-theorem ratioResponse_bound (hm : 0 < m) (ha : Regular (permMatrix z) 3)
-    (hb : Regular (blockSquare z) 3) (v : Cell m → ℂ) :
-    ‖ratioResponse z v‖ ≤ 1179648 * ∑ e, ‖v e‖ := by
+theorem ratioResponse_linear {L : ℝ} (hm : 0 < m) (hl : 0 ≤ L) (ha : Regular (permMatrix z) L)
+    (hb : Regular (blockSquare z) L) (v : Cell m → ℂ) :
+    ‖ratioResponse z v‖ ≤ 393216 * L * ∑ e, ‖v e‖ := by
   let s := ∑ j, ∑ i, v (j,i)
   let u := ∑ j, ∑ i, ‖v (j,i)‖
   have h₁ : ‖(m : ℂ) ^ 2 * response (permMatrix z) (permMatrix v) - m * s‖ ≤
-      196608 * 3 * u := response_bound ha (permMatrix v)
+      196608 * L * u := response_bound ha (permMatrix v)
   have h₂ := response_bound hb (blockSquare v)
   rw [block_sum (fun x ↦ x) v, block_sum norm v, Nat.cast_pow] at h₂
-  have ht : ‖response (blockSquare z) (blockSquare v) - m * s‖ ≤ 196608 * 3 * u := by
+  have ht : ‖response (blockSquare z) (blockSquare v) - m * s‖ ≤ 196608 * L * u := by
     apply le_of_mul_le_mul_left _ (by positivity : 0 < (m : ℝ) ^ 6)
     rw [← Complex.norm_natCast, ← norm_pow, ← norm_mul, norm_pow, Complex.norm_natCast,
       show (m : ℂ) ^ 6 * (response (blockSquare z) (blockSquare v) - m * s) =
@@ -63,10 +63,15 @@ theorem ratioResponse_bound (hm : 0 < m) (ha : Regular (permMatrix z) 3)
     have hpow : (m : ℝ) ^ 4 ≤ (m : ℝ) ^ 6 :=
       pow_le_pow_right₀ (by exact_mod_cast hm) (by decide)
     have hu : 0 ≤ u := by unfold u; positivity
-    unfold u at *
-    linarith [mul_le_mul_of_nonneg_right hpow hu]
+    simpa only [u,mul_assoc,mul_comm,mul_left_comm] using
+      mul_le_mul_of_nonneg_right hpow (by positivity : 0 ≤ 196608 * L * u)
   rw [ratioResponse, ← sub_sub_sub_cancel_right _ _ ((m : ℂ) * s), Fintype.sum_prod_type]
   exact (norm_sub_le_of_le h₁ ht).trans_eq (by unfold u; ring)
+
+theorem ratioResponse_bound (hm : 0 < m) (ha : Regular (permMatrix z) 3)
+    (hb : Regular (blockSquare z) 3) (v : Cell m → ℂ) :
+    ‖ratioResponse z v‖ ≤ 1179648 * ∑ e, ‖v e‖ := by
+  exact (ratioResponse_linear hm (by norm_num) ha hb v).trans_eq (by ring)
 
 private theorem power_deriv {f : ℝ → ℂ} {t : ℝ} {v : ℂ}
     (h : HasDerivAt f (f t * v) t) (k : ℕ) :
