@@ -42,6 +42,28 @@ independent uniform boxes. It does not use $S(m)$.
 | [GraphSum](Sudoku/GraphSum.lean) | Summation of support-size bounds gives a fourth-power error |
 | [Reduction](Sudoku/Reduction.lean) | Given the band estimate, the target is equivalent to $Q\to1$ |
 
+## Permanent estimates
+
+Write $J$ for the all-ones matrix and $A=J+E$ for a complex matrix with
+$\max_{i,j}|E_{ij}|\le\delta\le 1/20$.
+[Flatness](Sudoku/Flatness.lean) proves that the permanent is nonzero
+and that replacing one row or column within this neighbourhood changes
+the permanent by at most $3\delta$ relative to its old value.
+
+If all row and column sums of $E$ vanish, [Submatrices](Sudoku/Submatrices.lean)
+gives two sharper bounds:
+
+- In an $n\times n$ submatrix of an $m\times m$ matrix, exchanging one
+  retained row or column for an omitted one costs at most $5(m-n)\delta/n$
+  in relative error for $0<n<m$.
+- Deleting row $i$ and column $j$ gives
+  $\left|m\,\operatorname{per}(A_{-ij})/\operatorname{per}(A)-1\right|\le 22\delta/m$.
+
+The proof in [Residual](Sudoku/Residual.lean) tracks a bound on the row
+and column sums of the perturbation. Each deletion increases it by at
+most $\delta$. These uniform bounds do not yet give the finer estimates
+in terms of individual entries and the Frobenius norm needed in the draft.
+
 ## Remaining proof obligations
 
 [`Sudoku.statement_of_graphs`](Sudoku/GraphSum.lean) takes two explicit
