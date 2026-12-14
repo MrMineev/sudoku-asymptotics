@@ -241,6 +241,19 @@ $$
 
 Thus no separate approximation is needed for matrices with a few exceptions.
 
+### A third-order scheme
+
+[CumulantStep](Sudoku/CumulantStep.lean) takes $G_S$ to be the sum of the
+first three conditional cumulants of $f$, divided by their respective
+factorials, averaging the cells in $S$. Subtract the corresponding terms
+for $S\cup\{j\}$ before exponentiating. For the three differences $a,b,c$,
+the polynomial $1+a+b+c+a^2/2+ab+a^3/6$ averages to exactly one over $j$.
+If their norms are bounded by $t,t^2,t^3$ with $t\le 1/100$,
+[cumulant_bound](Sudoku/CumulantBound.lean) gives the preceding bound with
+$\epsilon=400t^4$. In particular, $t=O(m^{-9/10})$ would suffice.
+The increment bounds and evaluation of the full cumulants for the log
+comparison ratio remain to be established.
+
 ## Remaining proof obligations
 
 [`Sudoku.statement_of_peak`](Sudoku/PeakReduction.lean) takes two explicit

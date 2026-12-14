@@ -58,6 +58,9 @@ run_cmd do
       ``Sudoku.AnalyticWeights.Scheme.majorize, ``Sudoku.AnalyticWeights.Scheme.approximate,
       ``Sudoku.Mesh.frozen_regular, ``Sudoku.Mesh.frozen_bound, ``Sudoku.Mesh.enlarged_cutoff,
       ``Sudoku.Mesh.frozen_identity, ``Sudoku.Mesh.frozen_expansion, ``Sudoku.Mesh.comparison_bound,
+      ``Sudoku.AnalyticWeights.Graded.error, ``Sudoku.AnalyticWeights.cubic_cancel,
+      ``Sudoku.AnalyticWeights.cubic_defect, ``Sudoku.AnalyticWeights.LocalLaw.envelope_empty,
+      ``Sudoku.AnalyticWeights.LocalLaw.cubic_scheme, ``Sudoku.Mesh.cumulant_bound,
       ``Sudoku.balance_inversion, ``Sudoku.band_iff_fourier, ``Sudoku.permanent_ratio,
       ``Sudoku.permanent_ne_zero, ``Sudoku.column_flatness, ``Sudoku.row_flatness,
       ``Sudoku.exchange_column, ``Sudoku.exchange_row, ``Sudoku.normalized_minor] do

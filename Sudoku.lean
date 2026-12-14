@@ -11,6 +11,7 @@ public import Sudoku.ProductTail
 public import Sudoku.NearLaw
 public import Sudoku.EnvelopeStep
 public import Sudoku.FrozenBound
+public import Sudoku.CumulantBound
 public import Sudoku.GraphSum
 public import Sudoku.Fourier
 public import Sudoku.Submatrices
