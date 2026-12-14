@@ -5,6 +5,7 @@ public import Sudoku.BadLines
 public import Sudoku.GaugeCover
 public import Sudoku.TiltSum
 public import Sudoku.Cutoff
+public import Sudoku.PeakReduction
 public import Sudoku.GraphSum
 public import Sudoku.Fourier
 public import Sudoku.Submatrices

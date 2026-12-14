@@ -35,6 +35,12 @@ run_cmd do
       ``Sudoku.Mesh.broad, ``Sudoku.Mesh.cost_bound, ``Sudoku.Mesh.mass_skeleton,
       ``Sudoku.Mesh.close_tail, ``Sudoku.Mesh.sparse_nonzero, ``Sudoku.Mesh.sparse_comparison,
       ``Sudoku.Mesh.sparse_error, ``Sudoku.Mesh.cutoff_small, ``Sudoku.Mesh.cutoff_error,
+      ``Sudoku.swap_expansion, ``Sudoku.swap_bound, ``Sudoku.Mesh.aligned_of_not_spread,
+      ``Sudoku.Mesh.spread_or_flip, ``Sudoku.Mesh.deletion, ``Sudoku.Mesh.average_restrict,
+      ``Sudoku.Mesh.exterior_step, ``Sudoku.Mesh.deletion_cost, ``Sudoku.Mesh.total_bound,
+      ``Sudoku.Mesh.exterior_bound, ``Sudoku.Mesh.remaining_le, ``Sudoku.Mesh.outer_tail,
+      ``Sudoku.band_iff_relative, ``Sudoku.peak_error, ``Sudoku.band_iff_peak,
+      ``Sudoku.statement_of_peak,
       ``Sudoku.balance_inversion, ``Sudoku.band_iff_fourier, ``Sudoku.permanent_ratio,
       ``Sudoku.permanent_ne_zero, ``Sudoku.column_flatness, ``Sudoku.row_flatness,
       ``Sudoku.exchange_column, ``Sudoku.exchange_row, ``Sudoku.normalized_minor] do

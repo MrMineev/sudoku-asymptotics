@@ -157,18 +157,33 @@ outliers. It is [pole-free](Sudoku/SparseRegion.lean) for large $m$.
 `Mesh.cutoff_error` bounds the Fourier contribution outside this region
 that admits a unit gauge with all absolute line means at most $10^{-22}$
 by the skeleton prefactor times $\exp(-m^{21/20}/256)$, eventually.
-The contribution without such a gauge remains explicit as `Mesh.remaining`.
+
+Without such a gauge, [Spread](Sudoku/Spread.lean) finds two rows or
+columns with large rectangle defects. [Deletion](Sudoku/Deletion.lean)
+bounds the absolute integrand by that of a two-line minor times
+$\exp(-c m^2)$ for a fixed $c>0$. Summing over all choices costs at
+most $m^4$, and restricting the mesh to the minor preserves uniformity.
+[TotalBound](Sudoku/TotalBound.lean) then controls the absolute mesh
+average by induction, keeping $q$ fixed across dimensions.
+
+Thus [OuterTail](Sudoku/OuterTail.lean) gives, for all sufficiently large $m$,
+
+```math
+\left|T_m-\frac{(N!)^{2m}}{(m^3)!}P_m\right|
+\le \frac{(N!)^{2m}}{(m^3)!}\exp(-m^{21/20}/512),
+```
+
+where $P_m$ is the complex table average of the comparison ratio
+restricted to the pole-free region. It still includes sparse exceptions.
 
 ## Remaining proof obligations
 
-[`Sudoku.statement_of_graphs`](Sudoku/GraphSum.lean) takes two explicit
+[`Sudoku.statement_of_peak`](Sudoku/PeakReduction.lean) takes two explicit
 hypotheses. Neither is an axiom or a proved theorem.
 
-1. **`BandEstimate`**: the bracket in the target equals $T_m$ up to a
-   factor $\exp(o(1/m))$. The precision matters because of the power $2m$.
-   [`band_iff_fourier`](Sudoku/Fourier.lean) gives the equivalent estimate
-   for a finite average of the normalized permanent power over roots of
-   unity. Evaluating that average asymptotically remains open in Lean.
+1. **`PeakEstimate`**: $P_m=\exp(-m/2+3/4-1/(12m))(1+o(1/m))$.
+   [`band_iff_peak`](Sudoku/PeakReduction.lean) proves this is equivalent
+   to `BandEstimate`. The precision matters because of the power $2m$.
 2. **`GraphEstimate`**: for some constant $C$, eventually the sum of absolute
    diagram weights with $a$ active bands and $b$ active stacks is at most
    $(C/m)^{a+b}$ for all $2\le a,b\le m$. The spectral energy bound and its
