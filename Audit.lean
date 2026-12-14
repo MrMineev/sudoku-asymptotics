@@ -7,6 +7,9 @@ run_cmd do
       ``Sudoku.band_count, ``Sudoku.balance_prob, ``Sudoku.sum_K, ``Sudoku.count_exact,
       ``Sudoku.Q_graphs, ``Sudoku.graph_error, ``Sudoku.statement_iff_dependence,
       ``Sudoku.statement_of_graphs, ``Sudoku.skeleton_coefficient,
+      ``Sudoku.uniform_allocation_count, ``Sudoku.margin_permanent, ``Sudoku.frequency_filter,
+      ``Sudoku.margin_projection, ``Sudoku.ratio_invariant, ``Sudoku.table_comparison,
+      ``Sudoku.region_comparison, ``Sudoku.tableAverage_one, ``Sudoku.skeleton_comparison,
       ``Sudoku.balance_inversion, ``Sudoku.band_iff_fourier, ``Sudoku.permanent_ratio,
       ``Sudoku.permanent_ne_zero, ``Sudoku.column_flatness, ``Sudoku.row_flatness,
       ``Sudoku.exchange_column, ``Sudoku.exchange_row, ``Sudoku.normalized_minor] do

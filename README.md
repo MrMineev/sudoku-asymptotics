@@ -36,6 +36,10 @@ independent uniform boxes. It does not use $S(m)$.
 | [Sampling](Sudoku/Sampling.lean) | Permutation sampling identity and uniform one-word marginals |
 | [Permanent](Sudoku/Permanent.lean) | $T_m$ is the coefficient of $\prod_{i,r}z_{ir}^m$ in $\operatorname{per}(Z)^N$ |
 | [Fourier](Sudoku/Fourier.lean) | Exact Fourier inversion of the balance probability for every mesh size $q>N$ |
+| [Allocation](Sudoku/Allocation.lean) | The permanent of the block matrix counts pairs of allocations with equal margins |
+| [Margins](Sudoku/Margins.lean) | Row and column phase sums impose the margins exactly when $q>m^3$ |
+| [Comparison](Sudoku/Comparison.lean) | Invariant test functions give the same sum before and after the margin projection |
+| [TableAverage](Sudoku/TableAverage.lean) | Exact split of $T_m$ into a normalized complex average times the factorial prefactor and a Fourier tail |
 | [Kernel](Sudoku/Kernel.lean) | Symmetric stochastic transition from row words to column words |
 | [Diagrams](Sudoku/Diagrams.lean) | Expansion of $Q$ over subsets of band–stack pairs |
 | [Leaves](Sudoku/Leaves.lean) | Every graph with a degree-one vertex contributes zero |
