@@ -50,21 +50,27 @@ def root (m : ℕ) := Complex.exp (2 * Real.pi * Complex.I / ((m^4 : ℕ) : ℂ)
 def points (m : ℕ) := meshPoint (q := m^4) (root m)
 def weights (m : ℕ) := nearLaw (q := m^4) (root m) m
 
-def radial (m : ℕ) (a : ℂ) :=
-  AnalyticWeights.envelope (dilate (points m) a) (weights m) (logRatio (m := m)) univ 1
+def radialWith (m : ℕ) (p : Fin (m^4) → ℂ) (a : ℂ) :=
+  AnalyticWeights.envelope (dilate (points m) a) p (logRatio (m := m)) univ 1
+
+def radial (m : ℕ) := radialWith m (weights m)
 
 theorem radial_one (m : ℕ) : radial m 1 = logPeak m := by
   have h : dilate (points m) 1 = points m := by funext i; simp [dilate]
-  rw [radial,h]
+  rw [radial,radialWith,h]
   rfl
 
-theorem radial_bound (hm : 0 < m) (h : LocalLaw (points m) (weights m) 1 (radius m))
-    {a : ℂ} (ha : ‖a‖ * radius m ≤ 1/10^7) : ‖radial m a‖ ≤ (m:ℝ)^2 := by
+theorem radialWith_bound {p : Fin (m^4) → ℂ} {r : ℝ} (hm : 0 < m) (h : LocalLaw (points m) p 1 r)
+    {a : ℂ} (ha : ‖a‖ * r ≤ 1/10^7) : ‖radialWith m p a‖ ≤ (m:ℝ)^2 := by
   have h' := h.dilate (by norm_num : (0:ℝ) < 1/10^7) ha
   have hi := h'.increments (logRatio_regular hm (by norm_num) le_rfl)
     (by norm_num) (logRatio_oscillation hm (by norm_num) le_rfl)
-  simpa only [card_univ,show Fintype.card (Cell m) = m^2 by simp [Cell,sq],Nat.cast_pow,radial]
+  simpa only [card_univ,show Fintype.card (Cell m) = m^2 by simp [Cell,sq],Nat.cast_pow,radialWith]
     using h'.envelope_bound hi (by norm_num) logRatio_one univ
+
+theorem radial_bound (hm : 0 < m) (h : LocalLaw (points m) (weights m) 1 (radius m))
+    {a : ℂ} (ha : ‖a‖ * radius m ≤ 1/10^7) : ‖radial m a‖ ≤ (m:ℝ)^2 :=
+  radialWith_bound hm h ha
 
 end Mesh
 end

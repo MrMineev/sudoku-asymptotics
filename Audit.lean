@@ -76,6 +76,11 @@ run_cmd do
       ``Sudoku.Mesh.radial_one, ``Sudoku.Mesh.radial_bound, ``Sudoku.Mesh.logRatio_curve,
       ``Sudoku.Mesh.radial_analytic, ``Sudoku.Mesh.taylor_error, ``Sudoku.Mesh.eventual_law,
       ``Sudoku.Mesh.radial_tail, ``Sudoku.Mesh.cumulants_iff_sixth, ``Sudoku.Mesh.statement_of_sixth,
+      ``Sudoku.Mesh.radialWith_bound, ``Sudoku.Mesh.radialWith_analytic,
+      ``Sudoku.Mesh.blend_zero, ``Sudoku.Mesh.blend_one, ``Sudoku.Mesh.farCost_small,
+      ``Sudoku.Mesh.variation_gap, ``Sudoku.Mesh.blend_law, ``Sudoku.Mesh.blend_diff,
+      ``Sudoku.Mesh.fullRadial_close, ``Sudoku.Mesh.fullRadial_coeff, ``Sudoku.Mesh.sixth_gap,
+      ``Sudoku.Mesh.sixth_iff_full, ``Sudoku.Mesh.statement_of_full,
       ``Sudoku.balance_inversion, ``Sudoku.band_iff_fourier, ``Sudoku.permanent_ratio,
       ``Sudoku.permanent_ne_zero, ``Sudoku.column_flatness, ``Sudoku.row_flatness,
       ``Sudoku.exchange_column, ``Sudoku.exchange_row, ``Sudoku.normalized_minor] do

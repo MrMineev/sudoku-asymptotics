@@ -291,12 +291,22 @@ cumulant increments one cell at a time. The
 [Taylor remainder](Sudoku/RadialTail.lean) after degree six at $a=1$ is
 at most $2m^2/R^7=O(m^{-23/20})$ for $R\ge 2$.
 
+For these coefficients we can restore the full mesh, where the one-cell
+moments are exact. [MeshBlend](Sudoku/MeshBlend.lean) interpolates the
+weights as $p_{\rm full}+t(p_{\rm near}-p_{\rm full})$. For large $m$
+their total variation stays below four even for $|t|\le m^4$.
+For $|a|\le 10^{-8}$ the same cumulant bound applies to these weights.
+[FullRadial](Sudoku/FullRadial.lean) uses Taylor's estimate in $t$ to
+bound the change from $t=0$ to $t=1$ by $2/m^2$, then Cauchy's estimate
+in $a$ to get an $o(1/m)$ error for each fixed coefficient. This does
+not require a logarithm on the full mesh at $a=1$.
+
 ## Remaining proof obligations
 
-[`Sudoku.Mesh.statement_of_sixth`](Sudoku/RadialTail.lean) takes two explicit
+[`Sudoku.Mesh.statement_of_full`](Sudoku/FullRadial.lean) takes two explicit
 hypotheses. Neither is an axiom or a proved theorem.
 
-1. **`SixthEstimate`**: $\sum_{j=0}^6 [a^j] L_m(a)=-m/2+3/4-1/(12m)+o(1/m)$.
+1. **`FullEstimate`**: $\sum_{j=0}^6 [a^j] L_{m,\rm full}(a)=-m/2+3/4-1/(12m)+o(1/m)$.
    This implies `PeakEstimate`, which is
    [equivalent](Sudoku/PeakReduction.lean) to `BandEstimate`.
 2. **`GraphEstimate`**: for some constant $C$, eventually the sum of absolute

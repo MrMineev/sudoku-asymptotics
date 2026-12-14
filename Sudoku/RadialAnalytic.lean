@@ -35,15 +35,16 @@ theorem logRatio_curve (hm : 0 < m) {z : ℂ → Cell m → ℂ} {a : ℂ}
     ((hc.eventually (isOpen_ball.eventually_mem ha)).mono fun _ hs ↦ exp_logRatio hm hs)
     hf.hasDerivAt).differentiableAt
 
-theorem radial_analytic (hm : 0 < m) (h : LocalLaw (points m) (weights m) 1 (radius m))
-    {a : ℂ} (ha : ‖a‖ * radius m ≤ 1/10^7) : DifferentiableAt ℂ (radial m) a := by
+theorem radialWith_analytic {p : Fin (m^4) → ℂ} {r : ℝ} (hm : 0 < m)
+    (h : LocalLaw (points m) p 1 r) {a : ℂ} (ha : ‖a‖ * r ≤ 1/10^7) :
+    DifferentiableAt ℂ (radialWith m p) a := by
   have h' := h.dilate (by norm_num : (0:ℝ) < 1/10^7) ha
-  have hd (n : ℕ) : DifferentiableAt ℂ (fun b ↦ AnalyticWeights.moment (dilate (points m) b) (weights m)
+  have hd (n : ℕ) : DifferentiableAt ℂ (fun b ↦ AnalyticWeights.moment (dilate (points m) b) p
       (logRatio (m := m)) univ 1 n) a := by
     unfold AnalyticWeights.moment partialAvg
     apply DifferentiableAt.fun_sum
     intro k _
-    by_cases hk : (∏ i, weights m (k i)) = 0
+    by_cases hk : (∏ i, p (k i)) = 0
     · simp only [hk,zero_mul]
       exact differentiableAt_const _
     apply DifferentiableAt.const_mul
@@ -59,6 +60,10 @@ theorem radial_analytic (hm : 0 < m) (h : LocalLaw (points m) (weights m) 1 (rad
   exact ((hd 1).add (((hd 2).sub ((hd 1).pow 2)).div_const _)).add
     ((((hd 3).sub (((hd 1).const_mul _).mul (hd 2))).add
       (((hd 1).pow 3).const_mul _)).div_const _)
+
+theorem radial_analytic (hm : 0 < m) (h : LocalLaw (points m) (weights m) 1 (radius m))
+    {a : ℂ} (ha : ‖a‖ * radius m ≤ 1/10^7) : DifferentiableAt ℂ (radial m) a :=
+  radialWith_analytic hm h ha
 
 end
 end
