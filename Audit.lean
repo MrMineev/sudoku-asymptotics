@@ -9,7 +9,9 @@ run_cmd do
       ``Sudoku.statement_of_graphs, ``Sudoku.skeleton_coefficient,
       ``Sudoku.balance_inversion, ``Sudoku.band_iff_fourier, ``Sudoku.permanent_ratio,
       ``Sudoku.permanent_ne_zero, ``Sudoku.column_flatness, ``Sudoku.row_flatness,
-      ``Sudoku.exchange_column, ``Sudoku.exchange_row, ``Sudoku.normalized_minor] do
+      ``Sudoku.exchange_column, ``Sudoku.exchange_row, ``Sudoku.normalized_minor,
+      ``Sudoku.local_ratio, ``Sudoku.variation_bound, ``Sudoku.per_deriv,
+      ``Sudoku.permanent_log_bound] do
     let deps ← collectAxioms name
     for ax in deps do
       unless [``propext, ``Classical.choice, ``Quot.sound].contains ax do
