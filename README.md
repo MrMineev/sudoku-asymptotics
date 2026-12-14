@@ -40,6 +40,8 @@ independent uniform boxes. It does not use $S(m)$.
 | [Margins](Sudoku/Margins.lean) | Row and column phase sums impose the margins exactly when $q>m^3$ |
 | [Comparison](Sudoku/Comparison.lean) | Invariant test functions give the same sum before and after the margin projection |
 | [TableAverage](Sudoku/TableAverage.lean) | Exact split of $T_m$ into a normalized complex average times the factorial prefactor and a Fourier tail |
+| [Scaling](Sudoku/Scaling.lean) | Complex row and column scaling by contraction when every line has mean absolute deviation from one at most $1/100$, including sparse exceptions |
+| [Central](Sudoku/Central.lean) | A rescaling-invariant region containing the $1/220$ neighbourhood of all ones, on which both permanents are nonzero |
 | [Kernel](Sudoku/Kernel.lean) | Symmetric stochastic transition from row words to column words |
 | [Diagrams](Sudoku/Diagrams.lean) | Expansion of $Q$ over subsets of band–stack pairs |
 | [Leaves](Sudoku/Leaves.lean) | Every graph with a degree-one vertex contributes zero |
