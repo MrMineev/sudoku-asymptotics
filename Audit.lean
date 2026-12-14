@@ -29,6 +29,12 @@ run_cmd do
       ``Sudoku.Mesh.charge_identity, ``Sudoku.Mesh.charge, ``Sudoku.Mesh.tilted,
       ``Sudoku.Mesh.cell_bound, ``Sudoku.Mesh.cell_sum, ``Sudoku.Mesh.weight_sum,
       ``Sudoku.Mesh.balanced_sum, ``Sudoku.Mesh.close_sum,
+      ``Sudoku.Mesh.half_sum, ``Sudoku.Mesh.kernel_binomial, ``Sudoku.Mesh.scalar_bound,
+      ``Sudoku.Mesh.stirling_gap, ``Sudoku.Mesh.middle_identity, ``Sudoku.Mesh.middle_twice,
+      ``Sudoku.Mesh.scalar_mass, ``Sudoku.Mesh.mass_ratio, ``Sudoku.Mesh.narrow,
+      ``Sudoku.Mesh.broad, ``Sudoku.Mesh.cost_bound, ``Sudoku.Mesh.mass_skeleton,
+      ``Sudoku.Mesh.close_tail, ``Sudoku.Mesh.sparse_nonzero, ``Sudoku.Mesh.sparse_comparison,
+      ``Sudoku.Mesh.sparse_error, ``Sudoku.Mesh.cutoff_small, ``Sudoku.Mesh.cutoff_error,
       ``Sudoku.balance_inversion, ``Sudoku.band_iff_fourier, ``Sudoku.permanent_ratio,
       ``Sudoku.permanent_ne_zero, ``Sudoku.column_flatness, ``Sudoku.row_flatness,
       ``Sudoku.exchange_column, ``Sudoku.exchange_row, ``Sudoku.normalized_minor] do

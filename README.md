@@ -142,7 +142,22 @@ $$4^m\exp(4\cdot10^{11}m-Kt)
 where $t=m\rho^2/128$ and $I(r)=\sum_{j=0}^{q-1}\exp(-r(1-\Re\zeta^j))$.
 The proof applies for $m\ge 2\cdot10^{10}$. It sums over bad lines
 but uses an exponential tilt instead of listing outlier locations.
-The scalar sums and the part without a close gauge still need estimates.
+
+[Scalar](Sudoku/Scalar.lean) compares the exponential twice with powers
+of $(1+\Re z)/2$. Their mesh averages are exact central binomial
+coefficients divided by powers of four. With $p_n=(n/e)^n/n!$,
+[Poisson](Sudoku/Poisson.lean) proves $I(r)\le q p_n e^{401/n}$
+for integers $1\le n\le r$ with $4n<q$. Consequently the bracket above
+is at most $q p_m e^{700000001/m}$ when $t\ge1+\log m$.
+
+[Cutoff](Sudoku/Cutoff.lean) takes $q=m^4$, $\rho=m^{-9/20}$ and
+$K=\lfloor m^{19/20}\rfloor+1$. The comparison region consists of
+matrices admitting a unit-modulus representative with fewer than $K$
+outliers. It is [pole-free](Sudoku/SparseRegion.lean) for large $m$.
+`Mesh.cutoff_error` bounds the Fourier contribution outside this region
+that admits a unit gauge with all absolute line means at most $10^{-22}$
+by the skeleton prefactor times $\exp(-m^{21/20}/256)$, eventually.
+The contribution without such a gauge remains explicit as `Mesh.remaining`.
 
 ## Remaining proof obligations
 
