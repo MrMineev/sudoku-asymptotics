@@ -11,6 +11,10 @@ run_cmd do
       ``Sudoku.margin_projection, ``Sudoku.ratio_invariant, ``Sudoku.table_comparison,
       ``Sudoku.region_comparison, ``Sudoku.tableAverage_one, ``Sudoku.skeleton_comparison,
       ``Sudoku.balance_inversion, ``Sudoku.band_iff_fourier, ``Sudoku.permanent_ratio,
+      ``Sudoku.swap_expansion, ``Sudoku.swap_bound, ``Sudoku.loss_sum, ``Sudoku.loss_bound,
+      ``Sudoku.permanent_damping, ``Sudoku.PhaseDistanceAtLeast.energy,
+      ``Sudoku.PhaseOutliers.distance, ``Sudoku.integrand_decay, ``Sudoku.skeleton_cost,
+      ``Sudoku.distance_tail, ``Sudoku.far_tail,
       ``Sudoku.permanent_ne_zero, ``Sudoku.column_flatness, ``Sudoku.row_flatness,
       ``Sudoku.exchange_column, ``Sudoku.exchange_row, ``Sudoku.normalized_minor] do
     let deps ← collectAxioms name
