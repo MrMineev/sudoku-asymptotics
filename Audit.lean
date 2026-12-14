@@ -88,6 +88,9 @@ run_cmd do
       ``Sudoku.Mesh.fullRadial_moments, ``Sudoku.Mesh.rawMoment_deriv, ``Sudoku.Mesh.three_cells,
       ``Sudoku.Mesh.fullRadial_sparse, ``Sudoku.Mesh.sparseJet_zero, ``Sudoku.Mesh.sparseJet_one,
       ``Sudoku.Mesh.sparse_low, ``Sudoku.Mesh.full_iff_sparse, ``Sudoku.Mesh.statement_of_sparse,
+      ``Sudoku.Mesh.marked_step, ``Sudoku.Mesh.marked_jet, ``Sudoku.Mesh.permutation_extensions,
+      ``Sudoku.Mesh.permSum_jet, ``Sudoku.Mesh.liftCount_eq, ``Sudoku.Mesh.normalized_jet,
+      ``Sudoku.Mesh.small_jet, ``Sudoku.Mesh.large_jet,
       ``Sudoku.balance_inversion, ``Sudoku.band_iff_fourier, ``Sudoku.permanent_ratio,
       ``Sudoku.permanent_ne_zero, ``Sudoku.column_flatness, ``Sudoku.row_flatness,
       ``Sudoku.exchange_column, ``Sudoku.exchange_row, ``Sudoku.normalized_minor] do
