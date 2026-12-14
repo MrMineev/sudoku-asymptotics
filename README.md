@@ -283,12 +283,20 @@ $$
 
 uses the normalized complex product weights on the near mesh.
 
+Replace each mesh point $z$ by $1+a(z-1)$ and denote the resulting sum of
+cumulants by $L_m(a)$, so $L_m(1)=L_m$. On $|a|\le R=10^{-7}m^{9/20}$
+this function is [holomorphic](Sudoku/RadialAnalytic.lean) and
+[bounded by $m^2$](Sudoku/RadialBound.lean), by telescoping the conditional
+cumulant increments one cell at a time. The
+[Taylor remainder](Sudoku/RadialTail.lean) after degree six at $a=1$ is
+at most $2m^2/R^7=O(m^{-23/20})$ for $R\ge 2$.
+
 ## Remaining proof obligations
 
-[`Sudoku.Mesh.statement_of_cumulants`](Sudoku/CumulantReduction.lean) takes two explicit
+[`Sudoku.Mesh.statement_of_sixth`](Sudoku/RadialTail.lean) takes two explicit
 hypotheses. Neither is an axiom or a proved theorem.
 
-1. **`CumulantEstimate`**: $L_m=-m/2+3/4-1/(12m)+o(1/m)$.
+1. **`SixthEstimate`**: $\sum_{j=0}^6 [a^j] L_m(a)=-m/2+3/4-1/(12m)+o(1/m)$.
    This implies `PeakEstimate`, which is
    [equivalent](Sudoku/PeakReduction.lean) to `BandEstimate`.
 2. **`GraphEstimate`**: for some constant $C$, eventually the sum of absolute

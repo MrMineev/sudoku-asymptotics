@@ -72,6 +72,10 @@ run_cmd do
       ``Sudoku.Mesh.defect_small, ``Sudoku.Mesh.raw_cumulants,
       ``Sudoku.Mesh.normalized_raw_error, ``Sudoku.Mesh.peak_of_cumulants,
       ``Sudoku.Mesh.statement_of_cumulants,
+      ``Sudoku.AnalyticWeights.LocalLaw.envelope_bound, ``Sudoku.AnalyticWeights.LocalLaw.dilate,
+      ``Sudoku.Mesh.radial_one, ``Sudoku.Mesh.radial_bound, ``Sudoku.Mesh.logRatio_curve,
+      ``Sudoku.Mesh.radial_analytic, ``Sudoku.Mesh.taylor_error, ``Sudoku.Mesh.eventual_law,
+      ``Sudoku.Mesh.radial_tail, ``Sudoku.Mesh.cumulants_iff_sixth, ``Sudoku.Mesh.statement_of_sixth,
       ``Sudoku.balance_inversion, ``Sudoku.band_iff_fourier, ``Sudoku.permanent_ratio,
       ``Sudoku.permanent_ne_zero, ``Sudoku.column_flatness, ``Sudoku.row_flatness,
       ``Sudoku.exchange_column, ``Sudoku.exchange_row, ``Sudoku.normalized_minor] do
