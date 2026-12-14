@@ -176,6 +176,27 @@ Thus [OuterTail](Sudoku/OuterTail.lean) gives, for all sufficiently large $m$,
 where $P_m$ is the complex table average of the comparison ratio
 restricted to the pole-free region. It still includes sparse exceptions.
 
+## Independent cell weights
+
+[ProductTable](Sudoku/ProductTable.lean) replaces the multinomial weight
+in any gauge-invariant average by a product of one-cell weights, exactly
+for $q>m^3$ and $m>0$. Writing $w$ for a uniform mesh point, the weight is
+
+```math
+W_m(w)=\frac{m!}{m^m w^m}\sum_{j=0}^{m^2}\frac{(mw)^j}{j!}.
+```
+
+[RowModes](Sudoku/RowModes.lean) shows why the finite cutoff works:
+rotating just one row forces its degree to equal $m^2$. Thus all
+surviving terms have total degree $m^3$ and each cell degree is at most
+$m^2$. [ProductPeak](Sudoku/ProductPeak.lean) applies this to $P_m$.
+
+For $e_n=\mathbb E[W_m(w)(w-1)^n]$, [CellMoments](Sudoku/CellMoments.lean)
+proves $e_0=1$, $e_1=0$ and $me_{n+2}=-(n+1)(e_{n+1}+e_n)$.
+In particular $|e_n|\le 2^n n!m^{-\lceil n/2\rceil}$. Each identity
+or bound through degree $d$ requires $m^2+d<q$. These are complex
+weights, not probabilities.
+
 ## Remaining proof obligations
 
 [`Sudoku.statement_of_peak`](Sudoku/PeakReduction.lean) takes two explicit

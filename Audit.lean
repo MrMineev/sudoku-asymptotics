@@ -41,6 +41,10 @@ run_cmd do
       ``Sudoku.Mesh.exterior_bound, ``Sudoku.Mesh.remaining_le, ``Sudoku.Mesh.outer_tail,
       ``Sudoku.band_iff_relative, ``Sudoku.peak_error, ``Sudoku.band_iff_peak,
       ``Sudoku.statement_of_peak,
+      ``Sudoku.Mesh.mode_rows, ``Sudoku.Mesh.mode_total, ``Sudoku.Mesh.mode_cell,
+      ``Sudoku.Mesh.product_table, ``Sudoku.Mesh.peak_product, ``Sudoku.Mesh.product_factor,
+      ``Sudoku.Mesh.cell_power, ``Sudoku.Mesh.mixed_difference, ``Sudoku.Mesh.moment_zero,
+      ``Sudoku.Mesh.moment_one, ``Sudoku.Mesh.moment_step, ``Sudoku.Mesh.moment_bound,
       ``Sudoku.balance_inversion, ``Sudoku.band_iff_fourier, ``Sudoku.permanent_ratio,
       ``Sudoku.permanent_ne_zero, ``Sudoku.column_flatness, ``Sudoku.row_flatness,
       ``Sudoku.exchange_column, ``Sudoku.exchange_row, ``Sudoku.normalized_minor] do
