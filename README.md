@@ -251,8 +251,21 @@ the polynomial $1+a+b+c+a^2/2+ab+a^3/6$ averages to exactly one over $j$.
 If their norms are bounded by $t,t^2,t^3$ with $t\le 1/100$,
 [cumulant_bound](Sudoku/CumulantBound.lean) gives the preceding bound with
 $\epsilon=400t^4$. In particular, $t=O(m^{-9/10})$ would suffice.
-The increment bounds and evaluation of the full cumulants for the log
-comparison ratio remain to be established.
+
+[StableAverage](Sudoku/StableAverage.lean) proves a shortcut to the increment
+bounds. Suppose $f$ changes by at most $d$ on changing any one coordinate
+in the enlarged polydisc. For $|a|\le 1/(16d)$, the relative change of
+$\exp(af)$ is at most $1/8$. Averaging out a cell preserves this same
+bound and nonvanishing: divide the difference by the second value, and
+apply Schwarz contraction with the second value as tilt.
+
+The quotient of the exponential averages before and after adding a cell
+is thus bounded by 3 throughout that disc in $a$. Its first three cumulants
+are the differences of the respective cumulants, by the product rule.
+[Oscillation](Sudoku/Oscillation.lean) applies Cauchy's estimates to the
+quotient, proving the increment hypotheses with $t=64d$.
+It remains to control the one-cell change of the log comparison ratio and
+evaluate its three full cumulants.
 
 ## Remaining proof obligations
 

@@ -61,6 +61,10 @@ run_cmd do
       ``Sudoku.AnalyticWeights.Graded.error, ``Sudoku.AnalyticWeights.cubic_cancel,
       ``Sudoku.AnalyticWeights.cubic_defect, ``Sudoku.AnalyticWeights.LocalLaw.envelope_empty,
       ``Sudoku.AnalyticWeights.LocalLaw.cubic_scheme, ``Sudoku.Mesh.cumulant_bound,
+      ``Sudoku.AnalyticWeights.LocalLaw.stable_partial, ``Sudoku.AnalyticWeights.LocalLaw.stable_ratio,
+      ``Sudoku.AnalyticWeights.Oscillation.stable, ``Sudoku.AnalyticWeights.tilt_moment,
+      ``Sudoku.AnalyticWeights.quotient_cumulants, ``Sudoku.AnalyticWeights.LocalLaw.increments,
+      ``Sudoku.Mesh.oscillation_bound,
       ``Sudoku.balance_inversion, ``Sudoku.band_iff_fourier, ``Sudoku.permanent_ratio,
       ``Sudoku.permanent_ne_zero, ``Sudoku.column_flatness, ``Sudoku.row_flatness,
       ``Sudoku.exchange_column, ``Sudoku.exchange_row, ``Sudoku.normalized_minor] do
