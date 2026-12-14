@@ -15,6 +15,7 @@ public import Sudoku.CumulantBound
 public import Sudoku.CumulantReduction
 public import Sudoku.RadialTail
 public import Sudoku.FullRadial
+public import Sudoku.SparseCumulants
 public import Sudoku.GraphSum
 public import Sudoku.Fourier
 public import Sudoku.Submatrices

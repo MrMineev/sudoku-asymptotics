@@ -301,12 +301,23 @@ bound the change from $t=0$ to $t=1$ by $2/m^2$, then Cauchy's estimate
 in $a$ to get an $o(1/m)$ error for each fixed coefficient. This does
 not require a logarithm on the full mesh at $a=1$.
 
+[CoordinateJets](Sudoku/CoordinateJets.lean) expands the $n$th radial
+derivative into mixed derivatives indexed by ordered $n$-tuples of cells.
+The [weight of a tuple](Sudoku/RepeatedCells.lean) is the product of the
+one-cell moments at its multiplicities. Since the first moment vanishes,
+every contributing cell occurs at least twice. Thus each derivative
+through degree six uses at most three distinct cells.
+[LogJets](Sudoku/LogJets.lean) applies this identity to the first three
+powers of the logarithm. [SparseCumulants](Sudoku/SparseCumulants.lean)
+combines their derivatives by the product rule and proves the constant
+and linear coefficients vanish.
+
 ## Remaining proof obligations
 
-[`Sudoku.Mesh.statement_of_full`](Sudoku/FullRadial.lean) takes two explicit
+[`Sudoku.Mesh.statement_of_sparse`](Sudoku/SparseCumulants.lean) takes two explicit
 hypotheses. Neither is an axiom or a proved theorem.
 
-1. **`FullEstimate`**: $\sum_{j=0}^6 [a^j] L_{m,\rm full}(a)=-m/2+3/4-1/(12m)+o(1/m)$.
+1. **`SparseEstimate`**: $\sum_{j=2}^6 \mathrm{sparseCoeff}(m,j)=-m/2+3/4-1/(12m)+o(1/m)$.
    This implies `PeakEstimate`, which is
    [equivalent](Sudoku/PeakReduction.lean) to `BandEstimate`.
 2. **`GraphEstimate`**: for some constant $C$, eventually the sum of absolute

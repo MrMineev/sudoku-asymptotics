@@ -81,6 +81,13 @@ run_cmd do
       ``Sudoku.Mesh.variation_gap, ``Sudoku.Mesh.blend_law, ``Sudoku.Mesh.blend_diff,
       ``Sudoku.Mesh.fullRadial_close, ``Sudoku.Mesh.fullRadial_coeff, ``Sudoku.Mesh.sixth_gap,
       ``Sudoku.Mesh.sixth_iff_full, ``Sudoku.Mesh.statement_of_full,
+      ``Sudoku.Mesh.ray_deriv, ``Sudoku.Mesh.coordinate_expansion, ``Sudoku.Mesh.ray_smooth,
+      ``Sudoku.Mesh.support_le, ``Sudoku.Mesh.tuple_average, ``Sudoku.Mesh.mean_deriv,
+      ``Sudoku.Mesh.cellMoment_one, ``Sudoku.Mesh.mean_repeated, ``Sudoku.Mesh.logRatio_analytic,
+      ``Sudoku.Mesh.logPower_analytic, ``Sudoku.Mesh.rawMoment_smooth,
+      ``Sudoku.Mesh.fullRadial_moments, ``Sudoku.Mesh.rawMoment_deriv, ``Sudoku.Mesh.three_cells,
+      ``Sudoku.Mesh.fullRadial_sparse, ``Sudoku.Mesh.sparseJet_zero, ``Sudoku.Mesh.sparseJet_one,
+      ``Sudoku.Mesh.sparse_low, ``Sudoku.Mesh.full_iff_sparse, ``Sudoku.Mesh.statement_of_sparse,
       ``Sudoku.balance_inversion, ``Sudoku.band_iff_fourier, ``Sudoku.permanent_ratio,
       ``Sudoku.permanent_ne_zero, ``Sudoku.column_flatness, ``Sudoku.row_flatness,
       ``Sudoku.exchange_column, ``Sudoku.exchange_row, ``Sudoku.normalized_minor] do
