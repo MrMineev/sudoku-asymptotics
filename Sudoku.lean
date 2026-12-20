@@ -21,6 +21,7 @@ public import Sudoku.LastThree
 public import Sudoku.WordEstimate
 public import Sudoku.FixedPatterns
 public import Sudoku.CompressedJets
+public import Sudoku.BandEstimate
 public import Sudoku.GraphSum
 public import Sudoku.Fourier
 public import Sudoku.Submatrices
