@@ -6,6 +6,8 @@ run_cmd do
   for name in [``SudokuTarget.statement_iff_ratio, ``Sudoku.boardEquiv,
       ``Sudoku.band_count, ``Sudoku.balance_prob, ``Sudoku.sum_K, ``Sudoku.count_exact,
       ``Sudoku.Q_graphs, ``Sudoku.graph_error, ``Sudoku.statement_iff_dependence,
+      ``Sudoku.energy_le, ``Sudoku.sum_vertex_sq, ``Sudoku.fixed_active_le,
+      ``Sudoku.mass_le_energy, ``Sudoku.graphs_of_energy,
       ``Sudoku.statement_of_graphs, ``Sudoku.skeleton_coefficient,
       ``Sudoku.uniform_allocation_count, ``Sudoku.margin_permanent, ``Sudoku.frequency_filter,
       ``Sudoku.margin_projection, ``Sudoku.ratio_invariant, ``Sudoku.table_comparison,
