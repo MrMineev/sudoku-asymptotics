@@ -1,8 +1,25 @@
-# Counting labelled Sudoku squares
+# Counting labelled Sudoku squares and rectangles
 
 [`SudokuTarget.sudoku_asymptotic`](Sudoku/Asymptotic.lean) proves the
 multiplicative asymptotic in Lean, with no hypotheses. The companion
 theorem `SudokuTarget.count_ratio` states the result as a ratio limit.
+
+**Rectangles (in progress).** Page 2 of the [paper](writeup/sudoku.pdf)
+states both rectangle formulas. The square theorem is unconditional;
+the uniform rectangle limit is still conditional in Lean.
+
+For height $H=km+h$ and width $m^2$, [the grid definition](Sudoku/RectangleGrid.lean)
+counts each valid rectangle once, not once per completion. Lean proves
+[the finite reduction](Sudoku/RectangleDependence.lean), [the forced last
+word formula](Sudoku/RectangleLast.lean), and [the independent injection
+model](Sudoku/RectangleSample.lean). The [target](Sudoku/RectangleFormula.lean)
+allows any sequence of heights $0\le H(m)\le m^2$.
+[`Sudoku.Rect.statement_of_estimates`](Sudoku/RectangleReduction.lean)
+requires two open estimates: `InteriorEstimate` for the balance probability
+with $1\le k\le m-2$, and `DependenceEstimate` for the joint row/column
+density. Neither is assumed as an axiom.
+
+## Square formula
 
 Let $N=m^2$. Write $S(m)$ for the number of $N\times N$ grids with symbols
 $1,\ldots,N$ and no repeats in any row, column or aligned $m\times m$ box.
