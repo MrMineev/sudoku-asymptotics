@@ -38,5 +38,6 @@ public import Sudoku.CopyBound
 public import Sudoku.AgreementProjection
 public import Sudoku.MaskFrequency
 public import Sudoku.MaskRate
+public import Sudoku.MeshWindow
 public import Sudoku.Fourier
 public import Sudoku.Submatrices

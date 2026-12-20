@@ -203,6 +203,11 @@ run_cmd do
       ``Sudoku.Network.Masking.row_series, ``Sudoku.Network.Masking.rate,
       ``Sudoku.Network.Masking.sparse, ``Sudoku.Network.Masking.dense,
       ``Sudoku.Network.Masking.window, ``Sudoku.Network.Masking.window_sum,
+      ``Sudoku.Network.Masking.joint_sum, ``Sudoku.Network.Masking.marked_interval,
+      ``Sudoku.Mesh.count_loss, ``Sudoku.Mesh.absolute_loss,
+      ``Sudoku.Network.Masking.frequency_rescale, ``Sudoku.Network.Masking.gauge_distance,
+      ``Sudoku.Network.Masking.uniform_window, ``Sudoku.Network.Masking.large_piece,
+      ``Sudoku.Network.Masking.window_reduction,
       ``Sudoku.balance_inversion, ``Sudoku.band_iff_fourier, ``Sudoku.permanent_ratio,
       ``Sudoku.permanent_ne_zero, ``Sudoku.column_flatness, ``Sudoku.row_flatness,
       ``Sudoku.exchange_column, ``Sudoku.exchange_row, ``Sudoku.normalized_minor] do
