@@ -170,6 +170,11 @@ run_cmd do
       ``Sudoku.Network.marked_bound_phase, ``Sudoku.Network.symbol_bound,
       ``Sudoku.Network.frequency_bound, ``Sudoku.Network.frequency_single,
       ``Sudoku.Network.marginal_bound,
+      ``Sudoku.Network.minor_difference, ``Sudoku.Network.letter_expansion,
+      ``Sudoku.Network.Plan.drop_bound, ``Sudoku.Network.Plan.variation_sum,
+      ``Sudoku.Network.Plan.Control.variation_bound, ``Sudoku.Network.Plan.Control.permanent,
+      ``Sudoku.envelope_decay, ``Sudoku.Network.unique_bound, ``Sudoku.Network.gain_bound,
+      ``Sudoku.Network.phase_letters,
       ``Sudoku.balance_inversion, ``Sudoku.band_iff_fourier, ``Sudoku.permanent_ratio,
       ``Sudoku.permanent_ne_zero, ``Sudoku.column_flatness, ``Sudoku.row_flatness,
       ``Sudoku.exchange_column, ``Sudoku.exchange_row, ``Sudoku.normalized_minor] do
