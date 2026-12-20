@@ -309,6 +309,8 @@ run_cmd do
       ``Sudoku.Rect.inversion, ``Sudoku.Rect.generating_permanents,
       ``Sudoku.Rect.profile_margins, ``Sudoku.Rect.integrand_invariant,
       ``Sudoku.Rect.mode_margins, ``Sudoku.Rect.stack_comparison,
+      ``Sudoku.Rect.block_lift, ``Sudoku.Rect.matrix_tables, ``Sudoku.Rect.coeff_eq,
+      ``Sudoku.Rect.comparison_eq, ``Sudoku.Rect.psi_eq, ``Sudoku.Rect.psi_one,
       ``Sudoku.balance_inversion, ``Sudoku.band_iff_fourier, ``Sudoku.permanent_ratio,
       ``Sudoku.permanent_ne_zero, ``Sudoku.column_flatness, ``Sudoku.row_flatness,
       ``Sudoku.exchange_column, ``Sudoku.exchange_row, ``Sudoku.normalized_minor] do
