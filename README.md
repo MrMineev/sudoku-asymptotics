@@ -81,7 +81,17 @@ At most one unique request can be unavailable. [Averaging that loss](Sudoku/Rect
 costs at most $(2e)^A$ for $A$ marks in total, without assuming that the
 forbidden letters are independent. [Column variation](Sudoku/RectangleVariation.lean)
 controls the squared letter cost by $O(a+m^{1/10})$ for a symbol with
-$a\ge 3$ marks. Summing the masks, higher total degrees and high rows remain open.
+$a\ge 3$ marks.
+
+[`Masks.disc_masks` and `Masks.level_sum`](Sudoku/RectangleSavings.lean)
+give a common majorant whose sum over all padded masks with $A$ marks is
+at most $C2^{-A}$ through $A\le m^{1.02}$. The [symbol series](Sudoku/RectangleMaskSeries.lean)
+keeps the singleton term, charging it only a constant in the exponential
+moment. Outside the [exceptional sets](Sudoku/RectangleExceptional.lean),
+many [disjoint rows](Sudoku/RectanglePrivate.lean) retain a private pair
+edge. [Contracting nonpairs first](Sudoku/RectangleBlocks.lean) preserves
+the square proof's gain on each such row. The dependence on the number of
+available rows, higher total degrees and high rows remain to be handled.
 
 ## Square formula
 
