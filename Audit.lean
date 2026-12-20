@@ -199,6 +199,10 @@ run_cmd do
       ``Sudoku.Network.Masking.family_bound, ``Sudoku.Network.Masking.series_bound,
       ``Sudoku.Network.Masking.single_row, ``Sudoku.Network.Masking.weighted_frequency,
       ``Sudoku.Network.Masking.level_bound,
+      ``Sudoku.Network.Masking.series_quadratic, ``Sudoku.Network.Masking.column_series,
+      ``Sudoku.Network.Masking.row_series, ``Sudoku.Network.Masking.rate,
+      ``Sudoku.Network.Masking.sparse, ``Sudoku.Network.Masking.dense,
+      ``Sudoku.Network.Masking.window, ``Sudoku.Network.Masking.window_sum,
       ``Sudoku.balance_inversion, ``Sudoku.band_iff_fourier, ``Sudoku.permanent_ratio,
       ``Sudoku.permanent_ne_zero, ``Sudoku.column_flatness, ``Sudoku.row_flatness,
       ``Sudoku.exchange_column, ``Sudoku.exchange_row, ``Sudoku.normalized_minor] do
