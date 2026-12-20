@@ -109,8 +109,22 @@ gives two sharper bounds:
 
 The proof in [Residual](Sudoku/Residual.lean) tracks a bound on the row
 and column sums of the perturbation. Each deletion increases it by at
-most $\delta$. These uniform bounds do not yet give the finer estimates
-in terms of individual entries and the Frobenius norm needed in the draft.
+most $\delta$.
+
+For the same centred perturbations, [`permanent_log_bound`](Sudoku/LogPermanent.lean)
+proves that the logarithm $g$ continued from zero satisfies
+
+```math
+\operatorname{per}(J+tE)=m!\exp(g(t))\quad(0\le t\le 1),
+\qquad m^2|g(1)|\le 16\sum_{i,j}|E_{ij}|^2.
+```
+
+The proof uses [an entry-sensitive ratio bound](Sudoku/LocalRatio.lean)
+and [chooses a reference row separately for each column](Sudoku/Variation.lean).
+This controls the sum needed for the [logarithmic derivative](Sudoku/Segment.lean)
+without first deriving the draft's full pointwise estimate for each
+normalized minor. That pointwise estimate and the second-order expansion
+with a cubic remainder remain to be formalized.
 
 ## Intermediate Fourier region
 
