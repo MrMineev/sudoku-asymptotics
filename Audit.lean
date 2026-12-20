@@ -151,6 +151,12 @@ run_cmd do
       ``Sudoku.Network.polar_rms, ``Sudoku.Network.W_eq_energy,
       ``Sudoku.Network.polar_control, ``Sudoku.Network.graph_bound_W,
       ``Sudoku.Network.statement_of_bounded_W, ``Sudoku.Network.statement_of_subquadratic_W,
+      ``Sudoku.SymbolAction.project_local, ``Sudoku.SymbolAction.project_fixed,
+      ``Sudoku.SymbolAction.project_covariant, ``Sudoku.SymbolAction.frame_gap,
+      ``Sudoku.SymbolAction.cutoff_nested, ``Sudoku.SymbolAction.layer_lower,
+      ``Sudoku.SymbolAction.layer_idem, ``Sudoku.SymbolAction.layer_sum,
+      ``Sudoku.SymbolAction.marked_bound, ``Sudoku.Network.tensor_frame,
+      ``Sudoku.Network.W_fullRoot, ``Sudoku.Network.W_marked,
       ``Sudoku.balance_inversion, ``Sudoku.band_iff_fourier, ``Sudoku.permanent_ratio,
       ``Sudoku.permanent_ne_zero, ``Sudoku.column_flatness, ``Sudoku.row_flatness,
       ``Sudoku.exchange_column, ``Sudoku.exchange_row, ``Sudoku.normalized_minor] do
