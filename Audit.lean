@@ -258,6 +258,9 @@ run_cmd do
       ``Sudoku.Compression.compress_grid, ``Sudoku.Compression.sector_norm,
       ``Sudoku.Compression.sector_compressed, ``Sudoku.Compression.many_rows,
       ``Sudoku.Compression.W_few,
+      ``Sudoku.Pinning.weighted_frame, ``Sudoku.Pinning.raw_pinned,
+      ``Sudoku.Pinning.raw_fourier, ``Sudoku.Pinning.spectrum_eq,
+      ``Sudoku.Pinning.pinned_energy,
       ``Sudoku.balance_inversion, ``Sudoku.band_iff_fourier, ``Sudoku.permanent_ratio,
       ``Sudoku.permanent_ne_zero, ``Sudoku.column_flatness, ``Sudoku.row_flatness,
       ``Sudoku.exchange_column, ``Sudoku.exchange_row, ``Sudoku.normalized_minor] do
