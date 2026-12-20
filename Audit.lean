@@ -292,6 +292,9 @@ run_cmd do
       ``Sudoku.Network.Disc.Good.one_copy, ``Sudoku.Network.Disc.Good.discount,
       ``Sudoku.Network.Disc.Good.energy, ``Sudoku.Network.Disc.moment_eventually,
       ``Sudoku.Network.Disc.exceptional_eventually,
+      ``Sudoku.Network.Parallel.remove_edge, ``Sudoku.Network.Parallel.tail,
+      ``Sudoku.Network.Disc.repeated_eventually, ``Sudoku.Network.Disc.many_rows,
+      ``Sudoku.Network.Disc.level_eventually, ``Sudoku.Network.Disc.disc_of_saving,
       ``Sudoku.balance_inversion, ``Sudoku.band_iff_fourier, ``Sudoku.permanent_ratio,
       ``Sudoku.permanent_ne_zero, ``Sudoku.column_flatness, ``Sudoku.row_flatness,
       ``Sudoku.exchange_column, ``Sudoku.exchange_row, ``Sudoku.normalized_minor] do
