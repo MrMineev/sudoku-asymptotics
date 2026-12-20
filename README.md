@@ -362,8 +362,30 @@ and a one-coordinate operator norm at most $(c/m)^2 w_d$.
 operator bound each time. Each remaining edge label appears at most twice,
 so [Network](Sudoku/Network.lean) bounds the residual average by the
 product of the norms. Taking the geometric mean with the estimate in the
-opposite orientation gives the desired diagram bound. The construction
-and estimates of the single-skeleton factors remain open.
+opposite orientation gives the desired diagram bound.
+
+[Polar](Sudoku/Polar.lean) constructs both factors. Write $A=|X|K-J$ for
+the centred density and $|A|$ for the matrix with the same eigenvectors
+and absolute eigenvalues, **not** the entrywise absolute value. The two
+factors have the same Gram kernel $|A|$ under uniform averaging.
+[SymbolFlat](Sudoku/SymbolFlat.lean) proves the operator bound with $c=4$
+for $m\ge8$. The proof uses disjoint swaps to show that every nonzero
+eigenvalue of the Gram matrix of a one-coordinate flattening has
+multiplicity at least $m^4/256$.
+
+[SpectralEnergy](Sudoku/SpectralEnergy.lean) identifies the squared norm
+sum exactly. For independent uniform skeletons $s,t$ it is
+
+```math
+\mathcal W(m)=\mathbb E_{s,t}\prod_{i=1}^m(1+|A|(s_i,t_i))-1
+=\sum_{d=2}^m\binom md w_d^2.
+```
+
+`Network.graph_bound_W` bounds the mass at support sizes $a,b$ by
+$(4e\sqrt{\mathcal W}/m)^{a+b}$. Thus bounded energy implies
+`GraphEstimate`. Even $\mathcal W=o(m^2)$ suffices for the count by
+`Network.statement_of_subquadratic_W`. **This scalar estimate is still
+open in Lean.**
 
 ## Build
 
