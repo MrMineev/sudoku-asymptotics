@@ -51,5 +51,6 @@ public import Sudoku.PermutationPair
 public import Sudoku.ThinSkeleton
 public import Sudoku.ManyRows
 public import Sudoku.PinnedProduct
+public import Sudoku.PinMask
 public import Sudoku.Fourier
 public import Sudoku.Submatrices
