@@ -483,7 +483,15 @@ a fully occupied fibre contributes nothing on the left and a nonnegative
 sum on the right by [AgreementSquares](Sudoku/AgreementSquares.lean).
 [AgreementBound](Sudoku/AgreementBound.lean) solves this recurrence.
 The resulting `frequency_explicit` depends on the mask only through
-its row and symbol counts. Summation over masks and frequencies remains open.
+its row and symbol counts.
+
+[MaskCount](Sudoku/MaskCount.lean) counts masks with prescribed row
+and symbol counts $t_i,k_s$ by deleting a single mark. Their number is
+at most $A!/(\prod_i t_i!\prod_s k_s!)$ for $A$ marks in total.
+[MaskFrequency](Sudoku/MaskFrequency.lean) uses this to sum the
+fixed-frequency estimate over all masks at level $A$, reducing it to
+two one-variable series. Both linear terms vanish exactly. Estimating
+the series and summing over levels and frequencies remain open.
 
 ## Build
 
