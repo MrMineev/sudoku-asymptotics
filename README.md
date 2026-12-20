@@ -4,9 +4,25 @@
 multiplicative asymptotic in Lean, with no hypotheses. The companion
 theorem `SudokuTarget.count_ratio` states the result as a ratio limit.
 
-**Rectangles (in progress).** Page 2 of the [paper](writeup/sudoku.pdf)
-states both rectangle formulas. The square theorem is unconditional;
-the uniform rectangle limit is still conditional in Lean.
+## Rectangle formulas
+
+[`Sudoku.Rect.uniform_ratio`](Sudoku/RectangleAsymptotic.lean) proves the
+rectangle asymptotic unconditionally. For every positive tolerance, one
+threshold works for **all** heights from zero to $m^2$. Page 2 of the
+[paper](writeup/sudoku.pdf) gives the complete-band and arbitrary-height
+formulas. `complete_bands` states the former; `count_ratio` and `mainTerm_eq`
+give the latter in terms of factorials and the [stack factor](Sudoku/RectangleFormula.lean).
+
+```lean
+import Sudoku.RectangleAsymptotic
+open Filter Sudoku.Rect
+
+example {ε : ℝ} (hε : 0 < ε) :
+    ∀ᶠ m : ℕ in atTop, ∀ H ≤ m^2, |(heightCount m H : ℝ) / heightMain m H - 1| < ε :=
+  uniform_ratio hε
+
+#print axioms Sudoku.Rect.uniform_ratio
+```
 
 For height $H=km+h$ and width $m^2$, [the grid definition](Sudoku/RectangleGrid.lean)
 counts each valid rectangle once, not once per completion. Lean proves
@@ -19,8 +35,8 @@ partial-stack estimate with uniform logarithmic error $o(1/m)$. The
 [arithmetic certificate](Sudoku/RectangleJointDegree.lean) checks both
 degree bounds on the cleared numerator in the kernel, using
 [packed integer evaluation](Sudoku/RectangleEncoding.lean).
-[`Sudoku.Rect.statement_of_dependence`](Sudoku/RectangleBalance.lean)
-requires just `DependenceEstimate` for the joint row/column density.
+[`Sudoku.Rect.Q_tendsto_one`](Sudoku/RectangleAsymptotic.lean)
+proves the joint row/column density tends to one.
 [`Q_network`](Sudoku/RectangleCoupling.lean) expresses this density as
 an average of networks after independently permuting the columns in each
 unfinished box row. The [one-sided graph sum](Sudoku/RectangleGraphs.lean)
@@ -121,6 +137,20 @@ above $m^2$ at every frequency and all remaining degrees when the best
 minor has extra deletions or decay at least 40. `Stack.statement_of_close`
 needs only the window $m^{1.02}<A\le m^2$ with a best minor of size $m-1$
 and decay below 40.
+
+[`Stack.close`](Sudoku/RectangleClose.lean) handles this window in two cases.
+If row and column phases make all lines close to one, the
+[allocation series](Sudoku/RectangleWindowSeries.lean) gives
+[exponential decay](Sudoku/RectangleWindowEnergy.lean).
+Otherwise, [minimize the squared deviation](Sudoku/RectangleWindowGauge.lean)
+over row and column phases. Deleting the unused row and any column
+[except possibly one](Sudoku/RectangleWindowLines.lean) leaves a spread
+pair of rows or columns. [Deleting two further rows and columns](Sudoku/RectangleWindowMinor.lean)
+then gives a fixed saving. Only $h$ symbols are forced to use the
+exceptional column in the unused slot. For every other symbol its weight
+is at most $1/m$, so [averaging](Sudoku/RectangleWindowAverage.lean)
+retains a factor $\exp(-c m^2)$ for a fixed $c>0$. Combining the two
+cases gives `Stack.degree_estimate` and hence `Stack.interior_spectrum`.
 
 ## Square formula
 
