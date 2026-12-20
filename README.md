@@ -90,8 +90,18 @@ keeps the singleton term, charging it only a constant in the exponential
 moment. Outside the [exceptional sets](Sudoku/RectangleExceptional.lean),
 many [disjoint rows](Sudoku/RectanglePrivate.lean) retain a private pair
 edge. [Contracting nonpairs first](Sudoku/RectangleBlocks.lean) preserves
-the square proof's gain on each such row. The dependence on the number of
-available rows, higher total degrees and high rows remain to be handled.
+the square proof's gain on each such row.
+
+[`Stack.low_stack`](Sudoku/RectangleLowStack.lean) proves the uniform
+$O((k/m)^2)$ bound for light masks through that cutoff. Split each
+multirow mask's weight equally among [ordered pairs of occupied rows](Sudoku/RectangleShares.lean).
+By symmetry all pairs receive the same total, and only $k(k-1)$ pairs
+can occur in the rectangle. Single-row masks use `leaf_low` instead.
+
+[`Stack.statement_of_tails`](Sudoku/RectangleRemainders.lean) reduces the
+all-heights ratio limit to three remaining estimates: `DegreeEstimate`
+for light masks above the cutoff, `FewEstimate` for a small positive
+number of high rows, and `ManyEstimate` for a positive fraction of high rows.
 
 ## Square formula
 
