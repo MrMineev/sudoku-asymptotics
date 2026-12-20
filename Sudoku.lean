@@ -42,5 +42,6 @@ public import Sudoku.MeshWindow
 public import Sudoku.MiddleEnergy
 public import Sudoku.LimitedEnergy
 public import Sudoku.HighTrace
+public import Sudoku.HighDecay
 public import Sudoku.Fourier
 public import Sudoku.Submatrices

@@ -226,6 +226,11 @@ run_cmd do
       ``Sudoku.SymbolAction.movable_rank, ``Sudoku.SymbolAction.high_rank,
       ``Sudoku.SymbolAction.layer_rank, ``Sudoku.SymbolAction.high_form,
       ``Sudoku.SymbolAction.high_transition, ``Sudoku.SymbolAction.high_transition_eigen,
+      ``Sudoku.Matching.shifted, ``Sudoku.Matching.edge_count,
+      ``Sudoku.Matching.count, ``Sudoku.Matching.common_bound,
+      ``Sudoku.Matching.reward_bound, ``Sudoku.Matching.moment_bound,
+      ``Sudoku.Matching.two_step, ``Sudoku.Matching.trace_bound,
+      ``Sudoku.SymbolAction.fourth_trace_small, ``Sudoku.SymbolAction.high_decay,
       ``Sudoku.balance_inversion, ``Sudoku.band_iff_fourier, ``Sudoku.permanent_ratio,
       ``Sudoku.permanent_ne_zero, ``Sudoku.column_flatness, ``Sudoku.row_flatness,
       ``Sudoku.exchange_column, ``Sudoku.exchange_row, ``Sudoku.normalized_minor] do
