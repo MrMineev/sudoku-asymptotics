@@ -98,10 +98,17 @@ multirow mask's weight equally among [ordered pairs of occupied rows](Sudoku/Rec
 By symmetry all pairs receive the same total, and only $k(k-1)$ pairs
 can occur in the rectangle. Single-row masks use `leaf_low` instead.
 
-[`Stack.statement_of_tails`](Sudoku/RectangleRemainders.lean) reduces the
-all-heights ratio limit to three remaining estimates: `DegreeEstimate`
-for light masks above the cutoff, `FewEstimate` for a small positive
-number of high rows, and `ManyEstimate` for a positive fraction of high rows.
+[`ThinStack.many`](Sudoku/RectangleDense.lean) handles sectors with a
+positive fraction of high rows. [Uniform vectors](Sudoku/RectangleThin.lean)
+in the unused slots turn the permutation tensor into an injection tensor.
+[Averaging two signs](Sudoku/RectangleSigns.lean) cancels exactly the
+injections that use a forbidden letter. The [balance cost](Sudoku/RectangleThinCost.lean)
+is subexponential on the cubic scale.
+
+`Stack.statement_of_sparse_tails` now reduces the all-heights ratio limit
+to [two estimates](Sudoku/RectangleRemainders.lean): `DegreeEstimate`
+for light masks above the cutoff and `FewEstimate` for a small positive
+number of high rows.
 
 ## Square formula
 

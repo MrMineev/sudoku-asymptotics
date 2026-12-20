@@ -102,11 +102,11 @@ theorem perm_pair_norm (A : Fin m → LetterMap m) :
     Complex.norm_real,Real.norm_eq_abs]
   exact abs_of_nonneg h
 
-theorem perm_image_bound {δ γ : ℝ} (hm : 0 < m) (hd : 0 < δ) (hc : 0 ≤ γ)
-    {A : Fin m → LetterMap m} (h : ∀ i, Thin γ (A i)) :
+theorem joint_image_bound {δ γ : ℝ} (hm : 0 < m) (hd : 0 < δ) (hc : 0 ≤ γ)
+    {A : Fin m → LetterMap m} (h : JointThin γ A) :
     √(lengthSq (permImage A)) ≤ (√(m:ℝ))^m *
       exp ((m:ℝ) * (2*δ - 1 + toll δ * γ)) := by
-  obtain ⟨U,hu,t,ht,h1,hs,he⟩ := thin_diagonal hm hc h
+  obtain ⟨U,hu,t,ht,h1,hs,he⟩ := joint_diagonal hm hc h
   let w := permImage A
   have hw : 0 ≤ lengthSq w := sum_nonneg fun _ _ ↦ sq_nonneg _
   have hb := diagonal_bound hd (source U) (target (fun i ↦ A i * U) w)
@@ -126,9 +126,15 @@ theorem perm_image_bound {δ γ : ℝ} (hm : 0 < m) (hd : 0 < δ) (hc : 0 ≤ γ
   rw [exp_le_exp]
   linarith [mul_le_mul_of_nonneg_left hs hδ.le]
 
-theorem thin_permutation {η : ℝ} (hη : 0 < η) :
+theorem perm_image_bound {δ γ : ℝ} (hm : 0 < m) (hd : 0 < δ) (hc : 0 ≤ γ)
+    {A : Fin m → LetterMap m} (h : ∀ i, Thin γ (A i)) :
+    √(lengthSq (permImage A)) ≤ (√(m:ℝ))^m *
+      exp ((m:ℝ) * (2*δ - 1 + toll δ * γ)) :=
+  joint_image_bound hm hd hc (joint_of_thin hm h)
+
+theorem joint_permutation {η : ℝ} (hη : 0 < η) :
     ∃ γ : ℝ, 0 < γ ∧ ∀ {m : ℕ}, 0 < m → ∀ A : Fin m → LetterMap m,
-      (∀ i, Thin γ (A i)) →
+      JointThin γ A →
       (m:ℝ)^m * lengthSq (permImage A) ≤ (m.factorial:ℝ)^2 * exp (η * m) := by
   let δ := η/8
   have hd : 0 < δ := by unfold δ; positivity
@@ -142,7 +148,7 @@ theorem thin_permutation {η : ℝ} (hη : 0 < η) :
     rw [show toll δ * γ = η/4 from mul_div_cancel₀ _ ht.ne']
     unfold δ
     ring
-  have hb := pow_le_pow_left₀ (sqrt_nonneg _) (perm_image_bound hn hd hc.le h) 2
+  have hb := pow_le_pow_left₀ (sqrt_nonneg _) (joint_image_bound hn hd hc.le h) 2
   rw [he,sq_sqrt (show 0 ≤ lengthSq (permImage A) from sum_nonneg fun _ _ ↦ sq_nonneg _),
     mul_pow,pow_right_comm _ n 2,
     sq_sqrt (Nat.cast_nonneg _)] at hb
@@ -153,6 +159,13 @@ theorem thin_permutation {η : ℝ} (hη : 0 < η) :
   rw [show ((2:ℕ):ℝ) * (η*n/2) = η*n by push_cast; ring]
   exact mul_le_mul_of_nonneg_right
     (pow_le_pow_left₀ (by positivity) (Matching.factorial_lower n) _) (exp_pos _).le
+
+theorem thin_permutation {η : ℝ} (hη : 0 < η) :
+    ∃ γ : ℝ, 0 < γ ∧ ∀ {m : ℕ}, 0 < m → ∀ A : Fin m → LetterMap m,
+      (∀ i, Thin γ (A i)) →
+      (m:ℝ)^m * lengthSq (permImage A) ≤ (m.factorial:ℝ)^2 * exp (η * m) := by
+  obtain ⟨γ,hγ,h⟩ := joint_permutation hη
+  exact ⟨γ,hγ,fun hm A ha ↦ h hm A (joint_of_thin hm ha)⟩
 
 end
 end
