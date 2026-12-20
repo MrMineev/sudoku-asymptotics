@@ -1,0 +1,383 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[hmargin=28mm,top=28mm,bottom=29mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,mathtools,fancyhdr,xcolor}
+\usepackage{graphicx,thmtools,caption}
+\definecolor{ink}{HTML}{174E62}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+  pdftitle={Counting Sudoku squares and rectangles},
+  pdfsubject={Multiplicative asymptotics for labelled Sudoku squares and rectangles},
+  bookmarksnumbered]{hyperref}
+\usepackage{bookmark}
+\captionsetup{font=small,labelfont={bf,color=ink},margin=4mm}
+\newcommand{\illustration}[3]{%
+  \begin{figure}[htbp]\centering
+    \includegraphics[width=#2\linewidth]{#1.pdf}
+    \caption{#3}\label{fig:#1}
+  \end{figure}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\scshape Sudoku enumeration}
+\fancyhead[R]{\small\itshape\nouppercase{\leftmark}}
+\renewcommand{\sectionmark}[1]{\markboth{#1}{}}
+\fancyfoot[C]{\thepage}
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\per}{\operatorname{per}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\T}{\mathbb T}
+\newcommand{\C}{\mathbb C}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\Var}{\operatorname{Var}}
+\renewcommand{\Re}{\operatorname{Re}}
+\renewcommand{\Im}{\operatorname{Im}}
+\newcommand{\bal}{p_{\rm bal}}
+\newcommand{\tableprob}{C_{\rm tab}}
+\allowdisplaybreaks[2]
+\raggedbottom
+\clubpenalty=6000 \widowpenalty=6000
+\setlength{\emergencystretch}{2em}
+\begin{document}
+\title{\bfseries Counting Sudoku squares and rectangles}
+\author{\normalsize\itshape A proof by symbol degrees}
+\date{}
+\maketitle
+\begin{abstract}
+How many ways can one fill the first few rows of a Sudoku square
+without a repeat? We count the fillings themselves, not their extensions
+to squares. For boxes of side $m$ we give a formula whose relative error
+tends to zero as $m$ grows, uniformly from the empty grid to the full
+square. We first fill the boxes independently. Counting the fillings with
+valid rows leads to a table of symbol frequencies. The harder question
+is how much imposing the row constraints changes the probability of
+valid columns. We show that the ratio tends to one, even when the last
+row cuts through a band of boxes.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+Fix an integer $m\ge2$, put $N=m^2$, and write $[a]=\{1,\ldots,a\}$.
+Divide an $N\times N$ array into $m^2$ consecutive
+$m\times m$ boxes. A \emph{Sudoku square} has each element of
+$[N]$ exactly once in each row, column and box.
+Let $S(m)$ count these squares, without identifying any two by a symmetry.
+Write $\log$ for the natural logarithm and $o(1)$ for a quantity tending
+to zero as $m\to\infty$.
+The bounds of Berend and Luria from above and Keevash from below
+(see the discussion in~\cite{BDS}) give
+$\log S(m)=N^2(\log N-3+o(1))$.
+We seek an estimate with relative error tending to zero. This requires
+the additive error in the logarithm itself to tend to zero.
+
+\begin{theorem}[Main asymptotic]\label{main}
+As $m\to\infty$,
+\begin{equation}\label{formula}
+ S(m)=(1+o(1))\frac{(m!)^{2mN}}{(N!)^N}
+ \left(\frac{(N!)^{2m}}{(m^3)!}\right)^{2m}
+ \exp\!\left(-m^2+\frac{3m}{2}-\frac16\right).
+\end{equation}
+\end{theorem}
+
+The constant $-1/6$ in the exponent illustrates the precision required.
+A \emph{band} consists of $m$ boxes across the array; a \emph{stack}
+consists of $m$ boxes down it. The count for one band will enter to the
+power $2m$, so even the $1/m$ term in its logarithm contributes to the
+limiting ratio. In contrast, it suffices to estimate the dependence
+between bands and stacks to additive error $o(1)$ after normalization.
+
+\medskip
+\noindent\textit{Formal verification.} The square ratio limit and both rectangle
+formulas on the next page have
+\href{https://github.com/MrMineev/sudoku-asymptotics}{Lean proofs}.
+The theorem \texttt{Sudoku.Rect.uniform\_ratio} gives one error bound for
+all heights at once. The formal proofs differ in some intermediate steps
+and do not cover the separate higher-order correction to the square count.
+\clearpage
+\subsection*{Rectangle formulas}\label{intro:rect}
+\pdfbookmark[2]{Rectangle formulas}{rect-summary}
+Let $P_H$ count labelled $H\times N$ arrays, $N=m^2$, with every row a
+permutation of $[N]$ and no repeat in any column or occupied part of an
+aligned $m\times m$ box. Each rectangle counts once, even if it has no
+square completion. Both estimates below have relative error tending to
+zero \emph{uniformly} in the stated heights as $m\to\infty$.
+We write $a\sim b$ when $a/b\to1$.
+
+Write $(a)_b=a!/(a-b)!$ for $0\le b\le a$. A \emph{balanced word}
+assigns each symbol one of $m$ letters, using each letter $m$ times.
+In one band, recording only the row of each symbol in each box gives
+its \emph{skeleton}. Write $x$ for the number of balanced words,
+$T_*$ for the estimated number of valid skeletons and $B_*$ for the
+estimated number of filled bands:
+\[
+ x=\frac{N!}{(m!)^m},\qquad
+ T_*=\frac{(N!)^{2m}}{(m^3)!}\exp\!\left(-\frac m2+\frac34-\frac1{12m}\right),
+ \qquad B_*=(m!)^N T_* .
+\]
+
+\paragraph{Complete bands.} Let $T_{*,j}$ estimate the number of ordered
+lists of $j$ balanced words whose letters are distinct at each symbol.
+Set $T_{*,m-1}=T_{*,m}=T_*$, and for $0\le j\le m-2$ put
+\[
+ T_{*,j}=(m)_j^N
+ \frac{(N!)^{m+j}\bigl(N(m-j)\bigr)!}
+      {(m^3)!\,(m!)^{jm}\bigl((m(m-j))!\bigr)^m}
+ \exp\!\left(-\frac j2+\frac{j}{4m}+\frac{j}{6m^2}\right).
+\]
+For $0\le k\le m$ complete bands the two factors below count the bands
+separately and then impose the column conditions in the $m$ stacks:
+\[
+ \boxed{\displaystyle P_{km}\sim B_*^k
+       \left(\frac{T_{*,k}}{x^k}\right)^m .}
+\]
+
+\paragraph{Arbitrary height, including a partial last band.}
+Write $H=km+h\le N$ with $0\le h<m$. In each stack the last $h$ rows
+forbid one column for each of $mh$ symbols. Let $U_*(k,h)$ estimate the
+number of ordered lists of $k$ balanced words with distinct letters
+at each symbol that also obey these restrictions.
+More precisely, fix any $mh$ distinct symbols, forbidding each local
+column for $h$ of them. Relabelling symbols shows the choice is immaterial. Set
+\[
+ U_*(0,h)=1,\qquad U_*(m-1,h)=T_*\frac{(m)_h^m}{(N)_{mh}},
+ \qquad U_*(m,0)=T_* .
+\]
+For $1\le k\le m-2$, put $t=h/m$, $d=m-k-t$ and $z=t(1-t)$. Then
+\begin{align*}
+ U_*(k,h)&=(m)_k^{N-mh}(m-1)_k^{mh}
+   \frac{(N!)^k\,(Nd)!\,\bigl((N-h)!\bigr)^m}
+        {\bigl(m(N-h)\bigr)!\,(m!)^{km}\bigl((md)!\bigr)^m}\\
+ &\qquad{}\times\exp\!\left(-\frac k2+\frac{k}{4m}+\frac{k}{6m^2}
+                +\frac{kz}{2md}+\frac{z^2}{4md^2}\right).
+\end{align*}
+Here $md=m(m-k)-h$ and $Nd=m(md)$ are integers. Theorem~\ref{rect:main} gives
+\[
+ \boxed{\displaystyle P_{km+h}\sim B_*^k\,(m!)^{mh}T_{*,h}
+              \left(\frac{U_*(k,h)}{x^k}\right)^m .}
+\]
+The middle factor counts the strip asymptotically. At $h=0$ it is one
+and $U_*(k,0)=T_{*,k}$; at $H=N$ we recover~\eqref{formula}.
+\clearpage
+\tableofcontents
+
+\par\bigskip\noindent\textbf{Finding a result.} The \hyperref[results]{index of results}
+lists the numbered statements in proof order with page links.
+\clearpage
+\input{guide}
+\clearpage
+\section{From boxes to a quadratic form}\label{sec:reduction}
+\subsection{Two words encode a box}
+In the box calculations $x$ and $y$ stand for individual words;
+we write $|X|$ for their count to avoid confusion with the scalar
+$x$ in the rectangle formulas.
+A \emph{word} $x:[N]\to[m]$ is balanced if each letter occurs $m$ times.
+Write $X$ for the set of balanced words and $u$ for the uniform law on it.
+For a filled box, let $x(s)$ and $y(s)$ be the row and column within
+the box containing symbol $s$. The words $x,y$ are \emph{orthogonal}:
+$s\mapsto(x(s),y(s))$ is a bijection. Conversely, any such pair determines
+the filling uniquely. Thus
+\[
+ |X|=\frac{N!}{(m!)^m},\qquad
+ K(x,y)=\frac{\one_{\{x,y\ \mathrm{orthogonal}\}}}{(m!)^m}
+\]
+give the number of words and the conditional probability of $y$ given
+$x$ for a uniform box. Indeed, within each fibre of $x$ one assigns
+the columns by an independent uniform permutation. We also use $K$ for
+the resulting self-adjoint Markov operator on $L^2(u)$:
+$(Kg)(x)=\sum_y K(x,y)g(y)$. The inner product is
+$\langle g_1,g_2\rangle=\E_u[\overline{g_1}g_2]$. Symmetry of the
+orthogonality condition gives self-adjointness.
+
+In a band let $x_1,\ldots,x_m$ be the row words, one per box. All rows
+of the band are valid precisely when
+\[
+ (x_1(s),\ldots,x_m(s))\text{ is a permutation of }[m]
+ \qquad\text{for each }s\in[N].
+\]
+Call such an array a \emph{skeleton}. In its $m\times N$ array a row
+is indexed by a \emph{box}, not a physical row of the Sudoku. A column is
+indexed by a symbol. This convention applies throughout the proof.
+
+Let $T=T(m)$ count skeletons, $B_m$ count valid bands and $f$ be the
+density of a uniform skeleton with respect to $u^{\otimes m}$.
+Write $\bal$ for the probability that $N$ independent uniform permutations
+give balanced words when read across symbols.
+\begin{lemma}[Band count from the skeleton]\label{lem:band}
+\begin{equation}\label{counts}
+ f=\frac{|X|^m}{T}\one_{\{\mathrm{skeleton}\}},\qquad
+ \bal=\frac{T}{(m!)^N},\qquad B_m=T(m!)^N .
+\end{equation}
+\end{lemma}
+\begin{proof}
+There are two ways to sample a uniform skeleton:
+condition $m$ independent balanced words on the permutation property,
+or condition $N$ independent uniform permutations on all words being
+balanced. Each procedure conditions a uniform law on a subset of size
+$T$, in spaces of sizes $|X|^m$ and $(m!)^N$, respectively.
+For the last equality, each of the $m^2$ box-rows can be filled in $m!$
+orders once its symbols are fixed.
+\end{proof}
+
+For example, when $m=2$ the first word is any ordering of $1,1,2,2$,
+and the second is its letterwise complement. Thus $T(2)=6$ and
+$B_2=6\cdot2^4=96$. The order within each box-row is precisely the
+information that the skeleton omits.
+
+\illustration{band}{.97}{Read the entry for symbol 3 in each word.
+In box 1 it lies in row 2, column 1; in box 2 it lies in row 1,
+column 1. Only the blue array, including its highlighted column, is
+the skeleton. The two green words belong to different stacks.}
+
+\subsection{The exact dependence factor}
+Independently for each band $i$ and stack $j$, sample a pair
+$(x_{ij},y_{ij})$ with law $u(dx)K(x,dy)$. Define
+\begin{equation}\label{Qdef}
+ Q=\E\left[\prod_{i=1}^m f(x_{i1},\ldots,x_{im})
+             \prod_{j=1}^m f(y_{1j},\ldots,y_{mj})\right].
+\end{equation}
+\begin{lemma}[Exact square count]\label{lem:square}
+\begin{equation}\label{exact}
+ S(m)=(N!)^N\left(\frac{B_m}{(N!)^m}\right)^{2m}Q
+      =\frac{B_m^{2m}}{(N!)^N}Q .
+\end{equation}
+\end{lemma}
+\begin{proof}
+For one band the probability of valid rows is $B_m/(N!)^m$.
+Each factor in \eqref{Qdef} is the indicator of its constraint divided
+by this probability. Undo the $2m$ normalizations and multiply by
+the number $(N!)^N$ of independent box fillings.
+\end{proof}
+
+Write $\Pi$ for projection onto constants and $K_0=K-\Pi$. For a
+self-adjoint operator $A$, $|A|$ denotes its spectral absolute value,
+not the matrix of absolute entries: an eigenvalue $\lambda$ becomes
+$|\lambda|$ on the same eigenvector. Write $\cW$ for the excess of
+the following quadratic form over its constant contribution, one.
+\begin{theorem}[Single-skeleton estimate]\label{thm:energy}
+With $f$ as in \eqref{counts},
+\begin{equation}\label{goal}
+ 1+\cW=\langle f,|K|^{\otimes m}f\rangle_{L^2(u^{\otimes m})}=O(1).
+\end{equation}
+\end{theorem}
+
+\subsection{Why the quadratic form suffices}
+The norm $\|\cdot\|_2$ uses the indicated product probability law.
+For operators, $\|\cdot\|$ is the operator norm and
+$\|A\|_{\HS}^2=\tr(A^*A)$ is the sum of squared singular values.
+In orthonormal coordinates this is the sum of squared absolute entries,
+also called the squared Frobenius norm $\|A\|_F^2$.
+For $d\in[m]$ let $f_d$ be the marginal density on any $d$ words
+(average $f$ over the remaining words independently with law $u$), and put
+\[
+ \tau_d=(|K_0|^{1/2})^{\otimes d}f_d,\qquad w_d=\|\tau_d\|_2 .
+\]
+The one-word marginal is uniform by symbol symmetry, so $\tau_1=0$.
+Expanding $|K|=\Pi+|K_0|$ gives
+\begin{equation}\label{Wd}
+ \cW=\sum_{d=2}^m\binom md w_d^2.
+\end{equation}
+
+\begin{proposition}[Summing the dependence graphs]\label{prop:graphs}
+If $\cW=O(1)$, then $Q=1+O(m^{-4})$.
+\end{proposition}
+\begin{proof}
+Expand $K=\Pi+K_0$ in each box of \eqref{Qdef}. Represent a choice of
+$K_0$ by an edge from its band to its stack. A choice of $\Pi$ integrates
+the two incident words independently. Thus an isolated vertex contributes
+one, a vertex of degree one gives zero, and the empty graph gives one.
+In particular every nonempty contributing graph has at least two vertices
+on each side.
+
+\illustration{cycle}{.92}{One term when $m=4$. Label the bands $B_i$
+and stacks $S_j$ in this picture only. Each selected box joins its band
+to its stack. Four edges form the smallest possible nonempty graph
+without a vertex of degree one.}
+
+Replacing each eigenvalue by its sign (zero at zero) defines
+$\operatorname{sgn}(K_0)$. Factor $K_0=|K_0|^{1/2}\operatorname{sgn}(K_0)|K_0|^{1/2}$.
+Moving the square roots to the endpoints leaves the tensor $\tau_d$ at
+each vertex of degree $d$. Each edge contracts two tensor coordinates
+through an operator of norm at most one.
+
+There is a saving over simply multiplying all the tensor norms.
+Each coordinate of $\tau_d$ belongs to the space of mean-zero functions
+invariant under relabelling the letters, since $K$ is unchanged by such
+relabellings on either side. Every nonzero symbol-permutation submodule
+of this space has dimension at least
+\[
+ M=N(N-3)/2
+\]
+for large $m$ (Section~\ref{sec:frame}). Regard $\tau_d$ as a map from one
+coordinate to the remaining $d-1$. It intertwines the symbol actions,
+so each nonzero singular value occurs at least $M$ times. Since its
+Hilbert--Schmidt norm is $w_d$, the operator norm is at most $w_d/\sqrt M$.
+
+Call a vertex \emph{active} if it meets an edge.
+Suppose there are $a$ active bands and $b$ active stacks, with $a\ge b$.
+Choose one edge from each active band. The selected edges form disjoint
+stars centred at stacks. Contract each band into its centre by the map
+just described. This saves $M^{-a/2}$, and no unselected edge has both
+endpoints in the same star. Now merge two tensors at a time, contracting
+all their common edges at once. Cauchy--Schwarz bounds the norm of a
+merged tensor by the product of its two norms. For $b>a$ interchange
+the two sides.
+
+Fix the active vertices. Apply Cauchy--Schwarz to the sum over graphs
+of the products of band norms and stack norms. In the sum of squared
+band norms, drop the degree constraints at stacks; the choices for
+different bands then separate. Each band costs at most
+\[
+ \sum_{d=2}^{b}\binom bd w_d^2\le (b/m)^2\cW
+\]
+by \eqref{Wd}. Treat the stacks symmetrically. Including the choices
+of active vertices, the absolute contribution is bounded by
+\begin{align}
+ &\binom ma\binom mb M^{-\max(a,b)/2}
+       (b/m)^a(a/m)^b\cW^{(a+b)/2}\notag\\
+ &\hspace{30mm}\le (eM^{-1/4}\sqrt{\cW})^{a+b} .\label{graphs}
+\end{align}
+Here $(b/a)^a(a/b)^b\le1$. The base is $O(m^{-1})$, and summing
+for $a,b\ge2$ proves the claim.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main} given Theorem~\ref{thm:energy}]
+The band calculation (Theorem~\ref{thm:T}) yields
+\[
+ T=\frac{(N!)^{2m}}{(m^3)!}
+ \exp\!\left(-\frac m2+\frac34-\frac1{12m}+O(m^{-5/4})\right).
+\]
+Substitute this in \eqref{counts} and \eqref{exact}, and use
+Proposition~\ref{prop:graphs}. The error in the exponent is
+$2m\,O(m^{-5/4})=O(m^{-1/4})$, which tends to zero.
+\end{proof}
+
+\input{degrees}
+\input{markings}
+\input{balance}
+\input{corrections}
+\input{rectangles}
+\input{stackbalance}
+\input{stackenergy}
+\clearpage
+\appendix
+\input{comparison}
+\input{permanents}
+\input{matching}
+\input{exceptions}
+\input{contour}
+\input{tail}
+\input{peak}
+\input{references}
+\clearpage
+\phantomsection\label{results}
+\addcontentsline{toc}{section}{Index of results}
+\renewcommand{\listtheoremname}{Index of results}
+\listoftheorems
+\end{document}

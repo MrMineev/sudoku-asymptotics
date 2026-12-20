@@ -1,0 +1,101 @@
+\section{Bounds on the positive contour}\label{app:near}
+The change of variables in Lemma~\ref{lem:P} makes the one-cell
+weights positive. We still have to control the ratio of permanents.
+We first bound its logarithm term by term, then bound the exponential
+moment of its real part. The latter estimate lets us discard a few
+exceptional angles without losing the cancellation in the other cells.
+
+\noindent We retain the notation of Appendices~\ref{app:phase} and~\ref{app:frozen}: $N=m^2$, $n=m^3$, $\mathcal{H}=N\log\varphi-\log\psi$, $p(\vartheta)=e^{m(e^{i\vartheta}-1-i\vartheta)}$, $\pi_m=e^{-m}m^m/m!$,
+$\rho=m^{-1/2+\varepsilon}$ with $0<\varepsilon<\frac1{12}$ fixed, $m\ge m_0(\varepsilon)$. A \emph{cell} is a pair $(i,v)\in[m]^2$.
+$\gamma$ is the contour of Lemma~\ref{lem:P} (with $a=b=0$), $M=\int_{-\rho}^\rho p>0$, and $\nu$ is the probability measure on $\gamma$ with $d\nu=p(\vartheta)d\vartheta/M$; on $\gamma$, $|\Im\vartheta|\le C\rho^2$.
+
+\medskip\noindent\textbf{Quoted results.}
+(IMZ) Isaev--McKay--Zhang~\cite[Theorem~3.1]{IMZ} with $s=2$: for independent $X_1,\dots,X_n$ and bounded real $f$ with $\max_j\sum_{V\ni j,|V|=\ell}\Delta_V(f)\le\alpha$ for $\ell=1,2$,
+$\E e^{f(X)}=(1+\delta)^n\exp(\E f+\frac12\Var f)$, $|\delta|\le e^{(100\alpha)^3}-1$.
+(F) F\'eray~\cite[Proposition~8.1]{Feray}: for the indicators $Y_{il}$ of a uniform random permutation of $[n]$ and a multiset $B$ of $r$ pairs with $\#(B)$ distinct elements,
+let $\tau(B)$ be the largest product of edge weights in a spanning
+tree on the $r$ occurrences. An edge has weight $1$ if its pairs
+share a coordinate and $1/n$ otherwise. Then
+$|\kappa(Y_\alpha:\alpha\in B)|\le C_rn^{-\#(B)}\tau(B)$.
+(ES) The Efron--Stein inequality.
+
+\subsection{Bounds for the Taylor coefficients}
+For a multiset $B$ of cells write $a_c$ for the multiplicity of $c$,
+$|B|=\sum_c a_c$, $B!=\prod_c a_c!$ and $\theta^B=\prod_c\theta_c^{a_c}$.
+The support consists of the cells with $a_c>0$. In this calculation
+we need both random tables at once; use $Y$ for the small permutation
+matrix and $X$ for the block table (called $Y$ in Appendix~\ref{app:phase}).
+$\log\varphi(\theta)=\log\E e^{i\langle\theta,Y\rangle}$ ($Y$ the matrix of a uniform permutation of $[m]$), $\log\psi(\theta)=\log\E e^{i\langle\theta,X\rangle}$ ($X$ the block counts of a uniform permutation of $[n]$).
+So the Taylor series of $\mathcal{H}$ at $0$ is $\sum_B\frac{i^{|B|}}{B!}c_B\theta^B$ over multisets $B$ of cells, with $c_B=N\kappa(Y_c:c\in B)-\kappa(X_c:c\in B)$. Let $A_k=\max_j\sum_{B\ni j,|B|=k}|c_B|$.
+\begin{lemma}[Sizes of the Taylor coefficients]\label{lem:A}
+$c_B=0$ for $|B|=1$; $A_k\le C_km$ for every $k$; $A_2,A_3,A_4\le C$; and $c_{\{j,j\}}=1+O(1/m)$.
+\end{lemma}
+\begin{proof}
+$|B|=1$: $N\cdot\frac1m-m=0$.
+
+\emph{$A_k\le C_km$.} For $\varphi$: by (F), a multiset $B\ni j$ with $d$ distinct cells whose line-sharing graph has $c$ components has $N|\kappa|\le C_km^{2-d-(c-1)}$. The number of such supports is at most
+$C_km^{(d-c)+2(c-1)}$: order the cells so that each one after the first of its component shares a line with an earlier one ($\le2m$ choices each); the first cell of each component other than that of $j$ has $m^2$ choices. The product is $C_km$.
+For $\psi$: $X_c$ is the sum of the $N^2$ indicators $Y_f$ of the fine cells $f$ in block $c$, so by multilinearity $\sum_{B\ni j}|\kappa(X_c:c\in B)|\le\sum|\kappa(Y_{f_1},\dots,Y_{f_k})|$ over $k$-tuples of fine cells with $f_1$ in block $j$.
+With $d$ distinct fine cells and $c$ components: $|\kappa|\le C_kn^{-d-(c-1)}$, and the number of supports is at most $C_kN^2n^{(d-c)+2(c-1)}$ ($N^2$ for $f_1$). The product is $C_kN^2/n=C_km$.
+
+\emph{$A_2,A_3,A_4$.} For a fixed type of $B$ (up to permutations of rows and of columns), $c_B$ is an explicit rational function of $m$: moments of $Y$ are $0$ or $1/(m)_d$, and factorial moments of $X$ are
+$\prod_{\rm rows}(N)_{a}\prod_{\rm cols}(N)_b/(n)_{s}$. The number of $B\ni j$ of a type with $r$ rows and $c$ columns is at most $Cm^{r+c-2}$. The script \texttt{chkS.py} computes, for each of the $4+10+33$ types with $|B|\le4$,
+the degree of $m^{r+c-2}c_B$ as a rational function: it is $\le0$ in every case. (Exact symbolic computation.)
+
+\emph{$c_{\{j,j\}}$.} $N\Var Y_j=m-1$, and $X_j$ is hypergeometric, $\Var X_j=m(1-\frac1m)^2\frac n{n-1}$.
+\end{proof}
+\begin{lemma}[Uniform Taylor truncation]\label{lem:T}
+For every $A$ there is $K$ such that on the complex polydisc $\|\theta\|_\infty\le22\rho$, $|\mathcal{H}-\mathcal{H}_K|\le m^{-A}$, $\mathcal{H}_K$ being the Taylor polynomial of degree $K$.
+\end{lemma}
+\begin{proof}
+On $\|\theta\|_\infty\le c_1$ ($c_1$ absolute), $\varphi,\psi\ne0$ (Theorem~\ref{thm:H}(1), $K=0$), $|\varphi|\le e^{c_1m}$, and $|\psi|\ge e^{-Cm^3}$ by \eqref{eq:scq} below. So $\Re \mathcal{H}\le Cm^3$ there, $\mathcal{H}(0)=0$,
+and by the Borel--Carath\'eodory theorem applied to $\lambda\mapsto \mathcal{H}(\lambda\theta)$, $|\mathcal{H}|\le Cm^3$ on $\|\theta\|_\infty\le c_1/2$. Cauchy's estimate on the same function gives $|\mathcal{H}-\mathcal{H}_K|\le Cm^3(44\rho/c_1)^{K}$.
+\end{proof}
+\noindent Here we used, in the notation of Lemma~\ref{lem:scale},
+\begin{equation}\label{eq:scq}|\psi|=e^{-N\Re(\sum a_i+\sum b_v)}\Big|\frac{\per(J_n+E\otimes J_N)}{n!}\Big|\ge e^{-10c_1mN}e^{-C}.\end{equation}
+
+\subsection{One coordinate}
+\begin{lemma}[Moments on the positive contour]\label{lem:mom}
+For every integer $a\ge1$: $|\E_\nu\vartheta^a|\le C_am^{-\lceil a/2\rceil}$, $\E_\nu|\vartheta|^a\le C_am^{-a/2}$, $\E_\nu\vartheta^2=\frac1m(1+O(\frac1m))$, and $M=2\pi\pi_m(1+O(e^{-m^{2\varepsilon}/3}))$.
+\end{lemma}
+\begin{proof}
+By Cauchy's theorem $\E_\nu\vartheta^a=\frac1M\int_{-\rho}^\rho p(x)x^adx$. On $[-\rho,\rho]$, $p(x)=e^{-mx^2/2}(1-\frac{imx^3}6+O(mx^4+m^2x^6))$, and $p(-x)=\overline{p(x)}$. For even $a$ the integral is $\int e^{-mx^2/2}x^a(1+O(mx^4+m^2x^6))$;
+for odd $a$ only $\Im p$ contributes, of relative size $m|x|^3$. $\int_{-\pi}^\pi p=2\pi\pi_m$ and $|p(x)|\le e^{-m^{2\varepsilon}/2.1}$ outside $[-\rho,\rho]$.
+For the absolute moments: along $\gamma$, $d\nu=|p|^2/(M\Re p)\,dx\le2|p(x)|dx/M$ and $|\vartheta|^a\le C_a(|x|^a+\rho^{2a})$.
+\end{proof}
+
+\subsection{The real part near the peak}
+Let the $\theta_j$, $j\in[m]^2$, be independent with law $\nu$ ($\E_\nu$).
+\begin{proposition}[Exponential moment of the real part]\label{prop:re}
+$\E_\nu\exp(\Re \mathcal{H}(\theta))\le e^{-m/2+C}$.
+\end{proposition}
+\begin{proof}
+Parametrise each $\gamma$ by $t\in[0,M]$ uniform (Lemma~\ref{lem:P}); $u=\Re \mathcal{H}(\theta(t))$ is a bounded real function of $N$ independent variables. On $\gamma$, $|\theta_j|\le2\rho$. Use Lemma~\ref{lem:T} with $A=10$.
+
+\emph{Hypothesis of (IMZ).} For a monomial, $\Delta_V(\theta^B)\le2^{|V|}(2\rho)^{|B|}$ if $V\subseteq\operatorname{supp}B$ and $0$ otherwise. So for $\ell=1,2$,
+$\sum_{V\ni j,|V|=\ell}\Delta_V(u)\le\sum_{B\ni j}|c_B|(8\rho)^{|B|}+m^{-6}\le\sum_{k=2}^KA_k(8\rho)^k+m^{-6}\le C(\rho^2+m\rho^5)=:\alpha\le Cm^{-1+2\varepsilon}$
+by Lemma~\ref{lem:A} ($m\rho^5\le\rho^2$). Then $(1+\delta)^N\le\exp(CN\alpha^3)\le2$.
+
+\emph{Mean.} $\E_\nu \mathcal{H}_K=\sum_B\frac{i^{|B|}}{B!}c_B\prod_c\E_\nu\theta_c^{a_c}$. The terms $B=\{j,j\}$ give $-\frac12N(1+O(\frac1m))\frac1m(1+O(\frac1m))=-\frac m2+O(1)$. By Lemma~\ref{lem:mom} every other $B$ of size $k$ has
+$|\prod\E_\nu\theta_c^{a_c}|\le C_km^{-e(B)}$, $e(B)=\sum_c\lceil a_c/2\rceil\ge\lceil k/2\rceil$, with $e(B)\ge2$ for $k=2$ and $e(B)\ge3$ for $k\ge5$. Hence the remaining terms are at most
+$N(A_2m^{-2}+A_3m^{-2}+A_4m^{-2}+\sum_{k\ge5}C_kA_km^{-3})\le C$.
+
+\emph{Variance.} By (ES), $\Var u\le\frac12\sum_j\E|u(\theta)-u(\theta^{(j)})|^2$, $\theta^{(j)}$ having the $j$-th coordinate resampled. By Lemma~\ref{lem:mom}, $\|\theta^B\|_{L^2}\le C_km^{-k/2}$, so
+$\|u(\theta)-u(\theta^{(j)})\|_{L^2}\le2\sum_kA_kC_km^{-k/2}+m^{-6}\le C(m^{-1}+m^{-3/2}+m^{-2}+m\cdot m^{-5/2})\le C/m$, and $\Var u\le C$.
+\end{proof}
+
+\subsection{A few coordinates outside $[-\rho,\rho]$}
+For $F\subseteq[m]^2$ let $B_F=\{\theta\in\mathbb T^N:\ \|\theta_j\|>\rho\iff j\in F\}$, a product set. Let $L_0=m^{1-\varepsilon}$ (Corollary~\ref{cor:many} holds with this $L_0$ as well: the bound of Proposition~\ref{prop:pt} is $e^{Cm^{1-\varepsilon}+Cm^{1/2+3\varepsilon}}$ and the weight of $L_0$ coordinates outside $[-\rho,\rho]$ is $e^{-m^{1+\varepsilon}/2.2}$).
+\begin{theorem}[A few far angles]\label{thm:few}
+For every $F$ with $1\le|F|\le L_0$, $\varphi^N/\psi$ is bounded on $B_F$ and
+\[\Big|\E_p\Big[\mathbf 1_{B_F}\frac{\varphi^N}{\psi}\Big]\Big|\le e^{-m/2+C}\,\big(e^{-m^{2\varepsilon}/3}\big)^{|F|};\qquad
+\sum_{1\le|F|\le L_0}\Big|\E_p\Big[\mathbf 1_{B_F}\frac{\varphi^N}{\psi}\Big]\Big|\le e^{-m/2-m^{2\varepsilon}/4}.\]
+\end{theorem}
+\begin{proof}
+Fix real $\theta_F$ outside $[-\rho,\rho]$. For the other coordinates in the complex region $\|\theta'\|_\infty\le2\rho$, $z=e^{i\theta}$ lies in the class $\mathcal Z(3\rho,|F|)$ of Appendix~\ref{app:frozen}; by Theorem~\ref{thm:H}(1), $\psi\ne0$, so
+$\theta'\mapsto e^{\mathcal{H}(\theta_F,\theta')}$ is holomorphic there. Shifting each of these coordinates from $[-\rho,\rho]$ to $\gamma$ (Cauchy),
+\[\E_p\Big[\mathbf 1_{B_F}e^{\mathcal{H}}\Big]=\Big(\frac M{2\pi\pi_m}\Big)^{N-|F|}\frac1{(2\pi\pi_m)^{|F|}}\int_{\theta_F}\prod_{j\in F}p(\theta_j)\ \E_{\nu}\big[e^{\mathcal{H}(\theta_F,\theta')}\big]\,d\theta_F .\]
+By Theorem~\ref{thm:H}(2), $|e^{\mathcal{H}(\theta_F,\theta')}|\le e^{C|F|}|e^{\mathcal{H}(0_F,\theta')}|$. By Lemma~\ref{lem:T} and the bound for $\ell=1$ in the proof of Proposition~\ref{prop:re}, changing one coordinate inside $\gamma\cup\{0\}$ changes $\mathcal{H}$ by at most $\alpha$, so
+$\E_\nu|e^{\mathcal{H}(0_F,\theta')}|\le e^{|F|\alpha}\E_\nu e^{\Re \mathcal{H}(\theta)}\le e^{-m/2+C}2^{|F|}$ by Proposition~\ref{prop:re}.
+Finally $\frac1{2\pi\pi_m}\int_{\|\vartheta\|>\rho}|p|\le C\sqrt m\,e^{-m(1-\cos\rho)}$ and $(M/(2\pi\pi_m))^N\le2$ (Lemma~\ref{lem:mom}). The sum over $F$ is at most $e^{-m/2+C}\sum_{k\ge1}(m^2e^{-m^{2\varepsilon}/3})^k$.
+\end{proof}

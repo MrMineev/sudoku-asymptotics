@@ -1,0 +1,68 @@
+\section{An absolute bound from the matching polynomial}\label{app:matchZ}
+The preceding estimates require every entry to be close to one.
+For the outer Fourier integral we instead need a small average
+deviation in each line. A matching polynomial gives a bound whose
+leading term is a product over cells.
+
+$\theta$ is a real $m\times m$ matrix, $\varphi(\theta)=\per(e^{i\theta})/m!$, $E_{iv}=e^{i\theta_{iv}}-1$.
+For a line $\ell$ (row or column) put $A_\ell=\sum_{c\in\ell}(1-\cos\theta_c)$, $S_\ell=\sum_{c\in\ell}\sin\theta_c$, and $A=\sum_{i,v}(1-\cos\theta_{iv})$.
+For a complex matrix $w$ let $b_\ell=\|w_\ell\|_1$, $r_i=\sum_vw_{iv}$, $s_v=\sum_iw_{iv}$,
+$\gamma_i=\sum_c|w_{ic}|b_c$, $\gamma_v=\sum_u|w_{uv}|b_u$,
+\[\delta_v=\sum_u|w_{uv}|(|r_u|+|w_{uv}|+\gamma_u),\qquad \delta_i=\sum_c|w_{ic}|(|s_c|+|w_{ic}|+\gamma_c),\]
+\[\mathcal R(w)=\sum_{i,v}|w_{iv}|^3+\sum_vb_v(|s_v|^2+\delta_v)+\sum_ib_i(|r_i|^2+\delta_i).\]
+\begin{theorem}[Permanent bound from small line averages]\label{thm:G}
+There are absolute constants $\beta_0,c,C>0$ such that if every line of $E$ has $\ell^1$ norm at most $\beta_0m$, then
+\[|\varphi(\theta)|\le(1+e^{-cm})\exp\Big(-\frac Am+C\Big[\frac A{m^2}+\frac{A^2}{m^3}+\frac1{m^2}\sum_\ell S_\ell^2+\mathcal R(E/m)\Big]\Big).\]
+\end{theorem}
+The hypothesis allows, in each line, entries with $|\theta|\le\beta_0/2$ together with up to $\beta_0m/4$ arbitrary entries. $|\varphi|$ is invariant under
+$\theta_{iv}\to\theta_{iv}-\alpha_i-\beta_v$, so any gauge may be used; in a gauge maximising $\sum\cos\theta_{iv}$ all $S_\ell$ vanish.
+After raising to the power $N=m^2$ the main term is $\exp(-m\sum_{i,v}(1-\cos\theta_{iv}))$: the sharp Gaussian $e^{-m\theta^2/2}$ in every small entry and
+$e^{-m(1-\cos\theta)}$ in every far entry. For $|\theta_{iv}|\asymp m^{-1/2}$ the bracket times $N$ is $O(m)$.
+
+\subsection{Matching polynomial}
+For complex weights $w$ on the edges of a bipartite graph $G$ let $Z_G(w)=\sum_M\prod_{e\in M}w_e$ over all matchings $M$ (including the empty one). For a vertex $a$,
+\begin{equation}\label{eq:rec}Z_G=Z_{G-a}+\sum_{u\sim a}w_{ua}Z_{G-a-u}.\end{equation}
+\begin{lemma}[Nonvanishing of the matching sum]\label{lem:zero}
+If $\sum_{u\sim a}|w_{ua}|\le\frac14$ for every vertex $a$, then $Z_G\ne0$ and $q_a(G):=Z_{G-a}/Z_G$ satisfies $|q_a(G)|\le2$. If moreover the sum at $a$ is $b_a\le\frac18$, then $|q_a(G)-1|\le3b_a$.
+\end{lemma}
+\begin{proof}
+Induction on the number of vertices; the hypothesis passes to subgraphs. By \eqref{eq:rec}, $Z_G/Z_{G-a}=1+\sum_uw_{ua}q_u(G-a)$ and the sum has modulus $\le2b_a\le\frac12$.
+\end{proof}
+\begin{lemma}[Integral representation of the permanent]\label{lem:id}
+For every complex $m\times m$ matrix $E$, with $\mu_k(E)$ the sum over $k$-matchings of $K_{m,m}$ of the products of entries of $E$,
+\[\frac{\per(J+E)}{m!}=\sum_{k}\mu_k(E)\frac{(m-k)!}{m!}=\frac1{m!}\int_0^\infty e^{-t}t^m\,Z(E/t)\,dt .\]
+\end{lemma}
+\begin{proof} Expand each factor $1+E_{i\sigma(i)}$; a $k$-matching extends to $(m-k)!$ permutations. \end{proof}
+
+\begin{proposition}[Quadratic expansion of the matching sum]\label{prop:exp}
+Let $w$ be a complex $m\times m$ matrix with all $b_\ell\le\frac18$. Then, the logarithm being continued along $sw$, $0\le s\le1$,
+\[\Big|\log Z(w)-\sum w_{iv}+\frac12\sum_ir_i^2+\frac12\sum_vs_v^2-\frac12\sum w_{iv}^2\Big|\le C\,\mathcal R(w).\]
+\end{proposition}
+\begin{proof}
+$Z$ is affine in each weight and $\partial Z/\partial w_{iv}=Z_{G-i-v}$, so with $\rho_{iv}=Z_{G-i-v}/Z_G=q_v(G)\,q_i(G-v)$,
+\[\frac{d}{ds}\log Z(sw)=\sum_{i,v}w_{iv}\,\rho_{iv}(sw).\]
+We expand $\rho_{iv}$ at $w$. By \eqref{eq:rec} and Lemma~\ref{lem:zero}, for a row $u$,
+$1/q_u(G-v)-1=(r_u-w_{uv})+\sum_{c\ne v}w_{uc}(q_c(G-v-u)-1)$ and the last sum is at most $3\gamma_u$; hence $|q_u(G-v)-1|\le\frac43(|r_u|+|w_{uv}|+3\gamma_u)$.
+Then $1/q_v(G)-1=s_v+\sum_uw_{uv}(q_u(G-v)-1)=s_v+O(\delta_v)$, so $q_v(G)=1-s_v+O(|s_v|^2+\delta_v)$.
+In the same way, for a column $c$ of $H=G-v-i$, $1/q_c(H)-1=(s_c-w_{ic})+O(\gamma_c)$, so
+$1/q_i(G-v)-1=(r_i-w_{iv})+\sum_{c\ne v}w_{ic}(q_c(H)-1)=r_i-w_{iv}+O(\delta_i)$ and $q_i(G-v)=1-r_i+w_{iv}+O(|r_i|^2+|w_{iv}|^2+\delta_i)$. Therefore
+\[\rho_{iv}=1-r_i-s_v+w_{iv}+O(|r_i|^2+|s_v|^2+|w_{iv}|^2+\delta_i+\delta_v),\]
+\[\sum_{i,v}w_{iv}\rho_{iv}=\sum w_{iv}-\sum_ir_i^2-\sum_vs_v^2+\sum w_{iv}^2+O(\mathcal R(w)).\]
+Every monomial of $\mathcal R$ has degree $\ge3$, so $\mathcal R(sw)\le s^3\mathcal R(w)$. Applying the above to $sw$ and dividing by $s$,
+$\frac d{ds}\log Z(sw)=\sum w-s(\sum r_i^2+\sum s_v^2-\sum w^2)+O(s^2\mathcal R(w))$; integrate over $[0,1]$.
+\end{proof}
+
+\subsection{Integrating the matching polynomial}
+Let $I=[m/2,2m]$ and split the integral of Lemma~\ref{lem:id}.
+
+\emph{Outside $I$.} $|Z(E/t)|\le\sum_k\mu_k(|E|)t^{-k}$ and $\mu_k(|E|)\le\binom mk(\beta_0m)^k$, so the contribution is at most
+$\sum_k\frac{(\beta_0m)^k}{k!}P(\Gamma_{m-k+1}\notin I)$, where $\Gamma_n$ is a Gamma variable of shape $n$. For $k\le m/4$ the probability is $\le e^{-c_1m}$; the terms $k>m/4$ sum to at most
+$2(4e\beta_0)^{m/4}$. For $\beta_0$ small the total is $\le e^{-(2\beta_0+c)m}$.
+
+\emph{Inside $I$.} Put $w=E/t$; then $b_\ell\le2\beta_0\le\frac18$ and Proposition~\ref{prop:exp} applies. Take real parts: $\Re\sum w=-A/t$;
+$r_i=(-A_i+iS_i)/t$, so $-\frac12\Re r_i^2\le S_i^2/(2t^2)\le2S_i^2/m^2$, same for columns; $\Re(e^{i\theta}-1)^2=-2\cos\theta(1-\cos\theta)$, so
+$\frac12\Re\sum w^2\le A/t^2\le4A/m^2$; and $\mathcal R(E/t)\le8\mathcal R(E/m)$. Finally $-A/t\le-A/m+\lambda(t-m)$ with $\lambda=A/m^2$ for all $t>0$
+(for $t<m$ because $1/t>1/m$), and $\E e^{\lambda(\Gamma_{m+1}-m)}=e^{-\lambda m}(1-\lambda)^{-m-1}\le e^{C(\lambda+\lambda^2m)}$ since
+$\lambda\le\|E\|_1/m^2\le\beta_0$. So the part inside $I$ is at most $M:=\exp(-A/m+C[\dots])$.
+
+Since $A\le\|E\|_1\le\beta_0m^2$, $M\ge e^{-\beta_0m}$, and the part outside $I$ is at most $e^{-cm}M$. \qed

@@ -1,0 +1,190 @@
+\clearpage
+\section{Rectangles of arbitrary height}\label{rect:formula}
+
+Fix the width $N=m^2$. Write the height as $H=km+h\le N$ with $0\le h<m$.
+Let $P_H$ count labelled arrays whose rows are permutations of $[N]$,
+with no repetition in a column or in the occupied part of any aligned
+$m\times m$ box. Thus the last $h$ rows, when present, meet $m$ boxes
+of size $h\times m$. Each array counts once, regardless of how many
+extensions to a square it admits.
+
+\illustration{strip}{.93}{A valid $5\times9$ rectangle: $m=3$, $k=1$,
+$h=2$. In the shaded part of stack 1, symbols 2 and 5 occupy local
+column 1. Neither can use that column in the box above. The other
+stacks have their own exclusions.}
+
+\subsection{What is being counted?}
+Recall that a word in $X$ assigns letters in $[m]$ to the $N$ symbols,
+each letter occurring $m$ times. Write $x=|X|=N!/(m!)^m$. Let $T_j$
+count ordered lists of $j$ such words whose letters are distinct at
+each symbol. In particular $T_0=1$, $T_1=x$ and $T_m=T$.
+
+In a fixed stack a letter means a local column. The last $h$ rows
+specify $h$ disjoint groups of $m$ symbols, one group per row, and a
+bijection from each group to $[m]$. The letter assigned to each of
+these $mh$ symbols is forbidden in the $k$ boxes above. Let $U(k,h)$
+count the lists counted by $T_k$ that avoid every forbidden letter.
+Relabelling the symbols carries any specification to any other, so
+only $k,h$ matter. In particular $U(k,0)=T_k$.
+
+\subsection{The formula}
+Stars denote approximations, not new exact counts. Recall
+$(a)_j=a!/(a-j)!$ and set
+\[
+ T_*=\frac{(N!)^{2m}}{(m^3)!}\exp\!\left(-\frac m2+\frac34-\frac1{12m}\right),
+ \qquad B_*=(m!)^N T_* .
+\]
+We approximate $U(k,h)$ by $U_*(k,h)$ to relative error $o(1/m)$.
+Put $r=m-k$, the number of unfilled or partially filled boxes in a
+stack. For $1\le k\le m-2$ define
+\[
+ t=h/m,\qquad d=r-t,\qquad z=t(1-t),\qquad n=m(N-h),
+\]
+\begin{align}
+ C_{k,h}&=\frac{(N!)^k (Nd)!\,((N-h)!)^m}
+ {n!\,(m!)^{km}((md)!)^m},\label{rect:C}\\
+ F_{k,h}&=-\frac{k}{2}+\frac{k}{4m}+\frac{k}{6m^2}
+              +\frac{kz}{2md}+\frac{z^2}{4md^2},\label{rect:F}\\
+ U_*(k,h)&=(m)_k^{N-mh}(m-1)_k^{mh} C_{k,h}\exp(F_{k,h}).
+ \label{rect:U}
+\end{align}
+Both $md$ and $Nd$ are integers. Use the exact convention $U_*(0,h)=1$,
+and for the last band use
+\[
+ U_*(m-1,h)=T_*\,\frac{(m)_h^m}{(N)_{mh}},\qquad U_*(m,0)=T_* .
+\]
+Put $T_{*,j}=U_*(j,0)$.
+
+\begin{theorem}[Uniform rectangle asymptotic]\label{rect:main}
+As $m\to\infty$, uniformly for $0\le H\le N$,
+\begin{equation}\label{rect:answer}
+ \boxed{\displaystyle
+ P_H=(1+o(1))\,B_*^k\, (m!)^{mh}T_{*,h}
+             \left(\frac{U_*(k,h)}{x^k}\right)^m .}
+\end{equation}
+In particular $P_{km}\sim B_*^k(T_{*,k}/x^k)^m$ uniformly in $k$.
+\end{theorem}
+
+At height zero the expression is one; at height $m$ it is asymptotic
+to $B_*$, since $U(1,0)=x$ and $U_*(1,0)/x=1+o(1/m)$.
+At height $N$, use $x^m=(N!)^m/(m!)^N$ to recover \eqref{formula}.
+The $z$-terms cannot in general be dropped. For example, when $k/m$
+and $h/m$ converge to $\alpha,\tau\in(0,1)$, they supply the factor
+$\exp(\alpha\tau(1-\tau)/(2(1-\alpha))+o(1))$ after taking the $m$th power.
+
+\subsection{Counting without completing}
+\begin{lemma}[Strip count and the forced last word]\label{lem:strip}
+A strip of $j$ rows in one band, $0\le j\le m$, has $(m!)^{mj}T_j$
+valid fillings. For $k=m-1$,
+\begin{equation}\label{rect:last}
+ U(m-1,h)=T_m (m)_h^m/(N)_{mh}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+In the strip, the letter assigned to a symbol is now the \emph{stack}
+containing it in that row. The letters must be distinct down the list
+to avoid a repeat in a box. Once the words are fixed we order the
+$m$ symbols in each of the $mj$ box-rows independently.
+
+Back in a stack of $m-1$ full boxes, each symbol lacks exactly one
+letter. These missing letters form a balanced word: each letter has
+already been used $(m-1)m$ times and is missing $m$ times. Appending
+this word gives a bijection with full lists. The restriction says
+that the last word must agree with $mh$ prescriptions, $h$ per
+letter. By symmetry this word is uniform on $X$. The required
+fraction is therefore
+\[
+ \frac{(N-mh)!/((m-h)!)^m}{N!/(m!)^m}
+ =\frac{(m)_h^m}{(N)_{mh}}.
+\]
+\end{proof}
+This is a count of words, not an assertion of uniform completability
+of Sudoku rectangles.
+
+Let $D$ record, for each row of the strip, the stack of each symbol,
+but not its column within that stack. There are $T_h$ choices of $D$.
+For stack $j$ write $g_j$ for the density relative
+to $u^k$ of a uniform admissible list for the specified groups, averaged
+over independent uniform bijections within the groups. Here $u$ is
+uniform on $X$. In other words, for a fixed choice of the orders we
+multiply the indicator of admissibility by $x^k/U(k,h)$ and then
+average. Recall the full band density $f$ from~\eqref{counts}.
+With the same independent box pairs
+$(x_{ij},y_{ij})$ as in \eqref{Qdef}, but only $k$ bands, set
+\[
+ Q_D=\E\prod_{i=1}^k f(x_{i1},\ldots,x_{im})
+           \prod_{j=1}^m g_j(y_{1j},\ldots,y_{kj}).
+\]
+\begin{lemma}[Exact direct rectangle count]\label{lem:direct}
+With $D$ uniform over the $T_h$ choices of strip words,
+\begin{equation}\label{rect:exact}
+ P_H=B_m^k(m!)^{mh}T_h \left(U(k,h)/x^k\right)^m\E_D Q_D .
+\end{equation}
+\end{lemma}
+\begin{proof}
+First choose the strip as in Lemma~\ref{lem:strip}. Conditional on $D$,
+its orders are independent across stacks. Independently fill the $km$
+complete boxes, in $(N!)^{km}$ ways. Undo each band normalization by
+multiplying by $B_m/(N!)^m$, and each stack normalization by
+$U(k,h)/x^k$. The remaining joint expectation is precisely $Q_D$.
+The factorials cancel, and empty products cover both $k=0$ and $h=0$.
+\end{proof}
+We prove
+$U(k,h)/U_*(k,h)=1+o(1/m)$ uniformly and $Q_D=1+O(m^{-2})$
+uniformly in $D$. These statements and Theorem~\ref{thm:T} imply
+Theorem~\ref{rect:main}.
+
+\subsection{The two permutation models}
+Assume $1\le k\le m-2$ for now. A \emph{recorded row} is one of
+the $k$ words, not a physical row of the grid. At an unrestricted symbol take a uniform
+permutation on $m$ letters; at a symbol forbidden $c$ take a uniform
+permutation onto the $m-1$ remaining letters. Only the first $k$ images
+are recorded. The unused positions will be called dummy rows. Let $p$
+be the probability that every recorded word is balanced. Independence
+over symbols gives the following identity: each injection into $a$
+available letters has probability $1/(a)_k$.
+\begin{equation}\label{rect:p}
+ U(k,h)=(m)_k^{N-mh}(m-1)_k^{mh}p.
+\end{equation}
+Give each recorded row its own variables $W_{iy}$ and all dummy rows a
+single common row $W_{*y}$. Thus the expanded $m\times m$ array has
+$r$ identical copies of that row. Write $\phi$ for the normalized permanent
+of this expanded square and $\phi_c$ for the normalized permanent after
+deleting one dummy row and column $c$. The generating polynomial is
+\[
+ \Phi=\phi^{N-mh}\prod_{c=1}^m\phi_c^h .
+\]
+At balance the dummy count is $N-h-km=md$ in each column.
+Let $\mu$ be the table with entries $m$ in recorded rows and $md$ in
+the dummy row. Its margins are $N,\ldots,N,Nd$ and $N-h,\ldots,N-h$.
+The table records how often each letter is used in each recorded row
+and in the union of the dummy rows. For comparison, match $n$ labelled
+row slots to $n$ labelled column slots uniformly, with group sizes
+given by the margins. The generating polynomial $\psi$ of that table is the
+normalized permanent with row and column multiplicities given by the
+margins. Write $R=\Phi/\psi$. Row and column multipliers cancel in $R$.
+At $\mu$ the number of matchings is the product of the margin factorials
+divided by the product of the cell factorials: split each row group
+among columns, then permute the slots in each column group. Dividing
+by $n!$ gives exactly~\eqref{rect:C}. Write $\tableprob=C_{k,h}$ for
+this table probability. It is a reference value, not the balance
+probability $p$ we seek.
+
+For use only in the dependence bound when $k=m-1$, first complete the
+prescribed letters of the missing word uniformly on the remaining
+symbols. Equivalently, partition those symbols uniformly into $m-h$
+groups of size $m$ and take independent random bijections. By
+\eqref{rect:last} every completed word has the same number of lists.
+Thus it suffices to treat $m$ groups. There is then no dummy row in the
+phase array: use the $(m-1)\times m$ array and only the $\phi_c$, deleting
+column $c$. Now $n=m(N-m)$, $\Phi=\prod_c\phi_c^m$, $\mu_{iy}=m$;
+define $\psi$ and $R$ from these new margins as before. Then
+\[
+ p=T_m/(x((m-1)!)^N),\qquad
+ \tableprob=\frac{(N!)^{m-1}((N-m)!)^m}{(m(N-m))!\,(m!)^{m(m-1)}}.
+\]
+We need the estimates on Fourier integrals for this case, but not a new
+evaluation of $p$. In both models
+Stirling's formula gives $\tableprob=\pi_m^{km}\exp(O(m\log m))$ by writing
+it as the product of the Poisson point masses at the cell means times
+the point mass at the grand total divided by those at the margins.

@@ -1,0 +1,184 @@
+\section{Comparison in the presence of exceptional entries}\label{app:frozen}
+When a few angles are far from zero, neither permanent is covered
+directly by Appendix~\ref{app:perJ}. We first scale all line sums to
+$m$, then compare the effects of changing the exceptional entries in
+the two permanents. The leading changes cancel in their ratio.
+
+\noindent\textbf{Notation.} $N=m^2$, $n=m^3$, $J$ the all-ones matrix. For a complex $m\times m$ matrix $z$,
+\[\varphi(z)=\frac{\per z}{m!},\qquad \psi(z)=\frac{\per(z\otimes J_N)}{n!},\]
+where $z\otimes J_N$ is the $n\times n$ matrix made of $N\times N$ constant blocks. For $z=e^{i\theta}$ these are the functions $\varphi(\theta),\psi(\theta)$ in Appendix~\ref{app:phase}, and
+$e^{\mathcal{H}}=\varphi^N/\psi$. $C,c$ are absolute constants, which may change from line to line; ``$m$ large'' means $m\ge m_0$ absolute.
+
+\medskip\noindent\textbf{The class $\mathcal Z(\delta_1,K)$.} A matrix $z$ belongs to this class if there is a set $F$ of at most $K$ cells such that $|z_c-1|\le\delta_1$ for $c\notin F$ and $|z_c|\le1.1$ for $c\in F$.
+In the scaling argument a bar on a vector denotes the arithmetic mean
+of its coordinates, not complex conjugation.
+
+\begin{theorem}[Exceptional entries]\label{thm:H}
+There are absolute constants $c_0,C$ such that for $m$ large, $\delta_1\le c_0$, $K\le c_0m$:
+\begin{enumerate}
+\item $\varphi(z)\ne0$ and $\psi(z)\ne0$ for every $z\in\mathcal Z(\delta_1,K)$;
+\item if $z,z'\in\mathcal Z(\delta_1,K)$ have the same $F$, agree outside $F$, and $|z_c|,|z'_c|\le1$ on $F$, then, continuing $\mathcal{H}=N\log\varphi-\log\psi$ along the segment from $z$ to $z'$,
+\[|\mathcal{H}(z')-\mathcal{H}(z)|\le C|F| .\]
+\end{enumerate}
+\end{theorem}
+\noindent In particular, for real $\theta_F$ arbitrary and $\theta'$ complex with $\|\theta'\|_\infty\le c_0/2$: $\big|e^{\mathcal{H}(\theta_F,\theta')}\big|\le e^{C|F|}\big|e^{\mathcal{H}(0_F,\theta')}\big|$.
+For $\rho=m^{-1/2+\varepsilon}$ the Poisson weight of each coordinate
+outside $[-\rho,\rho]$ is at most $e^{-m^{2\varepsilon}/3}$ for large
+$m$, which absorbs the cost $e^C$ per exceptional entry.
+
+\subsection{Scaling to zero line sums}
+\begin{lemma}[Scaling the line sums]\label{lem:scale}
+For $z\in\mathcal Z(\delta_1,K)$ with $\delta_1+K/m\le c_0$ there are complex $a_i,b_v$, $|a_i|,|b_v|\le 5(\delta_1+3K/m)$, such that $E_{iv}:=e^{a_i+b_v}z_{iv}-1$ has all row and column sums $0$.
+Consequently $|E_c|\le\delta:=C(\delta_1+K/m)$ off $F$ and $|E_c|\le3$ on $F$.
+\end{lemma}
+\begin{proof}
+Let $X_0=\{(a,b)\in\C^{2m}:\frac1m\sum a_i=\frac1m\sum b_v\}$ and $Y=\{(f,g):\frac1m\sum f_i=\frac1m\sum g_v\}$, with the sup norms, and
+$\Phi(a,b)=(f,g)$, $f_i=\frac1m\sum_ve^{a_i+b_v}z_{iv}-1$, $g_v=\frac1m\sum_ie^{a_i+b_v}z_{iv}-1$; $\Phi$ maps into $Y$.
+$\|\Phi(0)\|\le\eta_0:=\delta_1+2.1K/m$. $D\Phi(0)(a,b)_i=a_i(1+f_i(0))+\frac1m\sum_vz_{iv}b_v$, so $D\Phi(0)=T+R$ with $T(a,b)=(a_i+\bar b,\ b_v+\bar a)$, $\|R\|\le2\eta_0$.
+On $X_0$, $T$ is invertible onto $Y$ with $T^{-1}(f,g)=(f_i-\bar f/2,\ g_v-\bar f/2)$, $\|T^{-1}\|\le\frac32$. So $\|D\Phi(0)^{-1}\|\le2$. The second derivative of $\Phi$ is bounded by an absolute constant on $\|(a,b)\|\le1$.
+The Newton--Kantorovich theorem gives a zero with $\|(a,b)\|\le4\eta_0$.
+\end{proof}
+\noindent\textbf{The class $\mathcal E(\delta,K)$:} complex $m\times m$ matrices $E$ with zero line sums, $|E_c|\le3$ on a set $F$ of at most $K$ cells, $|E_c|\le\delta$ elsewhere.
+Put $\Lambda=m\delta+3K$, a bound for the $\ell^1$ norm of every line. We assume $\delta\le\frac1{40}$, $K\le m/1000$.
+
+By multilinearity, in the situation of Lemma~\ref{lem:scale},
+\begin{equation}\label{eq:sc}\per z=e^{-\sum a_i-\sum b_v}\per(J+E),\qquad \per(z\otimes J_N)=e^{-N(\sum a_i+\sum b_v)}\per((J+E)\otimes J_N).\end{equation}
+
+\subsection{Comparing minors with exceptional entries}
+$\mathcal A_k(\delta)$ is the set of $k\times k$ matrices with all entries within $\delta$ of $1$. By Lemma~\ref{lem:unif}, for $\delta\le\frac1{20}$: matrices in $\mathcal A_k(\delta)$ have non-zero permanent and two of them
+differing in one line have permanents with ratio within $3\delta$ of $1$.
+\begin{lemma}[Replacing a sparse set of entries]\label{lem:crude}
+Let $A_0\in\mathcal A_k(\delta)$, $\delta\le\frac1{25}$, and let $A$ differ from $A_0$ in at most $K\le k/200$ entries, where $|a|\le4$. Then $\per A\ne0$ and $|\per A/\per A_0-1|\le8K/k$.
+\end{lemma}
+\begin{proof}
+For $A'\in\mathcal A_j(\delta)$ expand along a row: $\per A'=\sum_ua'_u\pi_u$ with $\pi_u=\pi_1(1+\eta_u)$, $|\eta_u|\le3\delta$, so $|\per A'|\ge0.83\,j\,|\pi_1|\ge0.7\,j\,|\pi_u|$: deleting a row and a column divides the modulus of the permanent by at least $0.7j$.
+Expand $\per A$ over the set $S$ of changed cells used by a permutation: $\per A=\sum_S\prod_{s\in S}(a_s-a^0_s)\per A_0[-S]$, the sum over partial matchings $S$ among the changed cells. Hence
+\[\Big|\frac{\per A}{\per A_0}-1\Big|\le\sum_{s\ge1}\binom Ks\Big(\frac{5.1}{0.7(k-K)}\Big)^s\le e^{7.4K/k}-1\le8K/k .\qedhere\]
+\end{proof}
+\begin{proposition}[Minor ratios with exceptional entries]\label{prop:Eprime}
+Let $E\in\mathcal E(\delta,K)$, $B=J+E$, $m$ large. Then $\per B\ne0$ and for every cell $(i,v)$
+\[\Big|\frac{m\,\per B_{-iv}}{\per B}-1\Big|\le C\Big(\frac{|E_{iv}|}m+\frac{\delta}{m}+\frac K{m^2}\Big).\]
+\end{proposition}
+\begin{proof}
+This is the proof of Theorem~\ref{thm:E} with Lemma~\ref{lem:crude} as a priori bound; we indicate the changes.
+Let $\kappa_j$ be the supremum of $|\per M'/\per M-1|$ over pairs of $(m-j)\times(m-j)$ submatrices of $B$ sharing all lines but one, $j\le L+4$, $L=\lceil\log m\rceil$.
+Replacing the entries in $F$ by $1$ and using Lemma~\ref{lem:crude} for $M,M'$ and Lemma~\ref{lem:unif}, $\kappa_j\le\delta^*:=3\delta+20K/m\le0.1$.
+
+\emph{Step 1: $\kappa_j\le Cj/m$ for $j\le3$.} For $M=B[R,S\cup v]$, $M'=B[R,S\cup w]$, $|R|=k=m-j$, with $\pi_r=\per B[R\setminus r,S]=\pi_*(1+\eta_r)$, $|\eta_r|\le\kappa_{j+1}$,
+\[\frac{\per M'}{\per M}-1=\frac{-\sum_{r\notin R}(E_{rw}-E_{rv})+\sum_{r\in R}(E_{rw}-E_{rv})\eta_r}{\sum_{r\in R}(1+E_{rv})(1+\eta_r)} .\]
+The first sum is at most $6j$, the second at most $2\Lambda\kappa_{j+1}$, and the denominator is at least $k-\Lambda-(k+\Lambda)\delta^*\ge0.8k$ ($\Lambda\le0.028m$). So $\kappa_j\le7.5j/k+0.14\kappa_{j+1}$; iterate $L$ times.
+
+\emph{Step 2.} Fix a row $i$ and columns $v\ne w$, $p_v=\per B_{-iv}$, $R=[m]\setminus i$, $S=[m]\setminus\{v,w\}$, $\pi_r=\per B[R\setminus r,S]=\bar\pi(1+\eta_r)$. As in Appendix~\ref{app:perJ},
+\[\frac{p_w}{p_v}-1=\frac{E_{iw}-E_{iv}+\sum_{r\ne i}(E_{rv}-E_{rw})\eta_r}{\sum_{r\ne i}(1+E_{rw})(1+\eta_r)},\]
+and, expanding $\pi_r,\pi_l$ along the row in which they differ and using Step 1 for the minors ($\kappa_3\le C/m$),
+\[\Big|\frac{\pi_r}{\pi_l}-1\Big|\le\frac Cm\Big(|E_{rv}|+|E_{rw}|+|E_{lv}|+|E_{lw}|+\frac{\|E_r\|_1+\|E_l\|_1}m\Big),\qquad
+|\eta_r|\le\frac Cm\Big(|E_{rv}|+|E_{rw}|+\frac{\Lambda}m\Big).\]
+Therefore $|\sum_{r\ne i}(E_{rv}-E_{rw})\eta_r|\le\frac Cm(|E^v|^2+|E^w|^2+\Lambda^2/m)$ and
+\[\Big|\frac{p_w}{p_v}-1\Big|\le\frac Cm(|E_{iv}|+|E_{iw}|)+\frac C{m^2}\Big(|E^v|^2+|E^w|^2+\frac{\Lambda^2}m\Big).\]
+Here $|E^v|^2\le m\delta^2+9K$ and $\Lambda^2/m\le2m\delta^2+18K^2/m\le2m\delta^2+K$. Averaging over $w$ (row $i$ has $\ell^1$ norm $\le\Lambda$): with $\bar p$ the mean of the $p_w$ and $p_v=\bar p(1+\varepsilon_v)$,
+$|\varepsilon_v|\le C(|E_{iv}|/m+\delta/m+K/m^2)$. Finally $\per B=\bar p\,m(1+s_i)$ with $s_i=\frac1m\sum_vE_{iv}\varepsilon_v$ (zero row sum), $|s_i|\le\frac Cm(\frac{m\delta^2+9K}m+\Lambda(\frac\delta m+\frac K{m^2}))\le C(\delta/m+K/m^2)$,
+and $m\,p_v/\per B=(1+\varepsilon_v)/(1+s_i)$.
+\end{proof}
+
+\subsection{The block permanent as an integral over $2m$ angles}
+\begin{lemma}[Angle integral for the block permanent]\label{lem:int}
+For every complex $m\times m$ matrix $z$, $\per(z\otimes J_N)=(N!)^{2m}\sum_d\prod_{i,v}z_{iv}^{d_{iv}}/d_{iv}!$, the sum over non-negative integer $m\times m$ matrices $d$ with all line sums $N$.
+For $E$ with zero line sums, with $h(t)=e^{it}-1-it$ and $t_{iv}=\alpha_i+\beta_v$,
+\begin{align*}
+\per((J+E)\otimes J_N)&=(N!)^{2m}\Big(\frac em\Big)^{mN}\frac{\mathcal J(E)}{(2\pi)^{2m}},\\
+\mathcal J(E)&=\int_{[-\pi,\pi]^{2m}}\exp\Big(m\sum_{i,v}(1+E_{iv})h(t_{iv})\Big)d\alpha\,d\beta .
+\end{align*}
+\end{lemma}
+\begin{proof}
+A permutation of $[n]$ has a table $d$ ($d_{iv}$ = number of rows of block $i$ sent to block $v$), and the number of permutations with table $d$ is $\prod_i\frac{N!}{\prod_vd_{iv}!}\prod_v\frac{N!}{\prod_id_{iv}!}\prod d_{iv}!$.
+The sum over $d$ is the coefficient of $\prod x_i^Ny_v^N$ in $\exp(\sum x_iy_vz_{iv})$; take the circles $x_i=\sqrt me^{i\alpha_i}$, $y_v=\sqrt me^{i\beta_v}$ and use
+$m\sum_{i,v}(1+E_{iv})=mN$, $m\sum_{i,v}(1+E_{iv})(\alpha_i+\beta_v)=N(\sum\alpha_i+\sum\beta_v)$.
+\end{proof}
+Write $\mu_E$ for the complex density $\exp(m\sum(1+E_{iv})h(t_{iv}))$ and $\langle g\rangle_E=\int g\mu_E/\int\mu_E$.
+Differentiating under the integral sign in the variable $z_f$, $f=(i,v)$, with the circles $x_i=\sqrt me^{a_i+i\alpha_i}$, $y_v=\sqrt me^{b_v+i\beta_v}$ of Lemma~\ref{lem:scale}, and using \eqref{eq:sc}:
+\begin{equation}\label{eq:der}
+z_f\frac{\partial}{\partial z_f}\log\psi=m(1+E_f)\big\langle e^{it_f}\big\rangle_E,\qquad
+z_f\frac{\partial}{\partial z_f}N\log\varphi=m(1+E_f)\frac{m\per(J+E)_{-f}}{\per(J+E)} .
+\end{equation}
+\begin{proposition}[Nonvanishing of the block integral]\label{prop:psi}
+For $E\in\mathcal E(\delta,K)$ with $\delta\le c_0$, $K\le c_0m$, $m$ large: $\mathcal J(E)\ne0$ and $|\langle e^{it_f}\rangle_E-1|\le C/m$ for every cell $f$.
+\end{proposition}
+\begin{proof}
+Write $c_{iv}=1+\Re E_{iv}$, so $c\ge1-\delta$ off $F$ and $c\ge-2$ on $F$. Because the line sums of $E$ vanish, $\sum E_{iv}t_{iv}=0$ and
+\begin{align*}|\mu_E|=e^{-V},\quad V&=m\sum_{i,v}\big[c_{iv}(1-\cos t_{iv})+\Im E_{iv}(\sin t_{iv}-t_{iv})\big],\\
+\arg\mu_E=\Phi&=m\sum_{i,v}\big[c_{iv}(\sin t_{iv}-t_{iv})+\Im E_{iv}(\cos t_{iv}-1)\big].\end{align*}
+($V$ is $2\pi$-periodic in each angle, and $\Phi$ is well defined modulo $2\pi$, because $\sum\Im E_{iv}t_{iv}=0$ and $m\sum c_{iv}t_{iv}=N(\sum\alpha_i+\sum\beta_v)$.)
+All functions below depend on $(\alpha,\beta)$ only through the $t_{iv}$, i.e.\ are invariant under $(\alpha,\beta)\mapsto(\alpha+s,\beta-s)$.
+Let $D(\alpha,\beta)=\min_s(\sum_i\|\alpha_i-s\|^2+\sum_v\|\beta_v+s\|^2)$, $\|\cdot\|$ the distance to $2\pi\mathbb Z$.
+
+\emph{(a) Global bound: $V\ge c\,m^2D$.} For two rows $i,j$ and a column $v$, $(1-\cos x)+(1-\cos y)\ge c\|x-y\|^2$ gives $\sum_{i,v}(1-\cos t_{iv})\ge c\sum_{i<j}\|\alpha_i-\alpha_j\|^2\ge c\,m\sum_i\|\alpha_i-s\|^2$ for some $s$ (one of the $\alpha_j$),
+the same for columns with some $s'$, and $\sum(1-\cos t_{iv})\ge c\sum\|t_{iv}\|^2\ge c(N\|s+s'\|^2/3-m\sum\|\alpha_i-s\|^2-m\sum\|\beta_v-s'\|^2)$. Hence $\sum_{i,v}(1-\cos t_{iv})\ge c\,mD$.
+With representatives $\alpha'_i=\alpha_i-s$, $\beta'_v=\beta_v+s\in(-\pi,\pi]$ for the optimal $s$: the cells of $F$ contribute at most $3\sum_F(\alpha_i'^2+\beta_v'^2)\le3KD$ to $\sum|c|(1-\cos t)$, and
+$\sum|\Im E_{iv}||\sin t_{iv}-t_{iv}|\le C\sum_{i,v}|E_{iv}|(\alpha_i'^2+\beta_v'^2)\le C\Lambda D$ (the identity $\sum E_{iv}t_{iv}=0$ holds for these representatives). As $K,\Lambda\le Cc_0m$, (a) follows.
+
+\emph{(b) Localisation.} Let $U=\{D\le K_1/m\}$. Rounding $s$ to a grid of mesh $1/m$, $\int_{U^c}e^{-V}\le e^{-cK_1m/2}\,2\pi m\,e^{Cm}(C/m)^{2m}$, while on $\{|\alpha_i|,|\beta_v|\le1/m\}\subset U$, $V\le Cm$, so $\int_Ue^{-V}\ge e^{-Cm}(2/m)^{2m}$.
+For $K_1$ a large absolute constant, $\int_{U^c}e^{-V}\le e^{-m}\int_Ue^{-V}$.
+
+\emph{(c) Convexity on $U$.} Quotient by the invariance: $U$ is the product of a circle and the ball $W$ of radius $r_0=\sqrt{K_1/m}$ in the hyperplane $\{\sum\alpha_i=\sum\beta_v\}$ of $\mathbb R^{2m}$. On $W$, $|t_{iv}|\le2r_0$ and
+\[\nabla^2V=m\sum_{i,v}\big[c_{iv}\cos t_{iv}-\Im E_{iv}\sin t_{iv}\big](e_i+e_v)(e_i+e_v)^T\ \ge\ m(0.95m-12K)\ \ge\ \kappa:=0.9\,m^2\]
+on the hyperplane (there $\sum_{i,v}(\xi_i+\xi_v)^2\ge m|\xi|^2$). $\nabla V(0)=0$. Let $\nu$ be the probability measure on $W$ with density $\propto e^{-V}$: it is $\kappa$-strongly log-concave on a convex set.
+We use: the Brascamp--Lieb inequality $\Var_\nu(g)\le\kappa^{-1}\E_\nu|\nabla g|^2$; and Gaussian concentration, $\nu(|g-\E_\nu g|>r)\le2e^{-\kappa r^2/2}$ for $1$-Lipschitz $g$ (Bakry--\'Emery; both hold for restrictions to convex sets).
+
+\emph{(d) Moments of $t_f$.} $t_f$ is $\sqrt2$-Lipschitz, so $\Var_\nu t_f\le2/\kappa$ and all centred moments are of order $m^{-k}$. Means: $e^{-V}$ is a smooth function on the torus, so $\int\partial_{\alpha_i}e^{-V}=0$ over the whole torus; $|\partial_{\alpha_i}V|\le Cm^2$, so by (b) (with $e^{-3m}$ in place of $e^{-m}$, for $K_1$ larger)
+$|\E_\nu\,m\sum_v[c_{iv}\sin t_{iv}+\Im E_{iv}(\cos t_{iv}-1)]|\le e^{-2m}$. With $M_2=\max_c\E_\nu t_c^2$, $|\sin t-t|\le r_0t^2$ on $W$:
+$|\sum_vc_{iv}\E_\nu t_{iv}|\le C(mr_0+\Lambda)M_2+e^{-m}$ for all rows, and the same for columns. The matrix of this linear system in $(\E\alpha_i,\E\beta_v)$ is $T$ of Lemma~\ref{lem:scale} times $m$, up to a perturbation of sup-operator norm $\le\Lambda+3K$,
+so $\max_c|\E_\nu t_c|\le C(r_0+\delta+K/m)M_2+e^{-m}$. Then $M_2\le2/\kappa+\max_c(\E_\nu t_c)^2$ gives $M_2\le C/m^2$, $|\E_\nu t_c|\le C/m^2$, and $\E_\nu|t_c|^k\le C_k/m^k$.
+
+\emph{(e) The phase has small variance.} $\partial_{\alpha_i}\Phi=m\sum_v[c_{iv}(\cos t_{iv}-1)-\Im E_{iv}\sin t_{iv}]$. The first part is at most $Cm\sum_vt_{iv}^2$, with second moment $\le C$ by (d).
+For the second, $\sum_v\Im E_{iv}\sin t_{iv}=\sum_v\Im E_{iv}\beta_v+O(\sum_v|E_{iv}||t_{iv}|^3)$ (zero row sum); the linear form has variance $\le|E_i|^2/\kappa$ and mean $\le\Lambda\,C/m^2$, the cubic part second moment $\le C\Lambda^2/m^6$.
+Summing over the $2m$ coordinates, $\E_\nu|\nabla\Phi|^2\le Cm+C\|E\|_F^2+C\Lambda^2/m$, so
+\[\Var_\nu\Phi\le\frac Cm+C\frac{\|E\|_F^2}{m^2}+C\frac{\Lambda^2}{m^3}\le C\Big(\frac1m+\delta^2+\frac K{m^2}\Big)\le\frac12 .\]
+
+\emph{(f) Conclusion.} With $\bar\Phi=\E_\nu\Phi$: $|\E_\nu e^{i(\Phi-\bar\Phi)}|\ge\E_\nu\cos(\Phi-\bar\Phi)\ge1-\frac12\Var_\nu\Phi\ge\frac34$. By (b), $|\int\mu_E|\ge(\frac34-e^{-m})\int_Ue^{-V}>0$, and for $g=e^{it_f}-1$, $|g|\le\min(2,|t_f|)$,
+\[|\langle g\rangle_E|\le\frac{\E_\nu|t_f|+2e^{-m}}{\frac34-e^{-m}}\le\frac Cm .\qedhere\]
+\end{proof}
+
+\subsection{Nonvanishing and the change in the ratio}
+(1) Lemma~\ref{lem:scale} gives $E\in\mathcal E(\delta,K)$ with $\delta=C(\delta_1+K/m)$; by \eqref{eq:sc}, Proposition~\ref{prop:Eprime}, Lemma~\ref{lem:int} and Proposition~\ref{prop:psi}, $\per z\ne0$ and $\per(z\otimes J_N)\ne0$.
+
+(2) Move the entries of $F$ one at a time along segments; every intermediate matrix is in $\mathcal Z(\delta_1,K)$ (the segment stays in the unit disc). For one entry $f$, $z_f(s)=z_f+s(z'_f-z_f)$, by \eqref{eq:der}
+\[\frac{d\mathcal{H}}{ds}=(z'_f-z_f)\,m\,e^{a_i+b_v}\Big[\Big(\frac{m\per(J+E)_{-f}}{\per(J+E)}-1\Big)-\big(\langle e^{it_f}\rangle_E-1\big)\Big],\]
+($E,a,b$ depending on $s$; $(1+E_f)/z_f=e^{a_i+b_v}$, of modulus $\le2$). The bracket is at most $C/m$ by Propositions~\ref{prop:Eprime} and \ref{prop:psi}, and $|z'_f-z_f|\le2$. So $\mathcal{H}$ changes by at most $C$ per entry. \qed
+
+\subsection{A pointwise bound on the whole comparison region}
+For real $\theta$ and $\rho>0$ let $F_\rho(\theta)$ be the set of cells with $\|\theta_{iv}\|>\rho$ (distance to $2\pi\mathbb Z$), and
+$\ell^*_\rho(\theta)=\min_{\alpha,\beta}|F_\rho(\theta-\alpha\oplus\beta)|$, where $(\alpha\oplus\beta)_{iv}=\alpha_i+\beta_v$. Both $|\varphi|$, $|\psi|$ and $e^{\mathcal{H}}=\varphi^N/\psi$ are invariant under $\theta\mapsto\theta+\alpha\oplus\beta$
+($\varphi$ is multiplied by $e^{i(\sum\alpha+\sum\beta)}$, $\psi$ by its $N$-th power).
+\begin{proposition}[A pointwise bound after phase shifts]\label{prop:pt}
+There are absolute constants $c_0,C$ such that for $m$ large, $\rho\le c_0$ and every real $\theta$ with $\ell^*_\rho(\theta)\le c_0m$: $\varphi(\theta),\psi(\theta)\ne0$ and
+\[\Big|\frac{\varphi(\theta)^N}{\psi(\theta)}\Big|\le\exp\big(C\,\ell^*_\rho(\theta)+C\,m^2\rho^3+C\big).\]
+\end{proposition}
+\begin{proof}
+By invariance we may assume $|F_\rho(\theta)|=\ell^*_\rho(\theta)=:K$ and $|\theta_c|\le\rho$ off $F=F_\rho(\theta)$. Then $z=e^{i\theta}\in\mathcal Z(\rho,K)$, and Theorem~\ref{thm:H} with $z'=z$ off $F$, $z'=1$ on $F$ gives
+non-vanishing and $|e^{\mathcal{H}(z)}|\le e^{CK}|e^{\mathcal{H}(z')}|$. So it remains to treat $K=0$: $\theta$ real, $\|\theta\|_\infty\le\rho$.
+
+Let $a,b,E$ be as in Lemma~\ref{lem:scale} ($K=0$, $\delta_1=\rho$): $|a_i|,|b_v|\le5\rho$, $\|E\|_\infty\le C\rho$. By \eqref{eq:sc} the scaling factors cancel in $\varphi^N/\psi$:
+\[e^{\mathcal{H}}=\Big(\frac{\per(J+E)}{m!}\Big)^N\Big/\frac{\per(J_n+E\otimes J_N)}{n!}.\]
+The matrix $E\otimes J_N$ has zero line sums, entries at most $\frac1{20}$ and squared Frobenius norm $N^2\|E\|_F^2$, so by Theorem~\ref{thm:E} (for $n\times n$ matrices) the denominator has modulus
+$\ge\exp(-CN^2\|E\|_F^2/n^2)\ge e^{-C\rho^2}$. By Theorem~\ref{thm:E2}, and $\Omega(E)\le Cm^3\rho^3$,
+\[N\,\Re\log\frac{\per(J+E)}{m!}\le\frac{m}{2(m-1)}\Re\sum_{i,v}E_{iv}^2+Cm^2\rho^3 .\]
+Write $E_{iv}=e^{w_{iv}}-1$, $w_{iv}=c_{iv}+i\theta_{iv}$, $c_{iv}=a_i+b_v$, $|w_{iv}|\le11\rho$. Then $E_{iv}^2=w_{iv}^2+O(\rho^3)$ and
+$\Re w_{iv}^2=(\Re c_{iv})^2-(\Im c_{iv}+\theta_{iv})^2\le(\Re c_{iv})^2$. The real part of the $i$-th row sum of $E$ is
+$0=\sum_v\Re c_{iv}+O(m\rho^2)$, i.e.\ with $x_i=\Re a_i$, $y_v=\Re b_v$: $x_i+\bar y=O(\rho^2)$, and in the same way $y_v+\bar x=O(\rho^2)$. Averaging, $\bar x+\bar y=O(\rho^2)$, so
+$\Re c_{iv}=(x_i+\bar y)+(y_v+\bar x)-(\bar x+\bar y)=O(\rho^2)$. Hence $\Re\sum E_{iv}^2\le CN(\rho^4+\rho^3)$ and $\Re \mathcal{H}\le Cm^2\rho^3+C\rho^2$.
+\end{proof}
+\begin{corollary}[Many far angles before shifting]\label{cor:many}
+Let $0<\varepsilon<\frac1{10}$, $\rho=m^{-1/2+\varepsilon}$, $L_0=K_0m^{1-2\varepsilon}$, $\mathcal R=\{\ell^*_\rho\le L_0\}$ (invariant under row and column shifts), and $\E_{|p|}$ the positive measure
+$(2\pi\pi_m)^{-N}\prod|p(\theta_{iv})|d\theta$. For $K_0$ a large absolute constant and $m\ge m_0(\varepsilon)$,
+\[\E_{|p|}\Big[\mathbf 1\{\theta\in\mathcal R,\ |F_\rho(\theta)|\ge L_0\}\,\Big|\frac{\varphi^N}{\psi}\Big|\Big]\le e^{-K_0m/5}\le e^{-m} .\]
+\end{corollary}
+\begin{proof}
+$|p(\vartheta)|=e^{-m(1-\cos\vartheta)}$, so $\frac1{2\pi\pi_m}\int_{-\pi}^{\pi}|p|\le1+\frac Cm$ and $q:=\frac1{2\pi\pi_m}\int_{\|\vartheta\|>\rho}|p|\le Cme^{-m(1-\cos\rho)}\le e^{-m^{2\varepsilon}/3}$.
+The $\E_{|p|}$-measure of $\{|F_\rho|\ge L_0\}$ is at most
+\[
+(1+\tfrac Cm)^N\sum_{k\ge L_0}\binom Nkq^k
+\le e^{Cm}\sum_{k\ge L_0}(m^2e^{-m^{2\varepsilon}/3})^k
+\le e^{Cm-L_0m^{2\varepsilon}/4}=e^{Cm-K_0m/4}.
+\]
+On $\mathcal R$, Proposition~\ref{prop:pt} gives $|\varphi^N/\psi|\le\exp(CK_0m^{1-2\varepsilon}+Cm^{1/2+3\varepsilon}+C)=e^{o(m)}$.
+\end{proof}

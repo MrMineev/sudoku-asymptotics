@@ -1,0 +1,293 @@
+\section{A permutation with marked rows}\label{sec:marks}
+For fixed subsets $S_i$ in the frame inequality, mark the cells
+$(i,s)$ with $s\in S_i$. We first estimate one symbol $s$ at a time,
+before imposing balance. A mark asks for the value of a letter, so a
+bound on the permanent alone is no longer enough. We will save a factor
+whenever the requested letter occurs just once. This is distinct from
+the condition that a \emph{symbol} has just one mark.
+
+\subsection{The one-symbol bound}
+Some rows, say $b$, may already have been exposed. For a given symbol there are $n=m-b$ remaining rows with an available set of $n$ columns. Assume $b\le m/10$. Use a matrix $W$ of phases on the $n$ by $m$ rectangle; its restriction weights the uniform bijection $\pi$ by $\prod_i W_{i,\pi(i)}$. Here ``columns'' means possible values of a letter, not symbol
+positions. We will later take $W_{iy}=e^{i\theta_{iy}}$. Write
+\[
+ D=m^{-1}\sum_{i,y}|W_{iy}-1|^2,\qquad
+ d_y=m^{-1}\sum_i|W_{iy}-1|.
+\]
+In particular $\sum_y d_y^2\le D$. Call a row bad if its full mean has modulus below $1/2$, and good otherwise. On good rows set $q_i(y)=W_{iy}/\sum_z W_{iz}$; on bad rows use $q_i=0$. These are independent of the available set. Mark $k$ good rows and $l$ bad rows, $a=k+l$. We estimate the tensor of scaled moments
+\[
+ M_s(y)=m^{a/2}\E_\pi\prod_i W_{i,\pi(i)}
+ \prod_{i\ {\rm marked}}(\one_{\pi(i)=y_i}-q_i(y_i)).
+\]
+Put $D_s$ equal to $n^{-1}$ times the minimum squared Frobenius distance of the available square to all matrices of unit phases of the form $u_i v_j$.
+For a request $y=(y_i)_{i\ {\rm marked}}$, let $I$ be the set of good
+marked rows whose requested letter occurs just once among good marks.
+For a letter $z$ put
+\[
+ r(z)=\sqrt{(a+b+D)/m}+d_z+
+ \one_{\{z\ {\rm unavailable\ or\ requested\ by\ a\ bad\ row}\}} .
+\]
+
+\begin{lemma}[One symbol with arbitrary marks]\label{marked}
+For $0\le b\le m/10$, any available set of $m-b$ letters, any
+unit-modulus phase array and every request $y$, there are absolute
+constants $C,c>0$ such that
+\begin{equation}\label{point}
+ |M_s(y)|\le e^{-cD_s} C^a m^{-a/2}\prod_{i\in I} r(y_i).
+\end{equation}
+For $a=0$ only the damping factor remains.
+\end{lemma}
+
+\begin{proof}
+
+\emph{Step 1: damping from unmarked rows.}
+First, the absolute normalized permanent of any phase square is at most $e^{-cD_s}$. Pair rows by a uniform permutation, ignoring an odd leftover, and use a uniform column permutation. Average over swaps in each pair. The modulus is bounded by $\E e^{-cX}$ where $X$ sums $|W_{ij}W_{i'j'}-W_{ij'}W_{i'j}|^2$ on the paired rectangles. For a fixed pair the squared modulus of the average
+of the two unit products is $1-|W_{ij}W_{i'j'}-W_{ij'}W_{i'j}|^2/4$.
+Averaging over a pivot row and column gives $\E X\ge cD_s$, since each pivot defines a rank-one phase comparison.
+
+To pass from the first moment to the exponential bound, size-bias $X$ by choosing a block uniformly and forcing its ordered rectangle with law proportional to its summand, by swaps in the two permutations. This gives the size-biased law because conditional on the rectangle the other positions are uniform. At most a constant number of summands change, so $X^*\le X+C$.
+For $F(t)=\E e^{-tX}$ we have $-F'(t)=\E X\,\E e^{-tX^*}\ge\E X\,e^{-Ct}F(t)$. Integrating proves the bound, including the trivial case $\E X=0$. Deleting $j\le n/2$ rows and columns loses at most $Cj$ in the exponent, by extending the minimizing phases arbitrarily.
+
+\emph{Step 2: expansion at a singleton.}
+Work before the factor $m^{a/2}$. Marked rows are replaced by
+$F_i(z)=W_{iz}(\one_{z=y_i}-q_i(y_i))$.
+They have $\ell^1$ norm $O(1)$, and full sum zero on good rows. For $a\ge m/10$ the claim follows by expanding the marked rows, using $(n)_a\ge(n/e)^a$ and absorbing $e^{cD_s}$ and the lower bound on $r$ into $C^a$.
+
+Otherwise first expand the bad marks. Each has a prescribed column,
+so the term vanishes if there is a collision or a prescribed column is
+unavailable. A good singleton whose letter is already unavailable,
+including one hit by a bad mark, has $r(y)\ge1$ and needs no saving.
+We keep the original classification of repeated letters throughout.
+We recursively delete at most $2a$ lines of either kind. A plain expansion on any marked row costs $C/m$. For a singleton good row $i$ with $y_i$ still available use the following more precise expansion. At current size $n'$ denote the normalized minor deleting row $i$ and column $z$ by $P_z$. Replace
+\[
+ \frac1{n'}\sum_z F_i(z)P_z
+ =\frac{\sum_z F_i(z)}{n'} P_{y_i}
+   +\frac1{n'}\sum_{z\ne y_i}F_i(z)(P_z-P_{y_i}).
+\]
+The first term costs $C(b+2a)/m^2$. In the difference expand the differing column:
+\[
+ P_z-P_{y_i}=\frac1{n'-1}\sum_{j\ne i}
+ (F_j(y_i)-F_j(z))P_{ij;y_i z},
+\]
+where $P_{ij;y_i z}$ deletes the two indicated rows and columns, and
+$F_j=W_j$ on unmarked rows.
+
+\emph{Step 3: accounting for subsequent deletions.}
+Call a singleton pending if its saving is still required. Process
+pending singletons before all other good marks. For each mark removed
+allow a factor $C/m$, before the final scaling. Each pending singleton
+must in addition earn $g(y)=\min(1,r(y))$. It is enough to earn the
+factor when the mark is removed or its column is first deleted.
+In the first term of Step 2 we have the extra factor $O((b+2a)/m)$,
+which suffices for $i$. In the difference term, the column $z$ may
+also hit a pending singleton other than $i$ and $j$. The costs after
+removing the per-mark factors are as follows:
+\[
+\begin{array}{c|cc}
+ &\text{no additional hit}&\text{additional hit}\\ \hline
+ j\text{ unmarked}&O(d_{y_i}+\sqrt{D/m})&O(a/m)\\
+ j\text{ marked}&O(a/m)&O((a/m)^2)
+\end{array}
+\]
+Indeed $|F_i(z)|\le C/m$ for $z\ne y_i$. For unmarked $j$, sum
+$|W_{j,y_i}-1|+|W_{j,z}-1|$ over $j,z$ and use
+$m^{-1}\sum_z d_z\le\sqrt{D/m}$. For an additional hit there are at most
+$a$ choices of $z$ and we use bounded entries instead.
+
+For marked $j$, the singleton condition gives $|F_j(y_i)|\le C/m$,
+and $\sum_z|F_j(z)|\le C$. The sum over at most $a$ such rows thus
+costs $O(a/m)$ after allowing for two marks. If $z$ hits a third
+pending singleton, $z\ne y_j$ and $|F_j(z)|\le C/m$ as well. This
+gives the last entry of the table. A hit at $y_j$ cannot affect a
+third pending singleton.
+
+Since $g(y)\ge\sqrt{a/m}$, the four entries cover respectively the
+required factors for $i$, at most two, at most two, and at most three
+singletons. This proves the product bound inductively: after paying
+for a hit, remove that singleton from the pending list but retain
+its marked row. The number of classes per step is bounded, so the
+constant cost over the recursion is $C^a$. At most $2a$ lines of each
+kind have been deleted. Step 1 supplies the remaining damping at cost
+$e^{O(a)}$. Restoring $m^{a/2}$ gives \eqref{point}.
+\end{proof}
+
+\subsection{Two normalized versions}
+When $b=0$ and $\per W\ne0$, the complex weights
+$\prod_i W_{i,\pi(i)}/\per W$ sum to one. The \emph{normalized
+tensor} uses this law instead of the original permutation weights,
+and its one-letter marginals as centres.
+\begin{lemma}[Centring by the actual marginals]\label{lem:normal}
+Suppose either that $W$ consists of unit phases, all rows are good
+and $|\per W/m!|\ge c_0>0$, or that all line sums are $m$ and the
+entries are uniformly $1+o(1)$ except for $o(m)$ entries of modulus
+at most four. In both cases the normalized tensor satisfies
+\eqref{point} without $e^{-cD_s}$, allowing dependence on $c_0$ in
+the first case. For a single mark it is zero.
+\end{lemma}
+Assume $b=0$, all rows are good, and $|\per W/m!|\ge c_0>0$. Divide by the normalized permanent and take $q_i$ to be the actual one-letter marginal of this complex normalized law. Now single-mark tensors vanish. The same estimate without damping holds, with constants depending on $c_0$. Indeed the one-mark bound with the old centre bounds the change of centre by $C m^{-1}(\sqrt{(1+D)/m}+d_y)$. The new marked rows still have off-spike entries $O(1/m)$ and full sum bounded by $C(\sqrt{(1+D)/m}+d_y)$, which suffices in the first term of the expansion.
+
+The same normalized variant holds for a matrix $W$ with row and column sums $m$ and entries $1+o(1)$ uniformly except for $o(m)$ entries of modulus at most $4$. Here use the near-matrix estimates from Lemma~\ref{lem:crude} and Proposition~\ref{prop:Eprime}: every normalized minor deleting $j$ rows and columns divided by the normalized permanent is at most $C^j$ in modulus. Indeed replace exceptional entries by $1$ and use the $1+O(\#\mathrm{exceptions}/m)$ comparison also for minors of size at least $m/2$, and the ordinary ratio bound $1/0.7$ per deletion in normalized coordinates for the replaced matrix. For smaller minors use bounded entries and the resulting lower bound $e^{-Cm}$ on the full normalized permanent. These bounds suffice in place of damping throughout the proof, including the one-mark step.
+
+\section{Summing over letters and positions}\label{sec:sum}
+\subsection{Two copies of each marked tensor}
+Fix marks at the incidence pairs $(i,s)$, with $t_i$ marks in row $i$, where $t_i=0$ or $t_i\ge2$. Apply the square roots of the quadratic forms $L_{t_i}$ to the product over symbols of their scaled marked tensors. We bound its squared norm by contracting against $L_{t_i}$ with two copies of the letters. In the unnormalized case divide out the
+factor $e^{-2c\sum_sD_s}$ from the squared bound. We may instead
+retain $|\per(W_s)/n!|^2$ for any unmarked symbol, where $W_s$ is its
+available square. In the normalized cases the unmarked tensors are one.
+Write $k_s,l_s$ for the good and bad mark counts at symbol $s$,
+$G=\sum_s k_s$, $B=\sum_s l_s$.
+\begin{lemma}[Squared norm for a fixed marking]\label{lem:net}
+For marks as above, in the setting of Lemma~\ref{marked} or
+Lemma~\ref{lem:normal}, the squared norm after removing the indicated
+damping factors is at most
+\begin{equation}\label{net}
+ C^{G+B}\prod_{i:t_i>0}\|L_{t_i}\|_{\HS}
+ \prod_{s:k_s>0} m^{-k_s}(k_s+l_s+b+D)^{k_s}.
+\end{equation}
+\end{lemma}
+
+The important feature of \eqref{net} is the exponent $k_s$, rather
+than $2k_s$. It allows one factorial in the count of positions to
+cancel the cost of repeated letters in \emph{both} replicas.
+
+In each replica, consider the good marks of one symbol. Choose two
+representatives of each repeated letter. For example, for the values
+$(2,2,2,4,5,5)$ we can pair the first two positions and the last two.
+The third position repeats a representative value, while the fourth
+earns the singleton factor $r(4)$. To get an upper bound, sum over
+all disjoint pairs, impose only the paired equalities, and give every
+unpaired good position weight
+\[
+ r(y)+\one_{\{y\text{ among representative values}\}} .
+\]
+Its squared sum over $y$ is $O(k_s+l_s+b+D)$, uniformly in the representative and bad values. With $j$ pairs there are at most $2^{k_s}k_s^j$ choices.
+
+For fixed pairs, let $P$ denote the representative letters, one
+variable per pair, and $Z$ all free letters, including the bad ones.
+Write $Y_i$ for the variables seen in row $i$ across both replicas.
+For a discrete random variable $Y$ of law $p$, let
+$H(Y)=-\sum_y p(y)\log p(y)$ be its Shannon entropy, with
+$0\log 0=0$. Write $H(Z\mid P)$ for the average entropy of the
+conditional law of $Z$ given $P$. Any joint distribution satisfies
+\[
+ \sum_i H(Y_i)\ge 2H(P)+H(Z\mid P).
+\]
+
+To see this, use the entropy chain rule in an order that puts all
+paired variables first. In each row, conditioning on its own preceding
+variables costs no more entropy than conditioning on all preceding
+variables. Each paired variable occurs in two distinct rows, and each
+free variable in one.
+
+More explicitly, let $U(P,Z)$ denote the product of the free weights,
+and $R_i(Y_i)$ the absolute entry of the row matrix $L_{t_i}$. Normalize
+$U\prod_i R_i$ to a probability law, omitting the trivial case of zero
+total mass. For its normalizing constant $\mathcal Z$,
+\begin{align*}
+ 2\log\mathcal Z
+ &=2H(P,Z)+2\E\log U+2\sum_i\E\log R_i\\
+ &\le H(Z\mid P)+\E\log U^2+
+       \sum_i\bigl(H(Y_i)+\E\log R_i^2\bigr)\\
+ &\le \log\sup_p\sum_z U(p,z)^2+\sum_i\log\|L_{t_i}\|_{\HS}^2 .
+\end{align*}
+The last step uses $H(X)+\E\log f(X)\le\log\sum_x f(x)$,
+conditionally for the first term. In the free sum first sum out good
+letters holding bad values fixed, then sum over the bad letters.
+With $k=k_s$, $l=l_s$, and $j$ representative pairs, the cost in
+each replica, before the factor $m^{-(k+l)/2}$, is bounded by
+\[
+ C^{k+l}k^j(k+l+b+D)^{(k-2j)/2}m^{l/2}
+ \le C^{k+l}(k+l+b+D)^{k/2}m^{l/2}.
+\]
+Summing over $j$ and multiplying the two bounds proves \eqref{net}.
+
+\subsection{The gain from an isolated connection}
+Make a graph on the words by drawing an edge for every symbol marked
+exactly twice. An edge is useful if its two words share no other
+marked symbol, even one marked three or more times. We call this an
+\emph{isolated connection}; other edges may still meet either endpoint.
+
+\illustration{marks}{.86}{A marking and its graph. Each column of dots
+gives one edge. The words have degrees $2,2,4,2,2$. Symbol 1 joins
+words 1 and 2 with no second shared symbol; symbols 5 and 6 give
+parallel edges, so neither qualifies.}
+In the case of a symbol with exactly two marks, both good, we may instead retain its full tensor. Its scaled matrix has operator norm $\le C_R/m$ if $D\le R$, $b=0$, by \eqref{point}: it is bounded entrywise by $C/m$ times the identity plus $C/m$ times an outer product of two bounded-norm vectors. Thus for a collection of disjoint pairs of rows joined by such symbols, with no other marks shared by the two rows of any chosen pair, one can gain $C_{T_0,R}/m$ per chosen pair in \eqref{net} when their degrees are at most $T_0$. Contract the joining symbol first (both replicas), use \eqref{leg} on one endpoint and the HS norm on the other. More explicitly, if the scaled
+matrix is $A_s$, then $A_s\otimes\overline{A_s}$ has operator norm
+$O_R(m^{-2})$. Multiplying the two row flattenings through this matrix
+costs at most
+\[
+ (C_{T_0,R}/m^3)\|L_{t_i}\|_{\HS}\|L_{t_j}\|_{\HS}.
+\]
+This replaces a factor of order $m^{-2}$ in \eqref{net}. No representative variable of the other symbols can now occur twice in a merged row, so the entropy proof still applies.
+
+\subsection{Allocation of positions}
+We now sum the bound rather than changing the tensors. Fix the bad
+marks first, so $l_s$ and $B$ are known. Specify the $k_s$ next,
+then choose which good rows receive those marks. In these sums
+$0^0=1$ and a subscript on a constant records allowed dependence.
+In the following bounds, rows of degree above a specified cutoff may be forbidden. For fixed bad marks, and fixed $k_s$ with $G>0$, the good row sum of the HS factors is at most
+\[
+ \frac{G!}{\prod k_s!}\left(\frac C{\sqrt m}\right)^G
+ \sum_{\sum t_i=G}\prod_i\frac{t_i^{t_i/4}}{t_i!}
+ \le\frac{C^G m^G}{\prod k_s!}(G/m^3)^{G/4}(1+m/G)^G.
+\]
+For fixed row and symbol counts, label the $G$ slots on each side
+and match them by a bijection. Every valid marking is counted
+$\prod_i t_i!\prod_s k_s!$ times, and we may overcount by allowing
+multiple incidences between a row and a symbol. Use $t!\ge(t/e)^t$, convexity of $t\log t$, and $\binom{m+G-1}G\le(e(1+m/G))^G$. For $G\ge m$ absorb the last factor into $C^G$; otherwise it is at most $e^m$. Throughout use $0^0=1$.
+
+For any $\eta>0$ summing over $k_s$ costs at most
+\begin{equation}\label{coarse}
+ \left[C_\eta (G/m^3)^{1/4}\right]^G
+ \exp\{\eta N(1+b+D)+C B+O(m)\}
+\end{equation}
+apart from the bad-row HS factors. Indeed $(k+l+b+D)^k/k!\le C_\eta^k e^{\eta(l+b+D)}$ for $k\ge1$, by maximizing $\log(1+x)-\eta x$, and the generating function for the remaining
+weights is bounded by $(1-C_\eta z)^{-N}$. Choose $z>0$ small enough
+that $(1-C_\eta z)^{-1}\le e^\eta$, and absorb $z^{-G}$ into the
+constant raised to $G$. The small-$G$ extra factor is at most $e^m$. Constants multiplying $B$ can be absolute for $\eta\le1$. If the number of bad rows is $J_{\rm bad}$ and $t_i\le\delta N$ on them, summing their factors and $e^{CB}$ costs at most
+\begin{equation}\label{bad}
+ \exp\{C\delta\log(e/\delta) J_{\rm bad}N+O(J_{\rm bad}\log N)\}
+\end{equation}
+by \eqref{frame} and the binomial bound. Always $J_{\rm bad}\le 4D$.
+
+\paragraph{When a single mark vanishes.}
+For $b=0$, all rows good, $D\le R$ and the normalized variant (single marks vanish), put $A=G$. The sharper bound for $m\le A\le N$ is
+\begin{equation}\label{sparse}
+ \left[C_R (m/A)^{1/4}\right]^A.
+\end{equation}
+Indeed $(k+D)^k\le C_R^k k!$ and there are at most $C^A(N/A)^{A/2}$ vectors of counts since at most $A/2$ symbols are marked. To count them, choose those $j\le A/2$ symbols and
+compose $A$ into $j$ parts; the latter costs at most $2^A$.
+Multiplying the preceding allocation bound by $(N/A)^{A/2}$ changes
+$(A/m^3)^{A/4}$ to $(m/A)^{A/4}$.
+For $N<A\le m^3$ the corresponding bound is $[C_R(A/m^3)^{1/4}]^A$.
+
+\subsection{The range of at most linearly many marks}
+For $A$ of order $m$ the base in \eqref{sparse} need not be less
+than one. The following argument uses the isolated connections of
+the marking graph in precisely this range.
+
+\begin{lemma}[Summability through linear degree]\label{small}
+Assume $b=0$, $D\le R$ and either normalized model of
+Lemma~\ref{lem:normal}. For fixed $L,R$ the sum of the squared
+norms in Lemma~\ref{lem:net} over all markings with $A\le Lm$
+and no row of degree one is $O(1)$, with constants allowed to
+depend on $L,R$ and the minor bounds.
+\end{lemma}
+\begin{proof}
+The empty marking costs one. Suppose $A>0$. For $j$ marked symbols of sizes $k_s\ge2$ summing to $A$, and $t_i=0$ or $\ge2$ summing to $A$, the majorant after allocation is
+\begin{equation}\label{allocation}
+ C_R^A m^{-3A/2}\binom Nj A!\prod_i\frac{t_i^{t_i/4}}{t_i!}.
+\end{equation}
+There are at most $2^A$ ordered size lists. When summing the product over rows, choose at most $A/2$ active rows and compose $A$, costing at most $C_L^A(m/A)^{A/2}$ choices. Similarly
+\[
+ \binom Nj\le C^A(N/A)^{A/2}(A/N)^{A/2-j}.
+\]
+Thus the bound summed with no savings is $C_{L,R}^A$ even retaining the factors $(A/N)^{A/2-j}$ and $\prod_{t_i>T_0}T_0^{-3t_i/4}$, by increasing the constant.
+
+Fix $\zeta=1/100$. If at least $\zeta A$ slots are at rows above $T_0$, the savings give a summable $2^{-A}$ for sufficiently large fixed $T_0$. With this threshold fixed, if $j\le(1/2-\zeta/(10T_0))A$, the same follows for large $m$ since $A/N\le L/m$. Otherwise at most $6\zeta A/(10T_0)$ slots are in symbols of size above two, since $k\le3(k-2)$ for $k\ge3$.
+
+In the random allocation underlying \eqref{allocation}, uniformly match the $A$ labelled symbol slots to the $A$ labelled row slots. Invalid allocations contribute zero. Regard symbols of size two as edges. Discarding edges incident to rows above $T_0$ removes at most $\zeta A$ edges, and discarding all edges touching bounded rows incident with a larger symbol removes at most $6\zeta A/10$ more. There remain at least $A/3$ edges between bounded rows unaffected by larger symbols.
+
+If at least $A/10$ of these edges are in parallel classes of size at least two, there are at least $\lfloor A/30\rfloor$ disjoint pairs of edges parallel at bounded rows. The fraction of allocations with this property is at most $(C_{T_0}/A)^{\lfloor A/30\rfloor}$ for large $A$: choose $q=\lfloor A/30\rfloor$ pairs in $\le A^{2q}/q!$ ways and reveal four slots at a time. After revealing the first edge, the chance of matching both bounded endpoints is $\le C T_0^2/A^2$. This saving is summable against $C_{L,R}^A$ (bounded $A$ costs a constant).
+
+Otherwise greedily take a matching of at least $cA/T_0$ ordinary nonparallel edges. Each admits the preceding one-leg gain, giving another summable bound. This proves the lemma.
+\end{proof}

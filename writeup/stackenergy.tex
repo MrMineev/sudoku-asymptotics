@@ -1,0 +1,334 @@
+\section{Dependence with one incomplete band}\label{rect:energy}
+
+The issue is that $g_j$ need not be invariant under all symbol
+permutations. A stack of degree one can now contribute, and the proof
+of Proposition~\ref{prop:graphs} cannot simply be used on a smaller
+graph. We first prove a uniform marginal estimate. Write $g$ for any
+one of the averaged stack densities from Lemma~\ref{lem:direct},
+for any $h$ disjoint groups of $m$ symbols in that stack. Write
+$g_a$ for its marginal on
+$a$ of the $k$ recorded words. Put
+\[
+ v_a=\|(|K_0|^{1/2})^{\otimes a}g_a\|_2 .
+\]
+
+There are only $\binom ka$ choices of $a$ recorded words. We will
+prove a stronger estimate with $\binom ma$ so that a stack meeting
+few active bands costs less, even when $k$ is small.
+\begin{proposition}[Stack marginals with extra row labels]\label{rect:energybound}
+For $1\le k<m$, uniformly in $0\le h<m$ and in the disjoint groups,
+\[
+ \sum_{a=1}^k\binom ma v_a^2=O(1).
+\]
+\end{proposition}
+
+The frame argument of Section~\ref{sec:frame} applies to
+any density on $k$ words. We will use the original $k$ rows for the
+integrals and allow all $m$ row labels in the low-degree majorants.
+The high-degree errors are small even after multiplying by $2^m$.
+The case of a forced last word is reduced by convexity to the
+no-dummy model of Section~\ref{rect:formula}.
+
+\subsection{Averaging single marks}
+In the Fourier estimates $D$ denotes the minimum phase deviation
+of Section~\ref{rect:central}. The strip words are held fixed and
+will reappear in $Q_D$ only in the final graph argument.
+Use the frame of \eqref{vector}, with $p$ in place of $\bal$.
+Here $p$ is the balance probability in the appropriate model of
+Section~\ref{rect:formula}. At each symbol use the permutation on its available square, and
+then average over the independent group bijections. The Fourier factor
+without marks is always $\Phi$, since each forbidden letter occurs
+equally often. Centres may depend on the phase and recorded row but
+must not depend on the symbol. In particular it would be incorrect
+to use a different marginal centre at each forbidden letter.
+
+Work first on the sparse discs of Proposition~\ref{rect:trans}, or
+in a regular minimizing gauge with $D\le R_0$ and no exposed rows.
+Scale as in the proof of \eqref{rect:grad}. In the no-dummy case
+append an all-ones row after scaling. Choose as centre $q_i$ the exact
+one-letter marginal on the full scaled square, and normalize each
+marked tensor by its own available permanent. The centre is gauge
+invariant in the dummy case. In the no-dummy case use any fixed
+appended row before scaling to define the centre locally, or equivalently
+project the normalized frame with zero centres first: the projected
+vector is invariant and holomorphic, and at each evaluation it is
+unchanged on subtracting the indicated centres. This last convention
+also avoids any need for global analytic choices of scaling.
+
+For a symbol marked once in row $i$, the centred vector is zero
+if there is no exclusion. If letter $c$ is forbidden, write
+$q_i^{(c)}$ for the marginal on the available square, extended by
+zero at $c$. The vector is then the $c$th column of the matrix
+\[
+ A_i(y,c)=\sqrt m\,\big(q_i^{(c)}(y)-q_i(y)\big).
+\]
+By the depth-one minor estimate, away from $c=y$ both marginals
+are the same scaled entry divided by $m$, up to $O(m^{-2})$.
+On the diagonal the difference is $O(1/m)$. Thus
+$\|A_i\|_{\rm op}\le O(m^{-1/2})$ by the absolute row and column sums.
+
+\begin{lemma}[Single marks in one group]\label{lem:singles}
+In either region above, condition in a group on the forbidden letters of the $l$ symbols
+marked at least twice. The $j$ singly marked symbols now receive a
+uniform injection into $m-l$ letters. Its probability vector in
+counting norm has length $((m-l)_j)^{-1/2}$. The averaged joint
+tensor of these $j$ singletons consequently has norm at most
+\begin{equation}\label{rect:single}
+ (C_1/\sqrt m)^j ((m-l)_j)^{-1/2}\le C_2^{j+l}m^{-j}.
+\end{equation}
+\end{lemma}
+Here $(m-l)_j=(m)_{j+l}/(m)_l\ge m^j e^{-j-l}$.
+This extra $m^{-j/2}$ over the fixed-colour estimate is why we average
+the orders in the final strip before taking norms.
+
+\subsection{The other marks and their sum}
+Write $A$ for total degree and $a_s$ for the number of marks at symbol
+$s$. For $a_s=2$ the scaled moment matrix is bounded entrywise by
+$C_1m^{-1}(\one_{y=y'}+m^{-1})$. Indeed for distinct letters the
+two-position probability agrees with the product of the available
+marginals up to $O(m^{-3})$ by depth-two flatness. The product of
+the two centre errors has the same bound because at most one letter
+is forbidden. On the diagonal use the trivial $O(m^{-2})$ bound
+before scaling. This gives the isolated-connection gain of
+Section~\ref{sec:sum} as well as the usual pair cost.
+
+For $a_s\ge3$ use the singleton-letter expansion of Lemma~\ref{marked}
+with at most one unavailable column and the common centre $q_i$.
+The row sum of the replaced full row is $O(1/m)$ by flatness and
+the off-spike entries are $O(1/m)$, so the first term in Step 2
+still costs $O((1+a_s)/m^2)$. The minor ratios in place of damping
+are bounded by $C_1^{a_s}$ by the envelope argument. For the scaled
+matrix the squared deviation divided by $m$ is $O(m^{1/10})$ on
+sparse discs and $O_{R_0}(1)$ on the regular real region. Indeed
+the scaling iteration contracts also in averaged Euclidean norm:
+the linearization inverse has bounded norm there, and the error
+matrix has small absolute row and column means, so use the Schur
+bound as in Section~\ref{sec:balance}.
+
+Let $s_1$ denote the number of singly marked symbols and $A_3$ the
+number of slots in symbols of size at least three.
+\begin{lemma}[Stack cost for a fixed marking]\label{lem:stackcost}
+With no exposed rows, on the sparse discs or the regular real
+region $D\le R_0$, the squared norm of the normalized marked tensor
+after averaging the orders and applying the row factors is at most
+\begin{equation}\label{rect:net}
+ C_3^A\prod_{i:t_i>0}\|L_{t_i}\|_{\HS}\,
+ m^{-A-s_1}\left(\prod_s a_s!\right) m^{A_3/10}.
+\end{equation}
+The last factor can be omitted on the regular real region.
+\end{lemma}
+To see
+this, use the two-copy entropy proof of Section~\ref{sec:sum}.
+For size two use the diagonal and constant weights just proved;
+for larger sizes use $(a_s+O(m^{1/10}))^{a_s}\le
+C_3^{a_s}a_s!m^{a_s/10}$. The tensor in \eqref{rect:single} is a
+joint weight on free letters in that proof, so its squared sum enters
+directly; no factorization into independent singletons is needed.
+One may condition on all multiply marked colours first and use the
+triangle inequality for their average. The isolated pair gain still
+applies when the two rows have no other shared multi-mark symbol:
+the free letters remain free even if their weights are joint.
+
+Here are details on summability. For $A\le N$ set
+$j=\#\{s:a_s\ge2\}$ and $e=(A-s_1)/2-j\ge A_3/6$.
+There are at most
+$C_4^A(N/A)^{s_1+j}$ choices of positions on the symbol side and
+their counts, by choosing the support then composing $A$.
+Relative to the position factor $(N/A)^{A/2}$ in
+Section~\ref{sec:sum}, the additional cost including the last two
+changes in \eqref{rect:net} is at most
+\begin{equation}\label{rect:save}
+ A^{-s_1/2}(A/N)^e m^{A_3/10}.
+\end{equation}
+For $A\le m^{1.02}$ this is bounded by
+$A^{-s_1/2}m^{-0.06 A_3}$. For $C_*\!m\le A\le m^{1.02}$,
+where $C_*$ is a sufficiently large constant,
+\eqref{sparse} is therefore summable. Below that linear threshold
+use the proof of Lemma~\ref{small}. More explicitly, before the
+isolated-edge gain the bound is a constant to the $A$ times
+\eqref{rect:save} and the high-row factorial discount there. First
+discard the case of at least $A/100$ slots in rows above a sufficiently
+large fixed degree $T_0$. Next discard $s_1+A_3\ge A/(100T_0)$
+using \eqref{rect:save}, with bounded $A$ harmless. Deleting the rows
+touched by nonpairs removes at most $A/100$ more pair edges. There
+remain at least $A/3$ edges, and the parallel-edge counting and
+disjoint matching argument of Lemma~\ref{small} now apply unchanged.
+All these counts used $m$ row labels. In particular each fixed support
+of $a$ rows receives the same numerical majorant, whose sum with
+multiplicity $\binom ma$ is bounded.
+
+\subsection{Transferring the small degrees}
+Apply \eqref{rect:transfer} to the projected normalized vector on
+$A\le m^{1.02}$, including the square roots of
+$\binom ma/\binom ka$ in the components with $a$ active rows.
+The preceding norm bound applies since it was obtained before
+orthogonal projection and the supports are symmetric. Outside
+$\mathcal R$, at most $m^{1.02}$ unmarked permanent factors are
+lost. To justify this deletion when the factors differ, on $D>R_0$
+each removed $D_s$ is $O(D)$ by restriction of the minimizing gauge,
+so \eqref{rect:vol} still applies. On the irregular region use
+\eqref{rect:bad}. In the regular region $D\le R_0$, the proof of
+\eqref{rect:outer} loses only $O_{R_0}(m^{1.02})$ in the exponent:
+in the minimizing gauge let $A_{\rm phase}=\sum(1-\cos\theta)$.
+The per-symbol cost is $O(A_{\rm phase}/m)=O_{R_0}(1)$.
+Using zero centres, the count of masks, the frame factors and the
+point masses cost $\exp(O(m^{1.02}\log m))$ as in
+Section~\ref{sec:low}. The outer contribution after division by $p$
+is negligible.
+
+\subsection{The remaining degrees}
+We spell out the changes to Sections~\ref{sec:macro} and~\ref{sec:rest}
+to ensure uniformity when $k$ is small or close to $m$.
+For these estimates one may fix the forbidden letters throughout,
+except in the normalized regular region specified below.
+
+\paragraph{Many high rows.}
+The tensor of one unrestricted injection is the permutation tensor
+contracted in its unused slots with uniform unit vectors. In the
+restricted case start with the permutation tensor of size $m-1$,
+embed its letters isometrically in $\C^m$ and multiply by
+$(m/(m-1))^{k/2}=O(1)$. Contracting an unused slot costs a rank-one
+projection; the low-rank estimate \eqref{lowrank} therefore applies
+also when almost all slots are unused. A projection after embedding
+can be replaced by the projection onto the range of its compressed
+adjoint, of no greater rank. One may take the cutoff
+$\lfloor\sqrt{m-1}\rfloor$ throughout. The $O(1)^N$ loss and the
+conditioning cost $p^{-1}=\exp(O(N\log m))$ are subexponential on
+the cubic scale. All choice counts for $k$ words are no larger than
+for $m$. Thus Proposition~\ref{prop:macro} gives the same exponential
+saving when at least $\xi m$ words have degree above $\delta N$,
+or the total exceeds $\epsilon m^3$ (apply it also at thresholds
+$\epsilon/2,\epsilon/2$).
+
+\paragraph{Exposing $b\le\xi m$ high rows.}
+Use \eqref{high} as in Section~\ref{sec:rest}. In the next bound
+$G$ counts good marks and $Z$ is the pointwise frame norm, excluding
+$1/p$ and the exposed density as in \eqref{cost}. The density of the
+exposed words before balance is at most
+$x^b/((m-1)_b)^N\le\exp(O((b^2+b)N/m))$. Every available square has at most $b+1$ missing
+columns, and all centres on the remaining recorded rows use the full
+row. The expansion in Lemma~\ref{marked} only uses the number of
+unavailable columns and the size of the square; it applies with
+$b+1$ in its cost. Dummy rows are unmarked. The number of bad
+recorded rows is still at most $4D$. The same proof of
+\eqref{coarse}--\eqref{bad} and \eqref{large} now gives
+\[
+ Z^2\le
+ \exp\{-cND+\eta N(2+b+D)+C_5\delta\log(e/\delta)DN+O(m\log m)\}
+ \sum_{G\le\epsilon m^3}[C_\eta(G/m^3)^{1/4}]^G .
+\]
+Use \eqref{rect:vol} instead of \eqref{vol}. First
+take $R_0$ large for $D>R_0$, then $\delta$ small, $\eta$ small
+compared with the damping and the high-row exponent, $\xi$ small
+enough to absorb the exposed density, and $\epsilon$ small for the
+series. At $D\le R_0$ the volume loss $\exp(O_{R_0}(N))$ is absorbed
+for $b>B_0$ with fixed sufficiently large $B_0$. These choices allow
+further decreases of $\eta,\xi,\epsilon$.
+
+\paragraph{Bounded $D,b$.}
+As in Section~\ref{sec:rest}, the part $G\ge\lambda N$ for any fixed
+$\lambda>0$ saves $\exp(-\Omega_\lambda(N\log m))$ by splitting at
+$m^{5/2}$. For $G<\lambda N$ at most $(\lambda+4R_0\delta)N$ symbols
+are marked. Keep the product of unmarked moduli instead of damping
+in the last display. On the irregular region \eqref{rect:bad} absorbs
+the remaining costs by taking $\delta,\lambda$ and then $\eta$
+sufficiently small. On the regular region with $b>0$ there are no
+bad rows. Use \eqref{rect:max} and H\"older with the volume estimate
+to pay $\exp(O_{R_0}(\lambda N)+O_{R_0,B_0}(m\log m))$, absorbed by
+the high-row saving. The irregular saving depends on $\beta$, not on
+$B_0$, so these choices are consistent.
+
+Finally, on the regular region with $b=0$ take the average over group
+bijections \emph{before} the norm. Extract $\Phi$ and apply
+\eqref{rect:net} without the $m^{A_3/10}$ loss. In
+$m^{1.02}<A\le N$ use \eqref{sparse} and \eqref{rect:save} without
+that loss. Above $N$ the number of count vectors is at most $4^A$,
+so the allocation bound is $[C_{R_0}(A/m^3)^{1/4}]^A$.
+For small enough $\epsilon$ this gives a total
+$\exp(-\Omega(m^{1.02}\log m))$ up to $\epsilon m^3$.
+Equation~\eqref{rect:max} absorbs the integration cost. All
+remaining-degree errors tolerate the $2^m$ support reweighting,
+proving Proposition~\ref{rect:energybound}.
+
+\subsection{One-sided contraction and conclusion}
+\begin{lemma}[The one-word marginal]\label{lem:oneword}
+Under the hypotheses of Proposition~\ref{rect:energybound},
+$v_1^2=O(m^{-2})$ uniformly.
+\end{lemma}
+\begin{proof}
+With only one active row all marks are singletons. For a
+fixed row the bound \eqref{rect:net} summed over $j\ge2$ marks is
+$\sum_{j\ge2}\binom Nj C_7^j m^{-2j}(C_7\sqrt j/m)^{j/2}$,
+at first sight only $O(m^{-1})$. We refine the contraction for this
+row. The joint probability of any $j$ forbidden letters is bounded
+by $(e/m)^j$ by the falling factorial bound within each group.
+By the absolute row sums of $A_i$ the joint marked vector has sup
+norm at most $(C_8 m^{-3/2})^j$. Average it over simultaneous
+permutations of the letters, which does not change its contraction
+since $L_j$ has letter-invariant range. The average is constant on
+tuples with distinct letters. The average also has sum zero, since
+every column of $A_i$ sums to zero. Its squared norm is therefore
+at most the squared distance to the constant just found (use zero
+if $j>m$). In computing this distance at most
+$\binom j2 m^{j-1}$ tuples remain, so the squared norm bound gains
+$O(j^2/m)$. The displayed series with this gain is $O(m^{-2})$
+by $\binom Nj\le N^j/j!$. Transfer as before; the outer and higher
+terms are exponentially small.
+\end{proof}
+
+\begin{proposition}[Dependence for a prescribed strip]\label{prop:strip}
+Uniformly over the feasible heights and all choices of strip words
+$D$ in Lemma~\ref{lem:direct}, $Q_D=1+O(m^{-2})$.
+\end{proposition}
+\begin{proof}
+For $1\le k<m$, expand $Q_D$ by choosing $\Pi$ or $K_0$ in each
+complete box. In a nonempty contributing graph let $a,b$ denote
+the numbers of active bands and stacks.
+Only band vertices are required to have degree at least two, so
+$a\ge1,b\ge2$. Choose one edge at each active band and contract
+its star as in Proposition~\ref{prop:graphs}. This saves
+$M^{-a/2}$ for \emph{all} $a,b$; no stack symmetry is used.
+For fixed active sets, Cauchy--Schwarz over graphs costs at most
+$(C_6 b/m)^a(C_6\sqrt{a/m})^b$ by \eqref{Wd} and
+Proposition~\ref{rect:energybound}. This latter bound alone would
+be insufficient. Instead use Lemma~\ref{lem:oneword} for $j=1$
+and $\binom aj/\binom mj\le(a/m)^2$ for $j\ge2$ to obtain
+$\sum_{j=1}^a\binom aj v_j^2\le C_9(a/m)^2$ for $1\le a\le k$.
+Including the choices of vertices, the mass is at most
+\[
+ \binom ka\binom mb (C_{10}/m^2)^a
+ (C_{10}b/m)^a(C_{10}a/m)^b
+ \le C_{11}^{a+b}m^{-2a}(b/a)^a(a/b)^b .
+\]
+For $b\le C_{12}a$ the ratios multiply to at most one and the
+sum is $O(m^{-2})$. For $b>C_{12}a$ the ratio product is at most
+$(a/b)^{b/2}$, summable with the same bound for $C_{12}$ large.
+This proves $Q_D=1+O(m^{-2})$. At $k=0$ the factor is one and at
+$k=m$ use Proposition~\ref{prop:graphs}.
+\end{proof}
+\begin{proof}[Proof of Theorem~\ref{rect:main}]
+Divide the exact count~\eqref{rect:exact} by the proposed main term.
+The quotient is
+\[
+ \left(\frac{T}{T_*}\right)^k
+ \frac{T_h}{T_{*,h}}
+ \left(\frac{U(k,h)}{U_*(k,h)}\right)^m \E_D Q_D .
+\]
+Theorem~\ref{thm:T} gives $T/T_*=1+o(1/m)$. The same relative
+precision holds for $U$ by Proposition~\ref{rect:trans} and
+\eqref{rect:p} in the interior, by Lemma~\ref{lem:strip} for $k=m-1$,
+and directly for $k=0,m$. Taking $U(h,0)=T_h$ covers the strip.
+Since $k\le m$, the first three factors together have logarithm
+$o(1)$ uniformly. Proposition~\ref{prop:strip} bounds the last factor
+even before averaging.
+\end{proof}
+
+\paragraph{Finite checks.}
+The script \texttt{check.py} evaluates the main term as a rational
+number times the exponential of a rational number. It also counts
+stacks by processing symbols in order and tracking remaining letter
+capacities. At $m=3$, the values $U(1,h)$ for $h=0,1,2$ are
+$1680,540,174$; $U(2,h)$ gives $94080,5040,336$.
+At $m=2$ direct row enumeration gives $P_H=1,24,96,288,288$
+for $H=0,\ldots,4$. These checks test the conventions and endpoint
+identities, not the limiting estimates.

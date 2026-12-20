@@ -1,0 +1,128 @@
+\section*{How the count works}
+\markboth{How the count works}{}
+\addcontentsline{toc}{section}{How the count works}
+
+\paragraph{Start with a small square.}
+For $m=2$ there are $24$ ways to fill each box. Fix the left box
+of the top band. To avoid a repeat, the top row of the right box must
+use the two symbols from the bottom row of the left box. Both rows
+can still be ordered in two ways. Thus $24\cdot 2^2=96$ of the $24^2$
+bands are valid. If row and column validity were independent, we
+would predict $24^4(96/24^2)^4=256$ squares. There are actually $288$.
+
+To see why, each stack splits the four symbols into the two pairs
+missing from its columns. In half the top bands these two partitions
+agree: of the four orders in the right box, two give the same pairs
+as the left. Choose one missing symbol per column for row three;
+row four is forced. When the partitions agree, either symbol of each
+pair can go on the left and the other must go on the right, giving
+four choices. When they differ, the four pairs form a cycle. Choosing
+one endpoint per edge with each vertex chosen once gives just the
+two orientations of the cycle. Thus $48\cdot4+48\cdot2=288$.
+
+\paragraph{Two estimates at different precisions.}
+For general $m$, write $B_m$ for the exact number of valid bands.
+Fill all boxes independently and uniformly. Let $R$ be the event that
+the rows are valid and $C$ the analogous event for columns. With
+$\PP$ denoting probability, define
+\[
+ Q=\frac{\PP(R\cap C)}{\PP(R)\PP(C)}.
+\]
+There are $(N!)^N$ fillings, and $\PP(R)=\PP(C)=(B_m/(N!)^m)^m$.
+Multiplication gives $S(m)=B_m^{2m}Q/(N!)^N$. In the example,
+$Q=288/256=9/8$. The proof has two independent tasks:
+\begin{enumerate}
+\item Estimate $B_m$ to relative error $o(1/m)$, because its logarithm
+is multiplied by $2m$. Keep only the row of each symbol in each box.
+The resulting array must have balanced rows and permutation columns.
+Counting it is a probability problem for a table with prescribed sums
+(Lemma~\ref{lem:band} and Appendices~\ref{app:phase}--\ref{app:peak}).
+\item Prove $Q=1+o(1)$. Record which boxes transmit dependence between
+a band and a stack. One such box alone contributes zero: a single
+box still looks uniform after conditioning its band to be valid.
+Section~\ref{sec:reduction} turns this observation into a graph sum.
+Sections~\ref{sec:frame}--\ref{sec:rest} bound it by keeping track of
+how many symbols each test of a box needs to inspect.
+\end{enumerate}
+
+\paragraph{What changes for rectangles?}
+The incomplete boxes leave forbidden columns in the stacks above them.
+The stack count must now include those exclusions, and a stack joined
+to just one band can contribute. Section~\ref{rect:formula} gives the
+exact factorization, Section~\ref{rect:central} estimates the count for
+one stack, and Section~\ref{rect:energy} bounds the new dependence
+factor. Section~\ref{sec:extra} is optional: it refines the square
+answer relative to the \emph{exact} band count.
+
+\paragraph{Conventions.}
+Write $\one_E$ for the indicator of $E$
+and $\E$ for expectation. A density relative to a
+finite law is the pointwise ratio of probabilities. Tensor products act
+on separate coordinates. Uniformity means that a single threshold in $m$ works for every allowed
+choice of the other parameters.
+
+\clearpage
+\section*{Notation and proof guide}
+\markboth{Notation and proof guide}{}
+\addcontentsline{toc}{section}{Notation and proof guide}
+\noindent The same symbols are counted in three different ways. In the
+grid we ask \emph{which symbol occupies this cell?} In a word we ask
+\emph{where does this symbol go?} In a frequency table we ask
+\emph{how often was each location used?}
+
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Array & Row index & Column index\\
+\midrule
+Sudoku rectangle & physical row & physical column\\
+Band skeleton & box in the band & symbol\\
+Stack list & complete box in the stack & symbol\\
+Frequency table & word (or pooled unused slots) & letter\\
+\bottomrule
+\end{tabular}
+\end{center}
+For example, a row letter is a number from $1$ to $m$ naming a
+position within a box, not the name of a symbol. The $m$ words of a
+band have length $N$ each. Its frequency table is only $m\times m$:
+the entry in row $i$, column $y$ counts symbols assigned letter $y$
+in word $i$. Balance means that every entry equals $m$.
+
+\paragraph{Counts and probabilities.}
+An unstarred count is exact. A star denotes its approximation.
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Notation & Meaning\\
+\midrule
+$S(m),P_H$ & labelled squares and height-$H$ rectangles\\
+$X,\ u,\ x$ & balanced words, uniform law on them, and $x=|X|$\\
+$T_j$ & $j$ balanced words, distinct letters at each symbol\\
+$T=T_m,\ B_m$ & skeletons and filled bands, respectively\\
+$U(k,h)$ & lists counted by $T_k$ avoiding the strip's columns\\
+$\bal$ & probability that all words of a random permutation\\
+ & array are balanced in the full band model\\
+$p,\ \tableprob$ & stack balance probability and its table comparison\\
+$Q,\ Q_D$ & dependence ratios for a square and for fixed strip\\
+ & words $D$ in a rectangle\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Where the analytic estimates enter.}
+For the band count, start with Theorem~\ref{thm:FY}. It changes the
+measure on the region where the comparison is valid. Theorem~\ref{thm:tail}
+controls what lies outside. Theorems~\ref{thm:H} and~\ref{thm:few}
+allow a few exceptional entries inside. Theorem~\ref{thm:peak} evaluates
+the remaining integral, and Theorem~\ref{thm:T} puts the pieces together.
+For a stack with restrictions the corresponding result is
+Proposition~\ref{rect:trans}.
+
+\paragraph{Formal statements.}
+The Lean entry points are
+\href{https://github.com/MrMineev/sudoku-asymptotics/blob/main/Sudoku/Asymptotic.lean}{\texttt{SudokuTarget.count\_ratio}}
+for squares and
+\href{https://github.com/MrMineev/sudoku-asymptotics/blob/main/Sudoku/RectangleAsymptotic.lean}{\texttt{Sudoku.Rect.uniform\_ratio}}
+for rectangles. The second bounds the absolute relative error by any
+prescribed positive tolerance for all sufficiently large $m$ and all
+$H\le m^2$ simultaneously.
