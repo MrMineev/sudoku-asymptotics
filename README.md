@@ -490,8 +490,23 @@ and symbol counts $t_i,k_s$ by deleting a single mark. Their number is
 at most $A!/(\prod_i t_i!\prod_s k_s!)$ for $A$ marks in total.
 [MaskFrequency](Sudoku/MaskFrequency.lean) uses this to sum the
 fixed-frequency estimate over all masks at level $A$, reducing it to
-two one-variable series. Both linear terms vanish exactly. Estimating
-the series and summing over levels and frequencies remain open.
+two one-variable series. Both linear terms vanish exactly.
+
+[MaskScales](Sudoku/MaskScales.lean) bounds both series and
+[MaskRate](Sudoku/MaskRate.lean) chooses their parameters. For a phase
+with normalized permanent at least $\delta>0$, put
+$C=$ `cost δ (deviation z)`. Relative to the squared unmarked permanent
+power, the level bound for $A>0$ is
+$$
+\begin{cases}
+C^A & A\le m,\\
+[C(m/A)^{1/4}]^A & m\le A\le m^2,\\
+[C(A/m^3)^{1/4}]^A & m^2\le A.
+\end{cases}
+$$
+In particular `window_sum` gives a geometric tail between
+$(2C)^4m$ and $m^3/(2C)^4$ at fixed frequency. The low and high
+ends still need sharper bounds, as does the sum over frequencies.
 
 ## Build
 
