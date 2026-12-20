@@ -380,6 +380,9 @@ run_cmd do
       ``Sudoku.Rect.six_estimate, ``Sudoku.Rect.central_estimate,
       ``Sudoku.Rect.interior_estimate, ``Sudoku.Rect.uniform_stack,
       ``Sudoku.Rect.statement_of_dependence,
+      ``Sudoku.Rect.asymmetric_sum, ``Sudoku.Rect.network_uniform,
+      ``Sudoku.Rect.expand_network, ``Sudoku.Rect.Q_fixed, ``Sudoku.Rect.Q_average,
+      ``Sudoku.Rect.Q_network, ``Sudoku.Rect.uniform_Q, ``Sudoku.Rect.dependence_of_energy,
       ``Sudoku.balance_inversion, ``Sudoku.band_iff_fourier, ``Sudoku.permanent_ratio,
       ``Sudoku.permanent_ne_zero, ``Sudoku.column_flatness, ``Sudoku.row_flatness,
       ``Sudoku.exchange_column, ``Sudoku.exchange_row, ``Sudoku.normalized_minor] do
