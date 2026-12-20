@@ -265,6 +265,8 @@ run_cmd do
       ``Sudoku.Pinning.pin_density, ``Sudoku.Pinning.minor_mass,
       ``Sudoku.Pinning.prize_mass, ``Sudoku.Pinning.forced_price,
       ``Sudoku.Pinning.price_charge, ``Sudoku.Pinning.mask_energy,
+      ``Sudoku.Pinning.tilted_rows, ``Sudoku.Pinning.bill_sum,
+      ``Sudoku.Pinning.pin_joint, ``Sudoku.Pinning.coarse_joint,
       ``Sudoku.balance_inversion, ``Sudoku.band_iff_fourier, ``Sudoku.permanent_ratio,
       ``Sudoku.permanent_ne_zero, ``Sudoku.column_flatness, ``Sudoku.row_flatness,
       ``Sudoku.exchange_column, ``Sudoku.exchange_row, ``Sudoku.normalized_minor] do
