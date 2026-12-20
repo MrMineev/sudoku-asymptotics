@@ -302,6 +302,10 @@ run_cmd do
       ``Sudoku.Network.W_subquadratic, ``Sudoku.Network.W_bounded,
       ``Sudoku.Network.graph_estimate, ``Sudoku.Q_tendsto_one,
       ``SudokuTarget.sudoku_asymptotic, ``SudokuTarget.count_ratio,
+      ``Sudoku.Rect.grid_valid, ``Sudoku.Rect.count_strip, ``Sudoku.Rect.count_exact,
+      ``Sudoku.Rect.sum_stackDensity, ``Sudoku.Rect.U_last, ``Sudoku.Rect.U_prob,
+      ``Sudoku.Rect.stack_estimate, ``Sudoku.Rect.ratio_exact,
+      ``Sudoku.Rect.statement_of_estimates,
       ``Sudoku.balance_inversion, ``Sudoku.band_iff_fourier, ``Sudoku.permanent_ratio,
       ``Sudoku.permanent_ne_zero, ``Sudoku.column_flatness, ``Sudoku.row_flatness,
       ``Sudoku.exchange_column, ``Sudoku.exchange_row, ``Sudoku.normalized_minor] do
