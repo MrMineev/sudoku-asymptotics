@@ -72,32 +72,24 @@ private theorem count_choices (hm : 0 < m) (hk : k ≤ m) :
   rw [Fintype.card_prod]
   exact_mod_cast Nat.mul_le_mul hc hc
 
-theorem pool_mesh (hη : 0 < η) :
-    ∀ᶠ m : ℕ in atTop, ∀ ζ : ℂ, IsPrimitiveRoot ζ (m^4) →
-      average ζ (m^4) (pool (m := m) η) ≤
+theorem pool_budget (hη : 0 < η) {B : ℝ} (hB : 0 ≤ B) :
+    ∀ᶠ m : ℕ in atTop,
+      (∑ k ∈ range (m+1), penalty η m k * ((Fintype.card (Choice k m):ℝ) *
+        (Mesh.mass k ^ (k^2) * exp (allowance B (m^4) k)))) ≤
         Mesh.mass m ^ (m^2) * exp (η * (m:ℝ)^2) := by
-  obtain ⟨B,hB,ht⟩ := lifted_mesh
   filter_upwards [minor_mass_small hη,eventually_ge_atTop 4,
     log_small (show 0 < η/20 by positivity),
     tendsto_natCast_atTop_atTop.eventually (eventually_ge_atTop (2*(1+B)/η))]
-    with m hs hm hl hb ζ hz
+    with m hs hm hl hb
   have hm' : 0 < m := by omega
   have hp := Mesh.mass_pos hm'
-  have hq : 16*m^2 ≤ m^4 := by
-    rw [show m^4 = m^2 * m^2 by ring]
-    exact Nat.mul_le_mul_right _ (by nlinarith)
   have hn : 0 ≤ log m := log_nonneg (by exact_mod_cast hm')
-  let _ : NeZero (m^4) := ⟨by positivity⟩
-  rw [pool_formula]
   have he (k : ℕ) (hk : k ∈ range (m+1)) :
       penalty η m k * ((Fintype.card (Choice k m):ℝ) *
-        average ζ (m^4) (fun z : Cell k → ℂ ↦ lifted z ^ (k^2))) ≤
+        (Mesh.mass k ^ (k^2) * exp (allowance B (m^4) k))) ≤
         Mesh.mass m ^ (m^2) * exp ((B + 10 * log m) * m) := by
     have hk' := Nat.le_of_lt_succ (mem_range.mp hk)
-    have hq' : 16*k^2 ≤ m^4 := le_trans (by gcongr) hq
     have ha : 0 ≤ Mesh.mass k := by unfold Mesh.mass; positivity
-    apply (mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left
-      (ht k _ hq' ζ hz (by positivity)) (Nat.cast_nonneg _)) (exp_pos _).le).trans
     apply (mul_le_mul_of_nonneg_left (mul_le_mul (count_choices hm' hk')
       (mul_le_mul_of_nonneg_right (hs k hk') (exp_pos _).le) (by positivity)
       (exp_pos _).le) (exp_pos _).le).trans
@@ -119,6 +111,25 @@ theorem pool_mesh (hη : 0 < η) :
   rw [div_le_iff₀ hη] at hb
   linarith [mul_le_mul_of_nonneg_right (show 1 + B + 10*log m ≤ η * m by linarith)
     (Nat.cast_nonneg (α := ℝ) m)]
+
+theorem pool_mesh (hη : 0 < η) :
+    ∀ᶠ m : ℕ in atTop, ∀ ζ : ℂ, IsPrimitiveRoot ζ (m^4) →
+      average ζ (m^4) (pool (m := m) η) ≤
+        Mesh.mass m ^ (m^2) * exp (η * (m:ℝ)^2) := by
+  obtain ⟨B,hB,ht⟩ := lifted_mesh
+  filter_upwards [pool_budget hη hB,eventually_ge_atTop 4] with m hs hm ζ hz
+  have hq : 16*m^2 ≤ m^4 := by
+    rw [show m^4 = m^2 * m^2 by ring]
+    exact Nat.mul_le_mul_right _ (by nlinarith)
+  let _ : NeZero (m^4) := ⟨by positivity⟩
+  rw [pool_formula]
+  apply le_trans _ hs
+  apply sum_le_sum
+  intro k hk
+  have hk' := Nat.le_of_lt_succ (mem_range.mp hk)
+  have hq' : 16*k^2 ≤ m^4 := le_trans (by gcongr) hq
+  exact mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left
+    (ht k _ hq' ζ hz (by positivity)) (Nat.cast_nonneg _)) (exp_pos _).le
 
 end
 end
