@@ -72,16 +72,12 @@ private theorem count_choices (hm : 0 < m) (hk : k ≤ m) :
   rw [Fintype.card_prod]
   exact_mod_cast Nat.mul_le_mul hc hc
 
-theorem pool_budget (hη : 0 < η) {B : ℝ} (hB : 0 ≤ B) :
-    ∀ᶠ m : ℕ in atTop,
-      (∑ k ∈ range (m+1), penalty η m k * ((Fintype.card (Choice k m):ℝ) *
-        (Mesh.mass k ^ (k^2) * exp (allowance B (m^4) k)))) ≤
-        Mesh.mass m ^ (m^2) * exp (η * (m:ℝ)^2) := by
-  filter_upwards [minor_mass_small hη,eventually_ge_atTop 4,
-    log_small (show 0 < η/20 by positivity),
-    tendsto_natCast_atTop_atTop.eventually (eventually_ge_atTop (2*(1+B)/η))]
-    with m hs hm hl hb
-  have hm' : 0 < m := by omega
+theorem pool_budget_at (hm' : 0 < m) {B : ℝ} (hB : 0 ≤ B)
+    (hs : ∀ k ≤ m, Mesh.mass k ^ (k^2) ≤
+      Mesh.mass m ^ (m^2) * exp (η * ((m-k:ℕ):ℝ) * (m:ℝ)^2)) :
+    (∑ k ∈ range (m+1), penalty η m k * ((Fintype.card (Choice k m):ℝ) *
+      (Mesh.mass k ^ (k^2) * exp (allowance B (m^4) k)))) ≤
+      Mesh.mass m ^ (m^2) * exp ((1+B+10*log m)*m) := by
   have hp := Mesh.mass_pos hm'
   have hn : 0 ≤ log m := log_nonneg (by exact_mod_cast hm')
   have he (k : ℕ) (hk : k ∈ range (m+1)) :
@@ -106,6 +102,19 @@ theorem pool_budget (hη : 0 < η) {B : ℝ} (hB : 0 ≤ B) :
   rw [sum_const,card_range,nsmul_eq_mul,Nat.cast_add,Nat.cast_one]
   apply (mul_le_mul_of_nonneg_right (add_one_le_exp _) (by positivity)).trans
   rw [mul_left_comm,← exp_add]
+  exact le_of_eq (by congr 2; ring)
+
+theorem pool_budget (hη : 0 < η) {B : ℝ} (hB : 0 ≤ B) :
+    ∀ᶠ m : ℕ in atTop,
+      (∑ k ∈ range (m+1), penalty η m k * ((Fintype.card (Choice k m):ℝ) *
+        (Mesh.mass k ^ (k^2) * exp (allowance B (m^4) k)))) ≤
+        Mesh.mass m ^ (m^2) * exp (η * (m:ℝ)^2) := by
+  filter_upwards [minor_mass_small hη,eventually_ge_atTop 1,
+    log_small (show 0 < η/20 by positivity),
+    tendsto_natCast_atTop_atTop.eventually (eventually_ge_atTop (2*(1+B)/η))]
+    with m hs hm hl hb
+  have hp := Mesh.mass_pos hm
+  apply (pool_budget_at hm hB hs).trans
   apply mul_le_mul_of_nonneg_left _ (by positivity)
   rw [exp_le_exp]
   rw [div_le_iff₀ hη] at hb

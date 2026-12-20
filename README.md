@@ -114,7 +114,13 @@ dummy row even after deleting rows and columns.
 
 `Stack.statement_of_degree` reduces the all-heights ratio limit to
 [`DegreeEstimate`](Sudoku/RectangleRemainders.lean) for light masks
-above the total-degree cutoff.
+above the total-degree cutoff. The [sharper mesh estimate](Sudoku/RectangleDegreeMesh.lean)
+allows one free deletion at a cost of $\exp(O(m\log m))$. An
+[exponential tilt](Sudoku/RectangleTiltedPins.lean) then controls degrees
+above $m^2$ at every frequency and all remaining degrees when the best
+minor has extra deletions or decay at least 40. `Stack.statement_of_close`
+needs only the window $m^{1.02}<A\le m^2$ with a best minor of size $m-1$
+and decay below 40.
 
 ## Square formula
 

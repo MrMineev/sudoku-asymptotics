@@ -475,6 +475,12 @@ run_cmd do
       ``Sudoku.Rect.Stack.transform_estimate,
       ``Sudoku.Rect.Stack.few,
       ``Sudoku.Rect.Stack.statement_of_degree,
+      ``Sudoku.Rect.Stack.degree_mesh,
+      ``Sudoku.Rect.Stack.fixed_tilt,
+      ``Sudoku.Rect.Stack.distant_phase,
+      ``Sudoku.Rect.Stack.upper_phase,
+      ``Sudoku.Rect.Stack.degree_of_close,
+      ``Sudoku.Rect.Stack.statement_of_close,
       ``Sudoku.balance_inversion, ``Sudoku.band_iff_fourier, ``Sudoku.permanent_ratio,
       ``Sudoku.permanent_ne_zero, ``Sudoku.column_flatness, ``Sudoku.row_flatness,
       ``Sudoku.exchange_column, ``Sudoku.exchange_row, ``Sudoku.normalized_minor] do

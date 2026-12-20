@@ -39,11 +39,11 @@ theorem mass_balance : ∀ᶠ m : ℕ in atTop, ∀ k h, h < m → 0 < k → k+1
   push_cast
   linarith [correction_lower hh hk]
 
-theorem transform_estimate (hh : h < m) (hk : k < m) (f : Placement m h)
+theorem transform_orders (hh : h < m) (hk : k < m) (f : Placement m h)
     (W : Weight m k) (P : Finset (Marks m k)) (ζ : ℂ)
     (a : (Index m k → Fin q) → Centre m k) (A : (Index m k → Fin q) → ℝ)
-    {B : ℝ} (ha : ∀ w (g : Placement m h),
-      size P (atPhase g W (phase ζ w) (a w)) ≤ Fintype.card (Draw g k) * A w)
+    {B : ℝ} (ha : ∀ w, size P (∑ σ, atPhase (permuted f σ) W (phase ζ w) (a w)) ≤
+        Fintype.card (BoxOrder m h) * ((multiplicity m k h:ℝ) * A w))
     (hb : (∑ w, A w) / (q:ℝ)^Fintype.card (Index m k) ≤ prob m k h * B) :
     ∑ p ∈ P, massSq (transform f W ζ a) p ≤ B^2 := by
   let _ : NeZero m := ⟨(Nat.zero_lt_of_lt hh).ne'⟩
@@ -55,19 +55,25 @@ theorem transform_estimate (hh : h < m) (hk : k < m) (f : Placement m h)
   apply (mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left
     (mul_le_mul_of_nonneg_left (size_sum _ _ _) (by positivity)) (by positivity))
       (by positivity)).trans
-  have ht (w : Index m k → Fin q) :
-      size P (∑ σ, atPhase (permuted f σ) W (phase ζ w) (a w)) ≤
-        Fintype.card (BoxOrder m h) * ((multiplicity m k h:ℝ) * A w) := by
-    apply (size_sum _ _ _).trans
-    simpa only [sum_const,card_univ,nsmul_eq_mul,draw_card] using
-      sum_le_sum (s := univ) fun σ _ ↦ ha w (permuted f σ)
   apply (mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left
-    (mul_le_mul_of_nonneg_left (sum_le_sum fun w _ ↦ ht w) (by positivity))
+    (mul_le_mul_of_nonneg_left (sum_le_sum fun w _ ↦ ha w) (by positivity))
       (by positivity)) (by positivity)).trans
   rw [← mul_sum,← mul_sum,← div_eq_inv_mul _ ((q:ℝ)^Fintype.card (Index m k)),mul_div_assoc,mul_div_assoc,
     mul_left_comm (U m k h:ℝ)⁻¹,inv_mul_cancel_left₀ ho.ne',inv_mul_le_iff₀ hu]
   rw [U_prob hh.le hk,mul_assoc]
   exact mul_le_mul_of_nonneg_left hb (Nat.cast_nonneg _)
+
+theorem transform_estimate (hh : h < m) (hk : k < m) (f : Placement m h)
+    (W : Weight m k) (P : Finset (Marks m k)) (ζ : ℂ)
+    (a : (Index m k → Fin q) → Centre m k) (A : (Index m k → Fin q) → ℝ)
+    {B : ℝ} (ha : ∀ w (g : Placement m h),
+      size P (atPhase g W (phase ζ w) (a w)) ≤ Fintype.card (Draw g k) * A w)
+    (hb : (∑ w, A w) / (q:ℝ)^Fintype.card (Index m k) ≤ prob m k h * B) :
+    ∑ p ∈ P, massSq (transform f W ζ a) p ≤ B^2 := by
+  refine transform_orders hh hk f W P ζ a A (fun w ↦ ?_) hb
+  apply (size_sum _ _ _).trans
+  simpa only [sum_const,card_univ,nsmul_eq_mul,draw_card] using
+    sum_le_sum (s := univ) fun σ _ ↦ ha w (permuted f σ)
 
 theorem few_raw (hη : 0 < η) (hu : η ≤ 1/4096) :
     ∀ᶠ m : ℕ in atTop, ∀ k h, h < m → 0 < k → k+1 < m →

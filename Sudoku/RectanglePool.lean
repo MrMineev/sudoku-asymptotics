@@ -41,13 +41,20 @@ theorem projection_mass (hm : 0 < m) (hn : n ≤ m) (e : Fin k ↪ Fin m)
     (pow_le_pow_left₀ hb.le (mass_antitone hn) _)) (pow_nonneg ha _)).trans_eq
   rw [← pow_add,Nat.add_sub_of_le (Mesh.rank_le _)]
 
-theorem projection_pool (hη : 0 < η) :
-    ∀ᶠ m : ℕ in atTop, ∀ ζ : ℂ, IsPrimitiveRoot ζ (m^4) → ∀ k (e : Fin k ↪ Fin m),
+theorem projection_pool_at {B Y : ℝ} (hm : 4 ≤ m)
+    (ht : ∀ n q : ℕ, 16*n^2 ≤ q → ∀ ζ : ℂ, IsPrimitiveRoot ζ q → 0 < q →
+      ∀ (J : Type) [Fintype J] [DecidableEq J] (p : Cell n → J),
+      (∑ w : J → Fin q, lifted (Sudoku.phase ζ (w ∘ p)) ^ (n^2)) / (q:ℝ)^Fintype.card J ≤
+        Mesh.mass n ^ Mesh.rank p * exp (Mesh.allowance B q n))
+    (hs : (∑ n ∈ range (m+1), Pinning.penalty η m n *
+      ((Fintype.card (Pinning.Choice n m):ℝ) *
+        (Mesh.mass n ^ (n^2) * exp (Mesh.allowance B (m^4) n)))) ≤
+      Mesh.mass m ^ (m^2) * exp Y) :
+    ∀ ζ : ℂ, IsPrimitiveRoot ζ (m^4) → ∀ k (e : Fin k ↪ Fin m),
       (∑ w : Index m k → Fin (m^4), pool η (unfoldRows e (phase ζ w))) /
         ((m^4:ℕ):ℝ)^Fintype.card (Index m k) ≤
-          Mesh.mass m ^ (k*m) * exp (η * (m:ℝ)^2) := by
-  obtain ⟨B,hB,ht⟩ := compressed_lifted
-  filter_upwards [pool_budget hη hB,eventually_ge_atTop 4] with m hs hm ζ hz k e
+          Mesh.mass m ^ (k*m) * exp Y := by
+  intro ζ hz k e
   have hk : k ≤ m := by simpa using Fintype.card_le_of_embedding e
   have hm' : 0 < m := by omega
   have hp := Mesh.mass_pos hm'
@@ -73,6 +80,15 @@ theorem projection_pool (hη : 0 < η) :
   apply (mul_le_mul_of_nonneg_right hb (by positivity)).trans
   rw [mul_right_comm]
   exact mul_le_mul_of_nonneg_right (projection_mass hm' hn' e p) (exp_pos _).le
+
+theorem projection_pool (hη : 0 < η) :
+    ∀ᶠ m : ℕ in atTop, ∀ ζ : ℂ, IsPrimitiveRoot ζ (m^4) → ∀ k (e : Fin k ↪ Fin m),
+      (∑ w : Index m k → Fin (m^4), pool η (unfoldRows e (phase ζ w))) /
+        ((m^4:ℕ):ℝ)^Fintype.card (Index m k) ≤
+          Mesh.mass m ^ (k*m) * exp (η * (m:ℝ)^2) := by
+  obtain ⟨B,hB,ht⟩ := compressed_lifted
+  filter_upwards [pool_budget hη hB,eventually_ge_atTop 4] with m hs hm
+  exact projection_pool_at hm ht hs
 
 end
 end
