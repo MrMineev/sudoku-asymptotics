@@ -186,6 +186,11 @@ run_cmd do
       ``Sudoku.Network.Letters.energy_eq, ``Sudoku.Network.Letters.energy_le,
       ``Sudoku.Network.Letters.grouped_sum, ``Sudoku.Network.Letters.weighted_gram,
       ``Sudoku.Network.Letters.frequency_energy,
+      ``Sudoku.Network.Letters.row_squares, ``Sudoku.Network.Letters.density_square,
+      ``Sudoku.Network.Letters.raw_matrix, ``Sudoku.Network.Letters.raw_square,
+      ``Sudoku.Network.Letters.grouped_bound, ``Sudoku.Network.Letters.copies_step,
+      ``Sudoku.Network.Letters.copies_count, ``Sudoku.Network.Letters.copies_lower,
+      ``Sudoku.Network.Letters.row_cost_bound,
       ``Sudoku.balance_inversion, ``Sudoku.band_iff_fourier, ``Sudoku.permanent_ratio,
       ``Sudoku.permanent_ne_zero, ``Sudoku.column_flatness, ``Sudoku.row_flatness,
       ``Sudoku.exchange_column, ``Sudoku.exchange_row, ``Sudoku.normalized_minor] do

@@ -465,8 +465,14 @@ bound to the marginal-centred Fourier output. It averages over output
 labels before taking absolute values, so cancellations in the row
 Gram matrices are preserved. [PinnedGram](Sudoku/PinnedGram.lean)
 then groups balanced input words by their restrictions to the mask.
-This leaves the row norms, summation over masks, and control across
-frequencies still to be proved.
+
+[CopyBound](Sudoku/CopyBound.lean) bounds each row norm for a set $S$
+of $t$ marks by $(em)^t$ times the Frobenius norm of the original
+one-box transition projected by `marked S`. [CopySwitch](Sudoku/CopySwitch.lean)
+uses transpositions to count the balanced words extending a given
+restriction. [ProjectedGram](Sudoku/ProjectedGram.lean) removes the
+spectral absolute value exactly after squaring. The projected transition
+estimate and the sums over masks and frequencies remain open.
 
 ## Build
 
