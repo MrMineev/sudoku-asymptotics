@@ -253,6 +253,11 @@ run_cmd do
       ``Sudoku.Compression.thin_permutation,
       ``Sudoku.Compression.damped_test, ``Sudoku.Compression.skeleton_length,
       ``Sudoku.Compression.thin_skeleton,
+      ``Sudoku.Compression.part_transition, ``Sudoku.Compression.part_rate,
+      ``Sudoku.Compression.lifted_mass, ``Sudoku.Compression.compressible,
+      ``Sudoku.Compression.compress_grid, ``Sudoku.Compression.sector_norm,
+      ``Sudoku.Compression.sector_compressed, ``Sudoku.Compression.many_rows,
+      ``Sudoku.Compression.W_few,
       ``Sudoku.balance_inversion, ``Sudoku.band_iff_fourier, ``Sudoku.permanent_ratio,
       ``Sudoku.permanent_ne_zero, ``Sudoku.column_flatness, ``Sudoku.row_flatness,
       ``Sudoku.exchange_column, ``Sudoku.exchange_row, ``Sudoku.normalized_minor] do
