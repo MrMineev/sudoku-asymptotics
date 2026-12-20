@@ -69,6 +69,6 @@ public import Sudoku.RectanglePoisson
 public import Sudoku.RectangleFar
 public import Sudoku.CompressedTail
 public import Sudoku.RectangleCentral
-public import Sudoku.RectangleQuadratic
+public import Sudoku.RectangleRaw
 public import Sudoku.Fourier
 public import Sudoku.Submatrices

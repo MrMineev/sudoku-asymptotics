@@ -329,6 +329,10 @@ run_cmd do
       ``Sudoku.Rect.Centred.view_mild, ``Sudoku.Rect.Centred.table_mild,
       ``Sudoku.Rect.Centred.drift_bound, ``Sudoku.Rect.drift_deriv, ``Sudoku.Rect.slope,
       ``Sudoku.Rect.segment_bound, ``Sudoku.Rect.quadratic, ``Sudoku.Rect.sparse_bound,
+      ``Sudoku.Rect.pivot_sum_bound, ``Sudoku.Rect.clean_pivot, ``Sudoku.Rect.raw_gauge,
+      ``Sudoku.Rect.ratio_charge, ``Sudoku.Rect.scalar_charged, ``Sudoku.Rect.charged_sum,
+      ``Sudoku.Rect.raw_subset, ``Sudoku.Rect.discarded_bound, ``Sudoku.Rect.rawWeight_sum,
+      ``Sudoku.Rect.absolute_discarded, ``Sudoku.Rect.raw_error,
       ``Sudoku.balance_inversion, ``Sudoku.band_iff_fourier, ``Sudoku.permanent_ratio,
       ``Sudoku.permanent_ne_zero, ``Sudoku.column_flatness, ``Sudoku.row_flatness,
       ``Sudoku.exchange_column, ``Sudoku.exchange_row, ``Sudoku.normalized_minor] do
