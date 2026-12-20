@@ -282,6 +282,12 @@ run_cmd do
       ``Sudoku.Network.Masking.central_piece, ``Sudoku.Network.Masking.small_table,
       ``Sudoku.Network.Masking.bounded_small, ``Sudoku.Network.Masking.small_of_table,
       ``Sudoku.Network.Masking.statement_of_table,
+      ``Sudoku.Mesh.insertion_tail, ``Sudoku.Mesh.product_root, ``Sudoku.Mesh.insertion_bound,
+      ``Sudoku.Network.Masking.regular_observable, ``Sudoku.Network.Masking.test_average,
+      ``Sudoku.Network.Masking.table_of_disc, ``Sudoku.Network.Masking.W_of_disc,
+      ``Sudoku.Network.Masking.statement_of_disc,
+      ``Sudoku.Network.near_freeze, ``Sudoku.Network.deviation_freeze,
+      ``Sudoku.Network.NearDisc.free_squares, ``Sudoku.Network.NearDisc.letters,
       ``Sudoku.balance_inversion, ``Sudoku.band_iff_fourier, ``Sudoku.permanent_ratio,
       ``Sudoku.permanent_ne_zero, ``Sudoku.column_flatness, ``Sudoku.row_flatness,
       ``Sudoku.exchange_column, ``Sudoku.exchange_row, ``Sudoku.normalized_minor] do

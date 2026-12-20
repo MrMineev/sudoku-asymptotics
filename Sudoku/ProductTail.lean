@@ -25,7 +25,7 @@ def rawPeak (m : ℕ) := productAverage
   (Complex.exp (2 * Real.pi * Complex.I / ((m^4 : ℕ) : ℂ))) (m^4)
   ((rawRegion m).indicator comparisonRatio)
 
-private def difference (z : Cell m → ℂ) :=
+def difference (z : Cell m → ℂ) :=
   (comparisonSet m).indicator comparisonRatio z - (rawRegion m).indicator comparisonRatio z
 
 private theorem tilted_ratio (hu : ∀ e, ‖z e‖ = 1)
@@ -81,11 +81,12 @@ private theorem tilted_product (hm : 10 ≤ m) (hu : ∀ e, ‖z e‖ = 1)
   exact mul_le_mul_of_nonneg_left ((tilted_ratio hu hr).trans
     (mul_le_mul_of_nonneg_left hb (exp_pos _).le)) (by positivity)
 
-private theorem sum_bound [NeZero q] (hm : 20000000000 ≤ m) (hz : IsPrimitiveRoot ζ q)
+theorem absolute_difference [NeZero q] (hm : 20000000000 ≤ m) (hz : IsPrimitiveRoot ζ q)
     (hq : 4*m < q) (ht : log m + 1 ≤ tilt m (radius m))
     (hr : ∀ z ∈ comparisonSet m, (∀ e, ‖z e‖ = 1) →
       ‖comparisonRatio z‖ ≤ exp (400000000000 * m + m / 4 * bill z)) :
-    ‖productAverage (m := m) ζ q difference‖ ≤
+    (∑ k : Cell m → Fin q, ‖difference (phase ζ k) * ∏ e, poissonWeight m (phase ζ k e)‖) /
+      (q:ℝ)^(m^2) ≤
       exp ((401000000000 + 2 * log q) * m - cutoff m * tilt m (radius m)) := by
   have hm' : 0 < m := by omega
   have hp := mass_pos hm'
@@ -100,8 +101,7 @@ private theorem sum_bound [NeZero q] (hm : 20000000000 ≤ m) (hz : IsPrimitiveR
   rw [sum_const, card_univ, nsmul_eq_mul, Fintype.card_finset, Nat.cast_pow] at ha
   simp only [Line, Fintype.card_sum, Fintype.card_fin, Nat.cast_ofNat, pow_add, ← mul_pow] at ha
   norm_num only [show (2 : ℝ)*2 = 4 by norm_num] at ha
-  rw [productAverage, norm_div, norm_pow, Complex.norm_natCast, div_le_iff₀ (by positivity)]
-  apply (norm_sum_le _ _).trans
+  rw [div_le_iff₀ (by positivity)]
   apply (sum_le_sum fun k _ ↦ tilted_product (by omega) (hu k) hr).trans
   rw [← mul_sum, sum_comm]
   apply (mul_le_mul_of_nonneg_left ha (by positivity)).trans
@@ -133,7 +133,9 @@ theorem raw_error : ∀ᶠ m : ℕ in atTop, ‖peak m - rawPeak m‖ ≤
   rw [peak_product (by omega), rawPeak, productAverage, productAverage, ← sub_div,
     ← sum_sub_distrib]
   simp_rw [← sub_mul]
-  exact (sum_bound hm (Complex.isPrimitiveRoot_exp _ (by positivity)) hq ht hr).trans
+  rw [norm_div,norm_pow,Complex.norm_natCast]
+  apply (div_le_div_of_nonneg_right (norm_sum_le _ _) (by positivity)).trans
+  exact (absolute_difference hm (Complex.isPrimitiveRoot_exp _ (by positivity)) hq ht hr).trans
     (exp_le_exp.mpr (cutoff_gain hm' hg.1 hg.2))
 
 end
