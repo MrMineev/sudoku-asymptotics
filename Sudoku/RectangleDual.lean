@@ -121,19 +121,27 @@ theorem dual_poisson (ζ : ℂ) (q : ℕ) (f : Placement m h) (W : Weight m k)
   · rw [Set.indicator_of_mem he,Set.indicator_of_mem he,mul_comm]
   simp [he]
 
+theorem dual_poisson_centres (ζ : ℂ) (q : ℕ) (f : Placement m h) (W : Weight m k)
+    (P : Finset (Marks m k)) (c a : Array m k → Centre m k) :
+    dual f W P (poissonPart ζ q f W c) = dual f W P (poissonPart ζ q f W a) := by
+  rw [dual_poisson,dual_poisson]
+  simp only [dual,LinearMap.smul_apply,LinearMap.sum_apply,normalized,
+    map_smul,polynomial_pair]
+
 theorem contraction (hm : 2 ≤ m) (hg : 10^16 ≤ Mesh.growth m)
     (hh : h < m) (hk : k+1 < m) (hz : IsPrimitiveRoot ζ (m^6)) (hu : Dominates m k h ζ)
     (hp : ClosedDegrees P) (f : Placement m h) (W : Weight m k) (c : Array m k → Centre m k)
     (hc : 0 ≤ C) (hd : ∀ z, Disc (64*Mesh.radius m) (Mesh.cutoff m) z →
       size P (normalized f W c z) ≤ ‖ratio f z‖ * C)
-    (hb : 0 ≤ B) (ho : size P (outerPart ζ (m^6) f W c) ≤ prob m k h * B) :
+    (hb : 0 ≤ B) {a : Array m k → Centre m k}
+    (ho : size P (outerPart ζ (m^6) f W a) ≤ prob m k h * B) :
     ∑ p ∈ P, rms (measured f W p)^2 ≤ (26*C+B)^2 := by
   have hq : m^5 < m^6 := Nat.pow_lt_pow_right hm (by decide)
-  have he : dual f W P (splitFrame ζ (m^6) f W c) = dual f W P (actual f W) := by
+  have he : dual f W P (splitFrame ζ (m^6) f W a) = dual f W P (actual f W) := by
     simp only [dual,LinearMap.smul_apply,LinearMap.sum_apply,pair_split hm hg hz hq hh hk]
     rfl
   have ht := hu.2 _ _ _ (dual_controlled hh (by omega) hp f W c hc hd)
-  rw [← dual_poisson] at ht
+  rw [← dual_poisson,dual_poisson_centres _ _ _ _ _ c a] at ht
   have hr := (dual_le hp f W _).trans (mul_le_mul_of_nonneg_left ho (sqrt_nonneg _))
   have hn := hu.1
   have hs : size P (actual f W)^2 ≤ size P (actual f W) * (26*C+B) := by
