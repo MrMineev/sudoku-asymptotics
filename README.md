@@ -404,6 +404,24 @@ size: fixing the unreplaced positions leaves a function of strictly
 lower degree. This works on unbalanced words, so it applies before the
 Fourier filter imposes balance.
 
+[SymbolPermanent](Sudoku/SymbolPermanent.lean) factors each frequency into
+one permanent per symbol, followed by the row maps. If $D$ is a lower
+bound on squared Frobenius distance to rank-one phase matrices, the
+centres have modulus at most $K/m$, and there are $a$ marks, then
+[SymbolDecay](Sudoku/SymbolDecay.lean) bounds the product of the
+permanents divided by $(m!)^{m^2}$ by
+
+$$
+\exp(-mD/128)\left(\frac{(1+K)e^{9/8}}{m}\right)^a.
+$$
+
+[MarkedDamping](Sudoku/MarkedDamping.lean) expands only the marked
+columns (in transposed indexing). Each deletion loses at most $1/8$ in
+the exponent. Where the original permanent is nonzero, centring by its
+complex marginals kills every mask with a symbol marked exactly once.
+This does not yet bound the summed energy: different symbols have
+different patterns of repeated letter requests.
+
 ## Build
 
 With [elan](https://github.com/leanprover/elan) installed:

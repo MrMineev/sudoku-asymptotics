@@ -164,6 +164,12 @@ run_cmd do
       ``Sudoku.Network.pairing_observation, ``Sudoku.Network.degree_bound,
       ``Sudoku.Network.frameFourier_pair, ``Sudoku.Network.degree_fourier_bound,
       ``Sudoku.Network.W_fourier,
+      ``Sudoku.Network.frequency_factor, ``Sudoku.permanent_damping,
+      ``Sudoku.PhaseDistanceAtLeast.energy, ``Sudoku.integrand_decay,
+      ``Sudoku.Network.replaced_damping, ``Sudoku.Network.factorial_ratio,
+      ``Sudoku.Network.marked_bound_phase, ``Sudoku.Network.symbol_bound,
+      ``Sudoku.Network.frequency_bound, ``Sudoku.Network.frequency_single,
+      ``Sudoku.Network.marginal_bound,
       ``Sudoku.balance_inversion, ``Sudoku.band_iff_fourier, ``Sudoku.permanent_ratio,
       ``Sudoku.permanent_ne_zero, ``Sudoku.column_flatness, ``Sudoku.row_flatness,
       ``Sudoku.exchange_column, ``Sudoku.exchange_row, ``Sudoku.normalized_minor] do
