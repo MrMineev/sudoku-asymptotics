@@ -518,7 +518,22 @@ For $L\ge\max(10,100m\log m,Tm)$ and $TU\le m^3$,
 `Masking.window_reduction` therefore bounds the square root of the
 marked energy on $L\le A<U$ by $e^{-L/10}$ plus the norm of the
 sum on the complementary frequencies, with arbitrary centres there.
-The complementary sum and the two ends of the degree range remain open.
+
+**Unconditional middle interval.** On the complement at $R=40$, use
+zero centres. Each unmarked symbol supplies both a factor $e^{-20}$
+and half the rectangle damping. The marked symbols retain this
+damping at a cost exponential in the number of marks. Rotating around
+a pivot of minimum rectangle load bounds the mesh sum by a product
+of one-cell sums. Combining the two regions, `Masking.middle_energy`
+proves, for all sufficiently large $m$,
+$$
+\sum_{L\le A<U}\mathrm{markedEnergy}(p)\le e^{-m},
+\qquad L\ge 100m\log m,\quad (26+2\log m)U\le m^2,
+$$
+where the sum is over masks $p$ with $A=$ `markCount p`.
+`Masking.W_outside` bounds $W$ by the energy outside this interval
+using the ceiling of the lower endpoint and floor of the upper one.
+Bounding these two remaining ranges is still open.
 
 ## Build
 
