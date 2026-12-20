@@ -62,8 +62,19 @@ theorem gram_diagonal (A : Fin m → LetterMap m) :
   rw [mulVec_diagonal,mul_left_comm,Pi.star_apply,Complex.star_def,Complex.conj_mul',
     ← Complex.ofReal_pow,← Complex.ofReal_mul,Complex.ofReal_re]
 
-theorem thin_diagonal (hm : 0 < m) (hc : 0 ≤ γ)
-    {A : Fin m → LetterMap m} (h : ∀ i, Thin γ (A i)) :
+structure JointThin (γ : ℝ) (A : Fin m → LetterMap m) : Prop where
+  pos : ∀ z, lengthSq z = 1 → 0 < ∑ i, lengthSq (A i *ᵥ z)
+  contract : ∀ i z, lengthSq z = 1 → lengthSq (A i *ᵥ z) ≤ 1
+  trace : ∀ i, (Matrix.trace (star (A i) * A i)).re ≤ m * γ^2
+
+theorem joint_of_thin (hm : 0 < m) {A : Fin m → LetterMap m} (h : ∀ i, Thin γ (A i)) :
+    JointThin γ A := by
+  have : NeZero m := ⟨hm.ne'⟩
+  exact ⟨fun z hz ↦ sum_pos (fun i _ ↦ (h i).pos z hz) univ_nonempty,
+    fun i ↦ (h i).contract,fun i ↦ (h i).trace⟩
+
+theorem joint_diagonal (hm : 0 < m) (hc : 0 ≤ γ)
+    {A : Fin m → LetterMap m} (h : JointThin γ A) :
     ∃ U ∈ unitaryGroup (Fin m) ℂ, ∃ t : Fin m → ℝ,
       (∀ i, 0 < t i) ∧ (∀ i, t i ≤ 1) ∧ (∑ i, t i) ≤ m * γ ∧
       ∀ z, ∑ i, lengthSq ((A i * U) *ᵥ z) = m * ∑ j, (t j * ‖z j‖)^2 := by
@@ -77,9 +88,8 @@ theorem thin_diagonal (hm : 0 < m) (hc : 0 ≤ γ)
       simp only [mulVec_mulVec,he]
       simp [z,Pi.single_apply,apply_ite norm]
     rw [← hj]
-    have : NeZero m := ⟨hm.ne'⟩
-    refine ⟨sum_pos (fun i _ ↦ (h i).pos _ hz) univ_nonempty,?_⟩
-    simpa using sum_le_sum (s := univ) fun i _ ↦ (h i).contract _ hz
+    refine ⟨h.pos _ hz,?_⟩
+    simpa using sum_le_sum (s := univ) fun i _ ↦ h.contract i _ hz
   let t := fun j ↦ √(d j / m)
   have ht (j) : t j ^ 2 = d j / m := sq_sqrt (div_nonneg (hb j).1.le (by positivity))
   refine ⟨U,hu,t,fun i ↦ sqrt_pos.mpr (div_pos (hb i).1 (by positivity)),?_,?_,?_⟩
@@ -88,7 +98,7 @@ theorem thin_diagonal (hm : 0 < m) (hc : 0 ≤ γ)
       (by simpa using (hb i).2))
   · have hh : (∑ j, d j) ≤ m * (m * γ^2) := by
       rw [hd]
-      simpa using sum_le_sum (s := univ) fun i _ ↦ (h i).trace
+      simpa using sum_le_sum (s := univ) fun i _ ↦ h.trace i
     have hs := sum_mul_sq_le_sq_mul_sq univ (fun _ ↦ (1:ℝ)) t
     simp only [one_mul,one_pow,sum_const,card_univ,Fintype.card_fin,nsmul_eq_mul,mul_one,
       ht,← sum_div] at hs
@@ -100,6 +110,13 @@ theorem thin_diagonal (hm : 0 < m) (hc : 0 ≤ γ)
   apply sum_congr rfl
   intro j _
   rw [mul_pow,ht,← mul_assoc,mul_div_cancel₀ _ (by positivity : (m:ℝ) ≠ 0)]
+
+theorem thin_diagonal (hm : 0 < m) (hc : 0 ≤ γ)
+    {A : Fin m → LetterMap m} (h : ∀ i, Thin γ (A i)) :
+    ∃ U ∈ unitaryGroup (Fin m) ℂ, ∃ t : Fin m → ℝ,
+      (∀ i, 0 < t i) ∧ (∀ i, t i ≤ 1) ∧ (∑ i, t i) ≤ m * γ ∧
+      ∀ z, ∑ i, lengthSq ((A i * U) *ᵥ z) = m * ∑ j, (t j * ‖z j‖)^2 :=
+  joint_diagonal hm hc (joint_of_thin hm h)
 
 end
 end
