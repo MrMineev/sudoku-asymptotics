@@ -1,5 +1,6 @@
 """Small exact checks and numerical evaluation of the rectangle formula. Python 3."""
 from collections import Counter
+from functools import cache
 from itertools import permutations
 from math import factorial as f, exp, prod
 from fractions import Fraction
@@ -39,6 +40,37 @@ def rectangle(m, height):
     return ((B*f(m)**(m*m))**k * T*f(m)**(m*h) * (U/words(m)**k)**m,
             k*b+t+m*u)
 
+def whole(m, ell, k):
+    """Theorem 1.2: rational prefactor and exponent for ell by k whole boxes."""
+    a,u = stack(m,k,0)
+    b,v = stack(m,ell,0)
+    return (f(m*m)**(ell*k)*(a/words(m)**k)**ell*(b/words(m)**ell)**k,
+            ell*u+k*v)
+
+def four_boxes(m):
+    """Fix the top left box, then condition on the bottom right one."""
+    N = m*m
+    @cache
+    def ways(forbidden):
+        # Assign distinct cells to symbols, avoiding one row and column per symbol.
+        counts = Counter({0: 1})
+        for r,c in forbidden:
+            cells = [1<<i for i in range(N) if i//m != r and i%m != c]
+            nxt = Counter()
+            for mask,count in counts.items():
+                for bit in cells:
+                    if not mask & bit:
+                        nxt[mask | bit] += count
+            counts = nxt
+        return counts[(1<<N)-1]
+
+    total = 0
+    for positions in permutations(range(N)):
+        top = tuple(sorted((s//m, i%m) for s,i in enumerate(positions)))
+        bottom = tuple(sorted((i//m, s%m) for s,i in enumerate(positions)))
+        total += ways(top)*ways(bottom)
+    return f(N)*total
+
 def exact_stack(m,k,h):
     """Count k balanced injections with specified exclusions, by remaining capacities."""
     states = Counter({(m,)*(m*k):1})
@@ -76,6 +108,17 @@ if __name__=="__main__":
     brute = brute_two()
     assert brute == [1,24,96,288,288]
     print("m=2 exact row enumeration:",brute)
+    assert four_boxes(2) == brute[-1]
+    for m in range(2,10):
+        for ell in range(1,m+1):
+            assert whole(m,ell,m) == rectangle(m,ell*m)
+            for k in range(1,m+1):
+                assert whole(m,ell,k) == whole(m,k,ell)
+    exact = four_boxes(3)
+    p2 = Fraction(exact_stack(3,2,0),words(3)**2)
+    assert exact == 21_411_158_320_742_400
+    assert exact/(f(9)**4*p2**4) == Fraction(4_001_425,4_000_752)
+    print("m=3, 2 by 2 boxes:",exact,"Q =",exact/(f(9)**4*p2**4))
     print("m k h  exact stack   estimated/exact")
     for m in (2,3):
         N = m*m

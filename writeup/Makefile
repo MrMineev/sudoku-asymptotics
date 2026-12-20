@@ -1,4 +1,4 @@
-figures = band.pdf cycle.pdf marks.pdf strip.pdf
+figures = band.pdf cycle.pdf marks.pdf strip.pdf whole.pdf
 sources = $(wildcard *.tex)
 
 sudoku.pdf: $(sources) $(figures)

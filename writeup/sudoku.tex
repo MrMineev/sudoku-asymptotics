@@ -56,7 +56,8 @@ How many ways can one fill the first few rows of a Sudoku square
 without a repeat? We count the fillings themselves, not their extensions
 to squares. For boxes of side $m$ we give a formula whose relative error
 tends to zero as $m$ grows, uniformly from the empty grid to the full
-square. We first fill the boxes independently. Counting the fillings with
+square. We also allow both sides to vary when the rectangle consists
+of whole boxes. We first fill the boxes independently. Counting the fillings with
 valid rows leads to a table of symbol frequencies. The harder question
 is how much imposing the row constraints changes the probability of
 valid columns. We show that the ratio tends to one, even when the last
@@ -94,15 +95,16 @@ limiting ratio. In contrast, it suffices to estimate the dependence
 between bands and stacks to additive error $o(1)$ after normalization.
 
 \medskip
-\noindent\textit{Formal verification.} The square ratio limit and both rectangle
-formulas on the next page have
+\noindent\textit{Formal verification.} The square ratio limit and both
+full-width formulas on the next page have
 \href{https://github.com/MrMineev/sudoku-asymptotics}{Lean proofs}.
 The theorem \texttt{Sudoku.Rect.uniform\_ratio} gives one error bound for
 all heights at once. The formal proofs differ in some intermediate steps
-and do not cover the separate higher-order correction to the square count.
+and do not cover the two-sided extension on page~\pageref{intro:boxes}
+or the separate higher-order correction to the square count.
 \clearpage
-\subsection*{Rectangle formulas}\label{intro:rect}
-\pdfbookmark[2]{Rectangle formulas}{rect-summary}
+\subsection*{Full-width rectangles}\label{intro:rect}
+\pdfbookmark[2]{Full-width rectangles}{rect-summary}
 Let $P_H$ count labelled $H\times N$ arrays, $N=m^2$, with every row a
 permutation of $[N]$ and no repeat in any column or occupied part of an
 aligned $m\times m$ box. Each rectangle counts once, even if it has no
@@ -164,6 +166,51 @@ Here $md=m(m-k)-h$ and $Nd=m(md)$ are integers. Theorem~\ref{rect:main} gives
 \]
 The middle factor counts the strip asymptotically. At $h=0$ it is one
 and $U_*(k,0)=T_{*,k}$; at $H=N$ we recover~\eqref{formula}.
+\clearpage
+\subsection*{Rectangles of whole boxes: both sides variable}\label{intro:boxes}
+\pdfbookmark[2]{Rectangles of whole boxes}{boxes-summary}
+Now take $\ell$ bands and $k$ stacks, where $1\le\ell,k\le m$.
+This gives $\ell k$ boxes of size $m\times m$, or $\ell m$ rows
+and $km$ columns of cells. Each box must contain all $N=m^2$ symbols
+once. No symbol may occur twice in a row or column, but a short row
+or column need not contain every symbol. Write $S_{\ell,k}(m)$ for
+the number of labelled fillings, counting each once.
+
+\illustration{whole}{.92}{Two bands and three stacks for $m=4$.
+Each shaded cell contains the symbol $1$. Its three occurrences in
+each band lie in distinct rows, and its two occurrences in each stack
+lie in distinct columns. The same test applies to every symbol.}
+
+Fill each box independently with a uniform permutation of $[N]$.
+For $1\le j\le m$, let $p_j$ be the probability that $j$ boxes
+side by side have no repeats along their rows. By transposition it
+is also the probability of no column repeats in $j$ boxes stacked
+vertically. With $x$ and $T_{*,j}$ as on the preceding page, put
+$p_{*,j}=T_{*,j}/x^j$.
+
+\begin{theorem}[Rectangles of whole boxes]\label{thm:boxes}
+As $m\to\infty$, uniformly for $1\le\ell,k\le m$,
+\begin{equation}\label{eq:boxes}
+ \boxed{\displaystyle S_{\ell,k}(m)\sim
+ (N!)^{\ell k}\left(\frac{T_{*,k}}{x^k}\right)^\ell
+              \left(\frac{T_{*,\ell}}{x^\ell}\right)^k .}
+\end{equation}
+With the \emph{exact} single-band and single-stack probabilities,
+the relative error satisfies
+\[
+ S_{\ell,k}(m)=(N!)^{\ell k}p_k^\ell p_\ell^k\bigl(1+O(m^{-4})\bigr).
+\]
+\end{theorem}
+
+The first factor counts all box fillings. The next two impose row
+and column validity separately. The error measures the dependence
+between those two tests. In the example above the prediction is
+$(16!)^6p_3^2p_2^3$. With only one band the column test is automatic,
+so $S_{1,k}(m)=(N!)^k p_k$ exactly.
+
+The proof in Section~\ref{sec:boxes} uses the partial-stack estimate
+twice, once in each direction. Taking $k=m$ gives the complete-band
+case of $P_{\ell m}$; taking $\ell=k=m$ gives the square.
 \clearpage
 \tableofcontents
 
@@ -365,6 +412,7 @@ $2m\,O(m^{-5/4})=O(m^{-1/4})$, which tends to zero.
 \input{rectangles}
 \input{stackbalance}
 \input{stackenergy}
+\input{whole}
 \clearpage
 \appendix
 \input{comparison}

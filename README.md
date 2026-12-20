@@ -13,6 +13,10 @@ threshold works for **all** heights from zero to $m^2$. Page 2 of the
 formulas. `complete_bands` states the former; `count_ratio` and `mainTerm_eq`
 give the latter in terms of factorials and the [stack factor](Sudoku/RectangleFormula.lean).
 
+Page 3 of the paper gives a separate extension to an $\ell\times k$
+array of complete boxes, uniform in both dimensions. Its proof in
+Section 14 is not part of the Lean formalization.
+
 ```lean
 import Sudoku.RectangleAsymptotic
 open Filter Sudoku.Rect

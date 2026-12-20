@@ -51,7 +51,9 @@ The stack count must now include those exclusions, and a stack joined
 to just one band can contribute. Section~\ref{rect:formula} gives the
 exact factorization, Section~\ref{rect:central} estimates the count for
 one stack, and Section~\ref{rect:energy} bounds the new dependence
-factor. Section~\ref{sec:extra} is optional: it refines the square
+factor. For two short sides made of whole boxes, Section~\ref{sec:boxes}
+instead treats bands and stacks symmetrically.
+Section~\ref{sec:extra} is optional: it refines the square
 answer relative to the \emph{exact} band count.
 
 \paragraph{Conventions.}
@@ -95,7 +97,9 @@ An unstarred count is exact. A star denotes its approximation.
 \toprule
 Notation & Meaning\\
 \midrule
-$S(m),P_H$ & labelled squares and height-$H$ rectangles\\
+$S(m),P_H$ & squares and full-width height-$H$ rectangles\\
+$S_{\ell,k}(m)$ & rectangles with $\ell$ bands and $k$ stacks\\
+$p_j,\ p_{*,j}$ & exact and estimated validity probabilities for $j$ boxes\\
 $X,\ u,\ x$ & balanced words, uniform law on them, and $x=|X|$\\
 $T_j$ & $j$ balanced words, distinct letters at each symbol\\
 $T=T_m,\ B_m$ & skeletons and filled bands, respectively\\
@@ -123,6 +127,6 @@ The Lean entry points are
 \href{https://github.com/MrMineev/sudoku-asymptotics/blob/main/Sudoku/Asymptotic.lean}{\texttt{SudokuTarget.count\_ratio}}
 for squares and
 \href{https://github.com/MrMineev/sudoku-asymptotics/blob/main/Sudoku/RectangleAsymptotic.lean}{\texttt{Sudoku.Rect.uniform\_ratio}}
-for rectangles. The second bounds the absolute relative error by any
+for full-width rectangles. The second bounds the absolute relative error by any
 prescribed positive tolerance for all sufficiently large $m$ and all
 $H\le m^2$ simultaneously.
