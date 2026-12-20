@@ -422,6 +422,23 @@ complex marginals kills every mask with a symbol marked exactly once.
 This does not yet bound the summed energy: different symbols have
 different patterns of repeated letter requests.
 
+[PhaseLetters](Sudoku/PhaseLetters.lean) gives an additional factor for
+each letter requested exactly once within a symbol. For $a$ marks, centre
+bound $H/m$ with $H\ge e^{9/8}$, and $w=m/H$, this factor is
+
+$$
+\sqrt{a/w}+\left|z_{jy}-c_j(y)\sum_i z_{ji}\right|
++w^{-2}\sum_{\ell,r}|z_{\ell y}-z_{\ell r}|.
+$$
+
+[LetterExpansion](Sudoku/LetterExpansion.lean) subtracts the minor at
+the requested letter before expanding the difference.
+[LetterBound](Sudoku/LetterBound.lean) applies this recursively to a
+partial matching of outstanding requests. A deletion can hit a request
+in another column. [HitSum](Sudoku/HitSum.lean) bounds this extra cost
+by counting the possible hits. [EnvelopeDecay](Sudoku/EnvelopeDecay.lean)
+preserves the phase damping for the weighted maximum over all minors.
+
 ## Build
 
 With [elan](https://github.com/leanprover/elan) installed:
