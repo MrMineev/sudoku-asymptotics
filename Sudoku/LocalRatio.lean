@@ -16,16 +16,18 @@ open Finset Matrix
 noncomputable section
 variable {n : ℕ}
 
-private theorem second_ratio {A : Square ℂ (n + 1)} (ha : Controlled A (1 / 20) (1 / 20))
+private theorem second_ratio {A : Square ℂ (n + 1)} {D κ : ℝ}
+    (ha : Controlled A (1 / 20) D) (hκ : 5 * (D + 1 / 20) + 3 / 10 ≤ κ)
     (j i : Fin (n + 1)) :
-    ‖minorRatio A j i - 1‖ ≤ 1 / ((n : ℝ) + 2) := by
-  have h : (n : ℝ) * ‖minorRatio A j i - 1‖ ≤ 5 * (1 / 20 + 1 / 20) := by
+    ‖minorRatio A j i - 1‖ ≤ κ / ((n : ℝ) + 2) := by
+  have hD := (norm_nonneg _).trans (ha.rows i)
+  have h : (n : ℝ) * ‖minorRatio A j i - 1‖ ≤ 5 * (D + 1 / 20) := by
     obtain rfl | hi := eq_or_ne i 0
     · rw [minorRatio, div_self (permanent_ne_zero (ha.near.minor 0 j) le_rfl),
         sub_self, norm_zero, mul_zero]
-      norm_num
+      positivity
     obtain ⟨r, rfl⟩ := Fin.exists_succ_eq_of_ne_zero hi
-    exact controlled_row (ha.minor 0 j) (ha.minor r.succ j) le_rfl (by norm_num) r
+    exact controlled_row (ha.minor 0 j) (ha.minor r.succ j) le_rfl (by linarith) r
       (fun a b hne ↦ (minor_row_eq A r j hne b).symm)
   rw [le_div_iff₀ (by positivity)]
   linarith [minor_flatness ha.near le_rfl j i]
@@ -54,20 +56,27 @@ private theorem weighted_local {a b z : Fin n → ℂ} {κ : ℝ} (hn : 0 < n)
   apply (mul_le_mul ht hu (norm_nonneg _) (by positivity)).trans
   exact le_of_eq (by ring)
 
-theorem local_column {A B : Square ℂ n} (ha : Controlled A (1 / 20) (1 / 20))
+theorem local_column_of_residual {A B : Square ℂ n} {D κ : ℝ}
+    (ha : Controlled A (1 / 20) D) (hκ : 5 * (D + 1 / 20) + 3 / 10 ≤ κ)
     (j : Fin n) (h : ∀ r c, c ≠ j → A r c = B r c) :
     ((n : ℝ) + 1) * ‖B.permanent / A.permanent - 1‖ ≤
-      3 * (‖∑ i, (B i j - A i j)‖ + 1 / ((n : ℝ) + 1) * ∑ i, ‖B i j - A i j‖) := by
+      3 * (‖∑ i, (B i j - A i j)‖ + κ / ((n : ℝ) + 1) * ∑ i, ‖B i j - A i j‖) := by
   cases n with
   | zero => exact Fin.elim0 j
   | succ n =>
     have ht := weighted_local (b := fun i ↦ B i j) (Nat.succ_pos n)
-      (fun i ↦ ha.near i j) (minor_flatness ha.near le_rfl j) (second_ratio ha j)
+      (fun i ↦ ha.near i j) (minor_flatness ha.near le_rfl j) (second_ratio ha hκ j)
     rw [normalized_expansion (A := A) (B := A) (j := j) (fun _ _ _ ↦ rfl),
       normalized_expansion h, div_div_div_cancel_right₀
         (permanent_ne_zero (ha.near.minor 0 j) le_rfl)] at ht
     rw [show (n : ℝ) + 2 = ((n + 1 : ℕ) : ℝ) + 1 by push_cast; ring] at ht
     exact ht
+
+theorem local_column {A B : Square ℂ n} (ha : Controlled A (1 / 20) (1 / 20))
+    (j : Fin n) (h : ∀ r c, c ≠ j → A r c = B r c) :
+    ((n : ℝ) + 1) * ‖B.permanent / A.permanent - 1‖ ≤
+      3 * (‖∑ i, (B i j - A i j)‖ + 1 / ((n : ℝ) + 1) * ∑ i, ‖B i j - A i j‖) :=
+  local_column_of_residual ha (by norm_num) j h
 
 def cost (E : Square ℂ n) (i j : Fin n) : ℝ :=
   ‖E i j‖ + 1 / (n : ℝ) * ∑ k, ‖E i k‖
