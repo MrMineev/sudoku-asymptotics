@@ -113,9 +113,10 @@ theorem massBase_nn : 0 ≤ massBase := by
   unfold massBase
   positivity
 
-theorem moment (hm : 0 < m) (hg : 10^16 ≤ growth m) (hlog : log m ≤ growth m / 1000000)
-    (hk : 0 ≤ K) (ht : K^4 ≤ T) (hl : 0 ≤ L) (hL : 10^19 * L ≤ growth m) (ha : A < lower m) :
-    ∑ p ∈ level m A, K ^ heavy T p * L ^ largeSymbols p * majorant p ≤ massBase ^ A := by
+theorem allocated_moment (hm : 0 < m) (hg : 10^16 ≤ growth m) (hlog : log m ≤ growth m / 1000000)
+    (hk : 0 ≤ K) (ht : K^4 ≤ T) (hl : 0 ≤ L) (hL : 10^19 * L ≤ growth m) (ha : A < lower m)
+    {S : Finset (Mask m)} {D : ℝ} (hS : S ⊆ level m A) (hd : Masking.Allocation S A D) :
+    D * (∑ p ∈ S, K ^ heavy T p * L ^ largeSymbols p * majorant p) ≤ massBase ^ A := by
   let u := √A / rowScale
   let v := √A / m / 100
   have hr := rowScale_pos
@@ -131,10 +132,10 @@ theorem moment (hm : 0 < m) (hg : 10^16 ≤ growth m) (hlog : log m ≤ growth m
   let g := charge L 2 (column m)
   have hf := charge_nn hk T (Masking.rows_nn m)
   have hg' := charge_nn hl 2 (column_nn m)
-  have he (p) (h : p ∈ level m A) :
+  have he (p) (h : p ∈ S) :
       K ^ heavy T p * L ^ largeSymbols p * majorant p = price m ^ A * Masking.weight f g p := by
     simp only [majorant,Masking.weight,f,g,charge,prod_mul_distrib,prod_pow_eq_pow_sum,
-      heavy,largeSymbols,(mem_filter.mp h).2]
+      heavy,largeSymbols,(mem_filter.mp (hS h)).2]
     ring
   have hs : series (m^2) f u ^ m * series m g v ^ (m^2) ≤ exp 4 ^ A := by
     have h₁ := row_series hm (show 0 ≤ (A:ℝ)/m by positivity) hk ht
@@ -147,11 +148,11 @@ theorem moment (hm : 0 < m) (hg : 10^16 ≤ growth m) (hlog : log m ≤ growth m
       (pow_le_pow_left₀ hn h₂ (m^2)) (pow_nonneg hn _) (by positivity)).trans
     rw [← exp_nat_mul,← exp_nat_mul,← exp_add,← exp_nat_mul,exp_le_exp,Nat.cast_pow]
     exact le_of_eq (by field_simp; ring)
-  rw [sum_congr rfl he,← mul_sum]
+  rw [sum_congr rfl he,← mul_sum,mul_left_comm D]
   apply le_of_mul_le_mul_left _ hp
   rw [mul_left_comm]
   have hpr : 0 ≤ price m := by unfold price; positivity
-  apply (mul_le_mul_of_nonneg_left (Masking.series_bound hf hg' hu hv m A)
+  apply (mul_le_mul_of_nonneg_left (Masking.allocation_series hf hg' hu hv hS hd)
     (pow_nonneg hpr A)).trans
   have hfac : (A.factorial : ℝ) ≤ (A:ℝ)^A := by exact_mod_cast Nat.factorial_le_pow A
   apply (mul_le_mul_of_nonneg_left ((mul_le_mul_of_nonneg_left hs (Nat.cast_nonneg _)).trans
@@ -162,6 +163,12 @@ theorem moment (hm : 0 < m) (hg : 10^16 ≤ growth m) (hlog : log m ≤ growth m
   unfold price massBase u v
   field_simp
   rw [sq_sqrt (by positivity)]
+
+theorem moment (hm : 0 < m) (hg : 10^16 ≤ growth m) (hlog : log m ≤ growth m / 1000000)
+    (hk : 0 ≤ K) (ht : K^4 ≤ T) (hl : 0 ≤ L) (hL : 10^19 * L ≤ growth m) (ha : A < lower m) :
+    ∑ p ∈ level m A, K ^ heavy T p * L ^ largeSymbols p * majorant p ≤ massBase ^ A := by
+  simpa only [one_mul] using allocated_moment hm hg hlog hk ht hl hL ha
+    (Subset.refl _) (Masking.level_allocation m A)
 
 theorem moment_eventually (hk : 0 ≤ K) (ht : K^4 ≤ T) (hl : 0 ≤ L) :
     ∀ᶠ m : ℕ in atTop, ∀ A < lower m,
