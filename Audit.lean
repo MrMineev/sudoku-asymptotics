@@ -251,6 +251,8 @@ run_cmd do
       ``Sudoku.Compression.pair_coeff, ``Sudoku.Compression.coeff_bound,
       ``Sudoku.Compression.diagonal_bound, ``Sudoku.Compression.thin_diagonal,
       ``Sudoku.Compression.thin_permutation,
+      ``Sudoku.Compression.damped_test, ``Sudoku.Compression.skeleton_length,
+      ``Sudoku.Compression.thin_skeleton,
       ``Sudoku.balance_inversion, ``Sudoku.band_iff_fourier, ``Sudoku.permanent_ratio,
       ``Sudoku.permanent_ne_zero, ``Sudoku.column_flatness, ``Sudoku.row_flatness,
       ``Sudoku.exchange_column, ``Sudoku.exchange_row, ``Sudoku.normalized_minor] do
