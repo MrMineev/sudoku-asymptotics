@@ -458,7 +458,15 @@ $(2\sqrt{a+\sum_y f(y)^2})^a$ per symbol.
 [LetterTensor](Sudoku/LetterTensor.lean) iterates this bound through
 arbitrary families of symbols. [LetterReplicas](Sudoku/LetterReplicas.lean)
 applies it to two copies sharing row matrices, charging only the
-Hilbert–Schmidt norm of each matrix. The row norms still need bounds.
+Hilbert–Schmidt norm of each matrix.
+
+[FrequencyEnergy](Sudoku/FrequencyEnergy.lean) applies the two-copy
+bound to the marginal-centred Fourier output. It averages over output
+labels before taking absolute values, so cancellations in the row
+Gram matrices are preserved. [PinnedGram](Sudoku/PinnedGram.lean)
+then groups balanced input words by their restrictions to the mask.
+This leaves the row norms, summation over masks, and control across
+frequencies still to be proved.
 
 ## Build
 
