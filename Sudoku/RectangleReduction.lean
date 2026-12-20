@@ -55,8 +55,9 @@ theorem stack_estimate (hi : InteriorEstimate) :
     exact U_approx hf (r m) (e m k h) (by rw [hm,full,exp_add,mul_assoc])
       (hprob k h hf.1)
 
-theorem ratio_limit (hi : InteriorEstimate) (hd : DependenceEstimate) (k h : ℕ → ℕ)
-    (hf : ∀ᶠ m in atTop, Feasible m (k m) (h m)) :
+theorem ratio_of_Q (hi : InteriorEstimate) (k h : ℕ → ℕ)
+    (hf : ∀ᶠ m in atTop, Feasible m (k m) (h m))
+    (hd : Tendsto (fun m ↦ Q m (k m) (h m)) atTop (𝓝 1)) :
     Tendsto (fun m ↦ (count m (k m) (h m) : ℝ) / mainTerm m (k m) (h m)) atTop (𝓝 1) := by
   obtain ⟨r,hr,hb⟩ := band_estimate
   obtain ⟨u,hu,hs⟩ := stack_estimate hi
@@ -72,7 +73,7 @@ theorem ratio_limit (hi : InteriorEstimate) (hd : DependenceEstimate) (k h : ℕ
     exact le_mul_of_one_le_left (abs_nonneg _) (by exact_mod_cast hm)
   have he := (Real.continuous_exp.tendsto _).comp ((ht.add hv).add (hu k h))
   simp only [zero_add, exp_zero, Function.comp_def] at he
-  have hq := he.mul (hd k h hf)
+  have hq := he.mul hd
   rw [one_mul] at hq
   apply hq.congr'
   filter_upwards [hs,hb,hf] with m hm hb hf
@@ -80,6 +81,11 @@ theorem ratio_limit (hi : InteriorEstimate) (hd : DependenceEstimate) (k h : ℕ
   exact (ratio_exact hf (r m) (u m (k m) (h m)) (u m (h m) 0)
     (by rw [hb,full,exp_add,mul_assoc]) (hm _ _ hf)
     (by rw [← U_zero]; exact hm _ _ ⟨Nat.zero_lt_of_lt hf.1,hf.1.le,Or.inl rfl⟩)).symm
+
+theorem ratio_limit (hi : InteriorEstimate) (hd : DependenceEstimate) (k h : ℕ → ℕ)
+    (hf : ∀ᶠ m in atTop, Feasible m (k m) (h m)) :
+    Tendsto (fun m ↦ (count m (k m) (h m) : ℝ) / mainTerm m (k m) (h m)) atTop (𝓝 1) :=
+  ratio_of_Q hi k h hf (hd k h hf)
 
 theorem statement_of_estimates (hi : InteriorEstimate) (hd : DependenceEstimate) : Statement := by
   intro H hH

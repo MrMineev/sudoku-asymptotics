@@ -63,22 +63,36 @@ def OneSided (S : Finset (Finset (Cell m))) (f : Finset (Cell m) → ℝ)
     (w v : ℕ → ℝ) (c : ℝ) :=
   ∀ E ∈ S, |f E| ≤ c^(E.image Prod.fst).card * (leftProduct w E * rightProduct v E)
 
+def OnSupport (S : Finset (Finset (Cell m))) (f : Finset (Cell m) → ℝ)
+    (v : ℕ → ℝ) (D : ℝ) :=
+  ∀ E ∈ S, f E ≠ 0 → energy v (E.image Prod.fst).card ≤
+    (((E.image Prod.fst).card:ℝ)/m * D)^2
+
 theorem fixed_support (hc : 0 ≤ c) (hr : 0 ≤ R) (hd : 0 ≤ D)
-    (hw : Restricted w m R) (hv : Restricted v m D) (hf : OneSided S f w v c)
+    (hw : Restricted w m R) (hv : OnSupport S f v D) (hf : OneSided S f w v c)
     {A B : Finset (Fin m)} (hs : ∀ E ∈ S, active E = (A,B)) :
     ∑ E ∈ S, |f E| ≤ (c*R)^A.card * ((B.card:ℝ)/m)^A.card *
       ((A.card:ℝ)/m * D)^B.card := by
   have he (E) (h : E ∈ S) : E.image Prod.fst = A ∧ E.image Prod.snd = B :=
     Prod.mk.inj (hs E h)
-  have bound {v : ℕ → ℝ} {r : ℝ} (h : Restricted v m r) {p q : Endpoint m}
-      (hi : Function.Injective (fun e ↦ (p e,q e))) {U V : Finset (Fin m)}
+  by_cases hn : ∃ E ∈ S, f E ≠ 0
+  case neg =>
+    push Not at hn
+    rw [sum_eq_zero (fun E h ↦ by rw [hn E h,abs_zero])]
+    positivity
+  obtain ⟨E,hE,hne⟩ := hn
+  have ha := hv E hE hne
+  rw [(he E hE).1] at ha
+  have bound {v : ℕ → ℝ} {r : ℝ} {U V : Finset (Fin m)}
+      (h : energy v V.card ≤ ((V.card:ℝ)/m * r)^2) {p q : Endpoint m}
+      (hi : Function.Injective (fun e ↦ (p e,q e)))
       (hs : ∀ E ∈ S, E.image p = U ∧ E.image q = V) :
       ∑ E ∈ S, vertexProduct v p q E ^ 2 ≤ (((V.card:ℝ)/m * r)^U.card)^2 := by
     rw [← pow_mul,Nat.mul_comm,pow_mul]
     exact (sum_vertex_sq v hi hs).trans (pow_le_pow_left₀
-      (sum_nonneg fun _ _ ↦ by positivity) (h _ (by simpa using card_le_univ V)) _)
-  have hl := bound hw (fun _ _ h ↦ h) he
-  have ht := bound hv (fun _ _ h ↦ Prod.ext (congrArg Prod.snd h) (congrArg Prod.fst h))
+      (sum_nonneg fun _ _ ↦ by positivity) h _)
+  have hl := bound (hw B.card (by simpa using card_le_univ B)) (fun _ _ h ↦ h) he
+  have ht := bound ha (fun _ _ h ↦ Prod.ext (congrArg Prod.snd h) (congrArg Prod.fst h))
     (fun E h ↦ (he E h).symm)
   calc
     _ ≤ c^A.card * ∑ E ∈ S, leftProduct w E * rightProduct v E := by
@@ -112,7 +126,7 @@ theorem stack_cost (hm : 0 < m) (hd : 0 ≤ D) (a : ℕ) :
     _ = _ := by rw [← exp_nat_mul,← exp_nat_mul]; unfold x; congr 1; field_simp
 
 theorem fixed_bands (hm : 0 < m) (hc : 0 ≤ c) (hr : 0 ≤ R) (hd : 0 ≤ D)
-    (hw : Restricted w m R) (hv : Restricted v m D) (hf : OneSided S f w v c)
+    (hw : Restricted w m R) (hv : OnSupport S f v D) (hf : OneSided S f w v c)
     (a : ℕ) (hs : ∀ E ∈ S, (E.image Prod.fst).card = a) :
     ∑ E ∈ S, |f E| ≤ (c*R*exp (exp 1 * D))^a := by
   let U := (univ : Finset (Fin m))
@@ -136,10 +150,11 @@ theorem fixed_bands (hm : 0 < m) (hc : 0 ≤ c) (hr : 0 ≤ R) (hd : 0 ≤ D)
     have hg : OneSided (S.filter fun E ↦ active E = (A,B)) f w v c :=
       fun E h ↦ hf E (mem_filter.mp h).1
     simpa only [(mem_powersetCard.mp h).2] using
-      fixed_support hc hr hd hw hv hg (A := A) (B := B) (fun E h ↦ (mem_filter.mp h).2)
+      fixed_support hc hr hd hw (fun E h ↦ hv E (mem_filter.mp h).1) hg
+        (A := A) (B := B) (fun E h ↦ (mem_filter.mp h).2)
 
 theorem asymmetric_sum (hm : 0 < m) (hc : 0 ≤ c) (hr : 0 ≤ R) (hd : 0 ≤ D)
-    (hw : Restricted w m R) (hv : Restricted v m D) (hf : OneSided S f w v c)
+    (hw : Restricted w m R) (hv : OnSupport S f v D) (hf : OneSided S f w v c)
     (hs : ∀ E ∈ S, E.Nonempty) (hx : c*R*exp (exp 1 * D) ≤ 1/2) :
     ∑ E ∈ S, |f E| ≤ 2 * (c*R*exp (exp 1 * D)) := by
   let x := c*R*exp (exp 1 * D)
@@ -153,7 +168,8 @@ theorem asymmetric_sum (hm : 0 < m) (hc : 0 ≤ c) (hr : 0 ≤ R) (hd : 0 ≤ D)
     _ ≤ ∑ a ∈ Ico 1 (m+1), x^a := by
       apply sum_le_sum
       intro a _
-      exact fixed_bands hm hc hr hd hw hv (fun E h ↦ hf E (mem_filter.mp h).1)
+      exact fixed_bands hm hc hr hd hw (fun E h ↦ hv E (mem_filter.mp h).1)
+        (fun E h ↦ hf E (mem_filter.mp h).1)
         a (fun E h ↦ (mem_filter.mp h).2)
     _ ≤ 2 * x := by
       rw [sum_Ico_eq_sum_range,Nat.add_sub_cancel]
