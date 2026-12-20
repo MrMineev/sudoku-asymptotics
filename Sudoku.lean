@@ -70,6 +70,6 @@ public import Sudoku.RectangleFar
 public import Sudoku.CompressedTail
 public import Sudoku.RectangleCentral
 public import Sudoku.RectangleBalance
-public import Sudoku.RectangleLow
+public import Sudoku.RectangleSingle
 public import Sudoku.Fourier
 public import Sudoku.Submatrices

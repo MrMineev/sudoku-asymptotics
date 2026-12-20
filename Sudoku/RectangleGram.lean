@@ -66,13 +66,12 @@ theorem gram_bound (hm : 0 < m) (p : Marks m k) :
   rw [gram_product,total,← prod_pow_eq_pow_sum]
   exact prod_le_prod₀ (fun _ _ ↦ by positivity) fun _ _ ↦ gram_row hm _
 
-theorem uniform_response (hm : 0 < m) (F : Tests m k) (p : Marks m k)
+theorem response_l1 (F : Tests m k) (p : Marks m k)
     (g : Labels m k → ℂ) (he : ∀ x, F p x = ∑ y, g y * response p x y)
     {A : ℝ} (hb : ∀ y, ‖g y‖ ≤ A) :
-    massSq F p ≤ A^2 * flatCost m ^ total p := by
+    massSq F p ≤ A^2 * ∏ i, ∑ x, ∑ y, |rowGram (p i) x y| := by
   apply le_trans (Real.le_norm_self _)
-  rw [← Complex.norm_real,response_energy F p g he]
-  apply le_trans _ (mul_le_mul_of_nonneg_left (gram_bound hm p) (sq_nonneg A))
+  rw [← Complex.norm_real,response_energy F p g he,← gram_product]
   simp only [mul_sum]
   apply (norm_sum_le _ _).trans
   apply sum_le_sum
@@ -83,6 +82,14 @@ theorem uniform_response (hm : 0 < m) (F : Tests m k) (p : Marks m k)
   simp only [norm_mul,Complex.norm_conj,Complex.norm_real,norm_prod,Real.norm_eq_abs,sq]
   exact mul_le_mul_of_nonneg_right (mul_le_mul (hb u) (hb v) (norm_nonneg _)
     ((norm_nonneg _).trans (hb u))) (prod_nonneg fun _ _ ↦ abs_nonneg _)
+
+theorem uniform_response (hm : 0 < m) (F : Tests m k) (p : Marks m k)
+    (g : Labels m k → ℂ) (he : ∀ x, F p x = ∑ y, g y * response p x y)
+    {A : ℝ} (hb : ∀ y, ‖g y‖ ≤ A) :
+    massSq F p ≤ A^2 * flatCost m ^ total p := by
+  apply (response_l1 F p g he hb).trans
+  rw [← gram_product]
+  exact mul_le_mul_of_nonneg_left (gram_bound hm p) (sq_nonneg A)
 
 theorem marks_mass (hm : 0 < m) (hk : k ≤ m) :
     ∑ p : Marks m k, ((m:ℝ)^3)⁻¹ ^ total p ≤ exp 1 := by

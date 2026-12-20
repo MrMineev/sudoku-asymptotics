@@ -53,8 +53,16 @@ of the sparse discs. On the outer mesh, zero centres and a
 [lower cutoff on each available permanent](Sudoku/RectangleFloor.lean)
 allow marked factors to vanish without any division. The
 [row Gram bound](Sudoku/RectangleGram.lean) controls the cost of summing
-these marks. The sparse-disc vector bounds, higher total degrees and
-high rows remain open.
+these marks.
+
+For one recorded word, [`Stack.leaf_low`](Sudoku/RectangleSingle.lean)
+proves a uniform $O(m^{-2})$ bound on the squared norm through the same
+degree cutoff. A [single insertion](Sudoku/RectangleSpike.lean) is a
+one-cell response minus a centre common to all symbols. Averaging the
+[unfinished box orders](Sudoku/RectangleColours.lean) absorbs the cost
+of forbidden letters. Applying [letter cancellation](Sudoku/RectangleLeafGram.lean)
+on both sides of the row Gram matrix supplies an extra inverse power of $m$.
+The multiword sparse-disc bound, higher total degrees and high rows remain open.
 
 ## Square formula
 
