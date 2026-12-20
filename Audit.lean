@@ -316,6 +316,9 @@ run_cmd do
       ``Sudoku.Rect.comparison_mass, ``Sudoku.Rect.comparison_bounds,
       ``Sudoku.Rect.energy_sum, ``Sudoku.Rect.damping, ``Sudoku.Rect.envelope_bound,
       ``Sudoku.Rect.far_bound,
+      ``Sudoku.Mesh.compressed_product, ``Sudoku.Mesh.compressed_cover,
+      ``Sudoku.Mesh.compressed_close, ``Sudoku.Mesh.compressed_step,
+      ``Sudoku.Mesh.compressed_total, ``Sudoku.Mesh.compressed_tail,
       ``Sudoku.balance_inversion, ``Sudoku.band_iff_fourier, ``Sudoku.permanent_ratio,
       ``Sudoku.permanent_ne_zero, ``Sudoku.column_flatness, ``Sudoku.row_flatness,
       ``Sudoku.exchange_column, ``Sudoku.exchange_row, ``Sudoku.normalized_minor] do
