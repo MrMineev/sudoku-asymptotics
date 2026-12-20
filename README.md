@@ -348,7 +348,22 @@ Here $R,c$ must be uniform in $m$. For fixed active sets, Cauchy–Schwarz
 separates the two sides. Restricting neighbours to $b$ stacks costs at most
 $(b/m)^2 R^2$ per band in the squared sum. Summing over supports uses
 $\binom ma(b/m)^a\le e^b$ and its transpose, giving $C=ecR$.
-Constructing weights with both properties remains open.
+
+[DiagramBound](Sudoku/DiagramBound.lean) reduces both requirements to a
+single skeleton. Factor the centred edge density as
+$\mathbb E_j L(x,j)R(y,j)$ with uniform independent labels on the edges.
+For a nonempty set $S$ of $d$ boxes write
+$T_L(z)=\mathbb E_s\prod_{i\in S}L(s_i,z_i)$ for a uniform skeleton $s$,
+and similarly for $R$. `Network.statement_of_local_bounds` requires the
+energy bound above and, for both tensors, an $L^2$ norm at most $w_d$
+and a one-coordinate operator norm at most $(c/m)^2 w_d$.
+
+[Stars](Sudoku/Stars.lean) contracts one edge per active band, using the
+operator bound each time. Each remaining edge label appears at most twice,
+so [Network](Sudoku/Network.lean) bounds the residual average by the
+product of the norms. Taking the geometric mean with the estimate in the
+opposite orientation gives the desired diagram bound. The construction
+and estimates of the single-skeleton factors remain open.
 
 ## Build
 
