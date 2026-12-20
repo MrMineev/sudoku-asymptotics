@@ -288,6 +288,10 @@ run_cmd do
       ``Sudoku.Network.Masking.statement_of_disc,
       ``Sudoku.Network.near_freeze, ``Sudoku.Network.deviation_freeze,
       ``Sudoku.Network.NearDisc.free_squares, ``Sudoku.Network.NearDisc.letters,
+      ``Sudoku.Network.PairMinor.off_diagonal, ``Sudoku.Network.Disc.good_freeze,
+      ``Sudoku.Network.Disc.Good.one_copy, ``Sudoku.Network.Disc.Good.discount,
+      ``Sudoku.Network.Disc.Good.energy, ``Sudoku.Network.Disc.moment_eventually,
+      ``Sudoku.Network.Disc.exceptional_eventually,
       ``Sudoku.balance_inversion, ``Sudoku.band_iff_fourier, ``Sudoku.permanent_ratio,
       ``Sudoku.permanent_ne_zero, ``Sudoku.column_flatness, ``Sudoku.row_flatness,
       ``Sudoku.exchange_column, ``Sudoku.exchange_row, ``Sudoku.normalized_minor] do
