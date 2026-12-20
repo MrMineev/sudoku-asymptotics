@@ -145,40 +145,57 @@ theorem Mild.local_change {A B : Square ℂ n} (ha : Mild A w 3 3)
     exact (add_le_add (mul_le_mul_of_nonneg_left hp (norm_nonneg _)) ht).trans_eq
       (by unfold f; ring)
 
-theorem mean_minor_error {A : Square ℂ (n + 1)} (ha : Mild A w L 0)
+theorem residual_minor_error {A : Square ℂ (n + 1)} (ha : Mild A w L D)
     (hn : ((n + 1 : ℕ) : ℝ) = 128 * w) (i j : Fin (n + 1)) :
     ((n + 1 : ℕ) : ℝ) *
       ‖((n + 1 : ℕ) : ℂ) * (minor A i j).permanent - A.permanent‖ ≤
-      196608 * L * ‖A.permanent‖ := by
+      (196608 * L + 196736 * D) * ‖A.permanent‖ := by
   have hp : 0 < ((n + 1 : ℕ) : ℝ) := by positivity
   have hw : 0 < w := by linarith
   have hL := (norm_nonneg _).trans (ha.residual.near i j)
   let p (r) := (minor A r j).permanent
-  have hs (r) : w ^ 2 * ‖p i - p r‖ ≤ 6 * L * ‖A.permanent‖ := by
+  have hd := (norm_nonneg _).trans (ha.residual.cols j)
+  have hs (r) : w ^ 2 * ‖p i - p r‖ ≤ 6 * (D + L) * ‖A.permanent‖ := by
     rw [← sub_sub_sub_cancel_right (p i) (p r) (p 0)]
     apply (mul_le_mul_of_nonneg_left (norm_sub_le _ _) (sq_nonneg _)).trans
     rw [mul_add, ← ha.budget.attain hw hn]
     unfold p
-    linarith [ha.sibling_bound hw j i, ha.sibling_bound hw j r]
-  have hc := norm_le_zero_iff.mp (ha.residual.cols j)
-  rw [sum_sub_distrib, sum_const, card_univ, Fintype.card_fin, nsmul_eq_mul,
-    mul_one, sub_eq_zero] at hc
+    linarith only [sibling ha hw hd (exchange hw n) j i, sibling ha hw hd (exchange hw n) j r]
+  have hc := ha.residual.cols j
+  rw [sum_sub_distrib, sum_const, card_univ, Fintype.card_fin, nsmul_eq_mul,mul_one,
+    norm_sub_rev] at hc
   have he : ((n + 1 : ℕ) : ℂ) * p i - A.permanent =
+      (((n + 1 : ℕ) : ℂ) - ∑ r, A r j) * p i +
       ∑ r, A r j * (p i - p r) := by
-    simp only [mul_sub, sum_sub_distrib, ← sum_mul, hc]
-    rw [expand_column A j]
+    simp only [mul_sub, sum_sub_distrib, ← sum_mul]
+    rw [expand_column A j, sub_mul]
+    unfold p
+    ring
   have hb : ∑ r, ‖A r j‖ ≤ 2 * ((n + 1 : ℕ) : ℝ) := by
     have ht := sum_le_sum (s := univ) fun r _ ↦ norm_le_norm_sub_add (A r j) 1
     rw [sum_add_distrib, sum_const, card_univ, Fintype.card_fin, nsmul_eq_mul,
       norm_one, mul_one] at ht
     linarith [ha.budget.cols j]
   have ht := weighted_sum (f := fun r ↦ A r j) (g := fun r ↦ p i - p r) (sq_nonneg _) hs
-  rw [← he] at ht
   have hu := ht.trans (mul_le_mul_of_nonneg_right hb (by positivity))
+  have hv : w * ‖p i‖ ≤ ‖A.permanent‖ := by
+    rw [← ha.budget.attain hw hn]
+    exact (mul_le_mul_of_nonneg_left (norm_le_envelope _ _) hw.le).trans (envelope_minor _ _ _ _)
   apply le_of_mul_le_mul_left _ hp
   change _ * (_ * ‖_ * p i - _‖) ≤ _
+  rw [he]
+  apply (mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left (norm_add_le _ _) hp.le) hp.le).trans
+  rw [norm_mul]
+  have hx := mul_le_mul hc hv (by positivity) hd
   rw [hn] at hu ⊢
-  linarith only [hu]
+  linarith only [hu,mul_le_mul_of_nonneg_left hx hw.le]
+
+theorem mean_minor_error {A : Square ℂ (n + 1)} (ha : Mild A w L 0)
+    (hn : ((n + 1 : ℕ) : ℝ) = 128 * w) (i j : Fin (n + 1)) :
+    ((n + 1 : ℕ) : ℝ) *
+      ‖((n + 1 : ℕ) : ℂ) * (minor A i j).permanent - A.permanent‖ ≤
+      196608 * L * ‖A.permanent‖ := by
+  simpa using residual_minor_error ha hn i j
 
 end
 end Sudoku
