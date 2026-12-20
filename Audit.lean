@@ -374,6 +374,12 @@ run_cmd do
       ``Sudoku.Rect.Circuit.ev_exponential, ``Sudoku.Rect.Circuit.ev_moments,
       ``Sudoku.Rect.Circuit.ev_jet, ``Sudoku.Rect.Circuit.ev_cumulant,
       ``Sudoku.Rect.Circuit.residual_represents, ``Sudoku.Rect.Circuit.compressed_of_residual,
+      ``Sudoku.Rect.Circuit.dag_eq, ``Sudoku.Rect.Circuit.degree_check,
+      ``Sudoku.Rect.Circuit.first_degree, ``Sudoku.Rect.Circuit.joint_degree,
+      ``Sudoku.Rect.Circuit.residual_degree, ``Sudoku.Rect.compressed_estimate,
+      ``Sudoku.Rect.six_estimate, ``Sudoku.Rect.central_estimate,
+      ``Sudoku.Rect.interior_estimate, ``Sudoku.Rect.uniform_stack,
+      ``Sudoku.Rect.statement_of_dependence,
       ``Sudoku.balance_inversion, ``Sudoku.band_iff_fourier, ``Sudoku.permanent_ratio,
       ``Sudoku.permanent_ne_zero, ``Sudoku.column_flatness, ``Sudoku.row_flatness,
       ``Sudoku.exchange_column, ``Sudoku.exchange_row, ``Sudoku.normalized_minor] do
