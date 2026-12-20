@@ -66,5 +66,6 @@ public import Sudoku.RectanglePermanent
 public import Sudoku.RectangleComparison
 public import Sudoku.RectangleNormalization
 public import Sudoku.RectanglePoisson
+public import Sudoku.RectangleFar
 public import Sudoku.Fourier
 public import Sudoku.Submatrices
