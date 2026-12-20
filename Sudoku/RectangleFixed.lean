@@ -109,14 +109,17 @@ theorem fixed_rescale (hk : k ≤ m) (H : Finset (Fin m)) (u : Assign m)
   rw [h,size_smul]
   simp [t,norm_prod,ha,hb]
 
-theorem pin_size (hd : slot (slotMap hk) d = none) (b : Fin k → Bool)
+theorem weighted_pin_size (hd : slot (slotMap hk) d = none) (b : Fin k → Bool)
     (f : Placement m h) (y : Labels m k) {z : Array m k} (hz : ∀ e, ‖z e‖ = 1)
     (c : Centres m) (P : Finset (Marks m k)) (B : ℝ)
-    (hb : ∀ u, size P (fixedVector hk (fixedRows hk d b) u (unfoldRows (slotMap hk) z) c) ≤ B) :
+    (hb : ∀ w : Symbol m → Fin m → ℂ, (∀ s, ∑ j, ‖w s j‖ = 1) →
+      (∀ s j, permits f s j → ‖w s j‖ ≤ (m:ℝ)⁻¹) →
+      ∑ j, (∏ s, ‖w s (j s)‖) * size P (fixedVector hk (fixedRows hk d b)
+        (fill hk y j) (unfoldRows (slotMap hk) z) c) ≤ B) :
     size P (atPhase f (pinWeight b y) z (pulled hk c)) ≤
       (Fintype.card (Draw f k) : ℝ) * (Fintype.card (X m):ℝ) ^ (pinned b).card /
         ((m-1).factorial:ℝ)^(m^2) * B := by
-  choose w hw he using fun s ↦ dummy_average f s _ hd (z := z) (fun j ↦ hz (none,j))
+  choose w hw hu he using fun s ↦ dummy_weights f s _ hd (z := z) (fun j ↦ hz (none,j))
   let V := fun j ↦ fixedVector hk (fixedRows hk d b) (fill hk y j) (unfoldRows (slotMap hk) z) c
   let W := fun j : Symbol m → Fin m ↦ ∏ s, w s (j s)
   let a := (Fintype.card (Draw f k) : ℂ) * (Fintype.card (X m):ℂ) ^ (pinned b).card /
@@ -139,16 +142,26 @@ theorem pin_size (hd : slot (slotMap hk) d = none) (b : Fin k → Bool)
       fixed_eq hd b y j z c p u s
     simp only [ht,a]
     ring
-  have hs : ∑ j, ‖W j‖ = 1 := by
-    simp only [W,norm_prod,← Fintype.prod_sum (fun s j ↦ ‖w s j‖),hw,prod_const_one]
   rw [hf,size_smul,norm_div,norm_pow,Complex.norm_natCast,
     show ‖a‖ = (Fintype.card (Draw f k) : ℝ) * (Fintype.card (X m):ℝ) ^ (pinned b).card by
       simp [a,monomial,norm_prod,hz]]
   apply mul_le_mul_of_nonneg_left _ (by positivity)
   apply (size_sum _ _ _).trans
-  apply (sum_le_sum fun j _ ↦ (size_smul P (W j) (V j)).le.trans
-    (mul_le_mul_of_nonneg_left (hb (fill hk y j)) (norm_nonneg _))).trans_eq
-  rw [← sum_mul,hs,one_mul]
+  simpa only [size_smul,W,V,norm_prod] using hb w hw hu
+
+theorem pin_size (hd : slot (slotMap hk) d = none) (b : Fin k → Bool)
+    (f : Placement m h) (y : Labels m k) {z : Array m k} (hz : ∀ e, ‖z e‖ = 1)
+    (c : Centres m) (P : Finset (Marks m k)) (B : ℝ)
+    (hb : ∀ u, size P (fixedVector hk (fixedRows hk d b) u (unfoldRows (slotMap hk) z) c) ≤ B) :
+    size P (atPhase f (pinWeight b y) z (pulled hk c)) ≤
+      (Fintype.card (Draw f k) : ℝ) * (Fintype.card (X m):ℝ) ^ (pinned b).card /
+        ((m-1).factorial:ℝ)^(m^2) * B := by
+  apply weighted_pin_size hd b f y hz c P B
+  intro w hw _
+  apply (sum_le_sum fun j _ ↦ mul_le_mul_of_nonneg_left (hb (fill hk y j))
+    (prod_nonneg fun s _ ↦ norm_nonneg (w s (j s)))).trans_eq
+  rw [← sum_mul,← Fintype.prod_sum (fun s j ↦ ‖w s j‖)]
+  simp [hw]
 
 end
 end

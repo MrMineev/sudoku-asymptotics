@@ -15,9 +15,12 @@ noncomputable section
 variable {m k : ℕ} {hk : k ≤ m} {H : Finset (Fin m)} {z : Cell m → ℂ}
   {c : Centres m} {r q : Fin m → ℝ} {E T R V η : ℝ} {P : Finset (Marks m k)}
 
-theorem fixed_energy (hm : 0 < m) (s : Estimate z c r H E) (u : Assign m)
+theorem discounted_energy (hm : 0 < m) (s : Estimate z c r H E) (u : Assign m)
     {p : Marks m k} (hp : pad hk p ∈ allowed H) (hq : ∀ i, 0 ≤ q i) (ht : 0 ≤ T)
-    (hw : ∏ i, rowWeight m (pad hk p i).card ≤
+    (D : Symbol m → ℝ)
+    (hd₀ : ∀ a, 1 ≤ D a ∨ (Network.active (pad hk p) a = ∅ ∧
+      ‖(force H (u a) (permMatrix z)).permanent‖ ≤ D a * E))
+    (hw : (∏ a, D a)^2 * ∏ i, rowWeight m (pad hk p i).card ≤
       T * ∏ i, (Masking.rebate * q i) ^ (pad hk p i).card) :
     massSq (fixedVector hk H u z c) p ≤
       (E^(m^2))^2 * T * ∏ a, Pinning.bill z (unpaid H r) q H.card
@@ -36,15 +39,22 @@ theorem fixed_energy (hm : 0 < m) (s : Estimate z c r H E) (u : Assign m)
     exact notMem_empty _ he
   have hg (x : Network.Labels m) :
       ‖∏ a, fixedFactor hk H u z c p (front hk x) a‖ ≤
-      (∏ a, A a) * factors (pad hk p) f (Letters.restrict d (pad hk p) x) := by
+      ((∏ a, D a) * ∏ a, A a) * factors (pad hk p) f (Letters.restrict d (pad hk p) x) := by
     rw [norm_prod]
-    apply (prod_le_prod₀ (fun _ _ ↦ norm_nonneg _) fun a _ ↦ forced_price hm s.phase
-      s.centre (hd a) s.minors s.pos s.error s.nonneg (u a) (request hk (front hk x) a)).trans
-    rw [prod_mul_distrib]
-    apply le_of_eq
-    congr 1
-    apply prod_congr rfl
+    rw [factors,← prod_mul_distrib,← prod_mul_distrib]
+    apply prod_le_prod₀ (fun _ _ ↦ norm_nonneg _)
     intro a _
+    rcases hd₀ a with h|⟨h,he⟩
+    case inr =>
+      have hm' : markedMatrix z c ∅ (request hk (front hk x) a) = permMatrix z := by
+        ext; simp [markedMatrix,permMatrix]
+      simpa [fixedFactor,A,I,h,hm',Pinning.price,soloProduct,solos] using he
+    rw [mul_assoc]
+    apply (le_mul_of_one_le_left (norm_nonneg _) h).trans
+    apply mul_le_mul_of_nonneg_left _ (zero_le_one.trans h)
+    apply (forced_price hm s.phase s.centre (hd a) s.minors s.pos s.error s.nonneg
+      (u a) (request hk (front hk x) a)).trans_eq
+    congr 1
     apply solo_local
     intro i hi
     obtain ⟨j,rfl⟩ := active_range hk p a hi
@@ -54,7 +64,9 @@ theorem fixed_energy (hm : 0 < m) (s : Estimate z c r H E) (u : Assign m)
   apply (padded_contraction hk d _ p (fun x ↦ ∏ a, fixedFactor hk H u z c p x a)
     (fun _ ↦ rfl) f (fun _ _ ↦ prize_nn _ _ _ _) B
     (fun a ↦ prize_mass hm z (I a).card H (u a)) _ hg).trans
-  have hw' : (m * exp 1)^total p * ∏ i, rowWeight m (pad hk p i).card ≤
+  rw [mul_pow,mul_comm ((∏ a, D a)^2),mul_assoc,mul_left_comm ((∏ a, D a)^2),
+    mul_left_comm ((∏ a, D a)^2)]
+  have hw' : (m * exp 1)^total p * ((∏ a, D a)^2 * ∏ i, rowWeight m (pad hk p i).card) ≤
       T * ∏ a, ∏ i ∈ I a, G i := by
     apply (mul_le_mul_of_nonneg_left hw (by positivity : 0 ≤ (m * exp 1)^total p)).trans_eq
     rw [← pad_total hk,show I = Network.active (pad hk p) by rfl,by_symbol,markCount,
@@ -75,6 +87,15 @@ theorem fixed_energy (hm : 0 < m) (s : Estimate z c r H E) (u : Assign m)
     (show _ = (E^(m^2))^2 * T * ∏ a, Pinning.bill z r q H.card
       (Network.active (pad hk p) a) by unfold Pinning.bill I; ring))
   exact le_of_eq (by unfold A B G I; ring)
+
+theorem fixed_energy (hm : 0 < m) (s : Estimate z c r H E) (u : Assign m)
+    {p : Marks m k} (hp : pad hk p ∈ allowed H) (hq : ∀ i, 0 ≤ q i) (ht : 0 ≤ T)
+    (hw : ∏ i, rowWeight m (pad hk p i).card ≤
+      T * ∏ i, (Masking.rebate * q i) ^ (pad hk p i).card) :
+    massSq (fixedVector hk H u z c) p ≤
+      (E^(m^2))^2 * T * ∏ a, Pinning.bill z (unpaid H r) q H.card
+        (Network.active (pad hk p) a) :=
+  discounted_energy hm s u hp hq ht (fun _ ↦ 1) (fun _ ↦ .inl le_rfl) (by simpa using hw)
 
 theorem fixed_sum (hm : 0 < m) (s : Estimate z c r H E) (u : Assign m)
     (hp : ∀ p ∈ P, pad hk p ∈ allowed H)

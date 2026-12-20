@@ -80,9 +80,10 @@ theorem fixSlot_perm (A : Square ℂ (n+1)) (d j : Fin (n+1)) :
   · intro r _ hr; simp [fixSlot,hr]
   · simp
 
-theorem dummy_average (f : Placement m h) (s : Symbol m) (e : Fin k ↪ Fin m)
+theorem dummy_weights (f : Placement m h) (s : Symbol m) (e : Fin k ↪ Fin m)
     {d : Fin m} (hd : slot e d = none) {z : Array m k} (hz : ∀ j, ‖z (none,j)‖ = 1) :
-    ∃ w : Fin m → ℂ, (∑ j, ‖w j‖) = 1 ∧ ∀ L : Fin k → Fin m → ℂ,
+    ∃ w : Fin m → ℂ, (∑ j, ‖w j‖) = 1 ∧ (∀ j, permits f s j → ‖w j‖ ≤ (m:ℝ)⁻¹) ∧
+      ∀ L : Fin k → Fin m → ℂ,
       factor f s (modify z L) =
         ∑ j, w j * ((fixSlot (permMatrix (unfoldRows e (modify z L))) d j).permanent /
           (m-1).factorial) := by
@@ -91,7 +92,10 @@ theorem dummy_average (f : Placement m h) (s : Symbol m) (e : Fin k ↪ Fin m)
   | succ n =>
     by_cases hs : s ∈ Set.range f
     · obtain ⟨p,rfl⟩ := hs
-      refine ⟨fun j ↦ if j = p.2 then (z (none,j))⁻¹ else 0,by simp [apply_ite norm,hz],?_⟩
+      refine ⟨fun j ↦ if j = p.2 then (z (none,j))⁻¹ else 0,by simp [apply_ite norm,hz],?_,?_⟩
+      · intro j hj
+        simp only [ite_eq_right (hj p rfl),norm_zero]
+        positivity
       intro L
       rw [factor_blocked f p e hd,sum_eq_single p.2]
       · simp only [ite_true,Nat.succ_sub_one]
@@ -101,13 +105,22 @@ theorem dummy_average (f : Placement m h) (s : Symbol m) (e : Fin k ↪ Fin m)
             (norm_ne_zero_iff.mp (by simp [hz])),one_mul]
       · intro j _ hj; simp [hj]
       · simp
-    refine ⟨fun _ ↦ (↑(n+1 : ℕ) : ℂ)⁻¹,?_,?_⟩
+    refine ⟨fun _ ↦ (↑(n+1 : ℕ) : ℂ)⁻¹,?_,by simp only [norm_inv,Complex.norm_natCast,le_refl,implies_true],?_⟩
     · rw [sum_const,card_univ,Fintype.card_fin,nsmul_eq_mul,norm_inv,Complex.norm_natCast,
         mul_inv_cancel₀ (by positivity)]
     intro L
     rw [factor_free hs e,expand_column _ d,← mul_sum,← sum_div]
     simp only [fixSlot_perm,Nat.succ_sub_one,Nat.factorial_succ,Nat.cast_mul]
     field_simp
+
+theorem dummy_average (f : Placement m h) (s : Symbol m) (e : Fin k ↪ Fin m)
+    {d : Fin m} (hd : slot e d = none) {z : Array m k} (hz : ∀ j, ‖z (none,j)‖ = 1) :
+    ∃ w : Fin m → ℂ, (∑ j, ‖w j‖) = 1 ∧ ∀ L : Fin k → Fin m → ℂ,
+      factor f s (modify z L) =
+        ∑ j, w j * ((fixSlot (permMatrix (unfoldRows e (modify z L))) d j).permanent /
+          (m-1).factorial) := by
+  obtain ⟨w,hw,_,he⟩ := dummy_weights f s e hd hz
+  exact ⟨w,hw,he⟩
 
 end
 end
