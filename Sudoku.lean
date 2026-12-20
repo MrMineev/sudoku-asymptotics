@@ -62,5 +62,7 @@ public import Sudoku.DiscSeries
 public import Sudoku.DiscSummation
 public import Sudoku.Asymptotic
 public import Sudoku.RectangleReduction
+public import Sudoku.RectanglePermanent
+public import Sudoku.RectangleComparison
 public import Sudoku.Fourier
 public import Sudoku.Submatrices

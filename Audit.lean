@@ -306,6 +306,9 @@ run_cmd do
       ``Sudoku.Rect.sum_stackDensity, ``Sudoku.Rect.U_last, ``Sudoku.Rect.U_prob,
       ``Sudoku.Rect.stack_estimate, ``Sudoku.Rect.ratio_exact,
       ``Sudoku.Rect.statement_of_estimates,
+      ``Sudoku.Rect.inversion, ``Sudoku.Rect.generating_permanents,
+      ``Sudoku.Rect.profile_margins, ``Sudoku.Rect.integrand_invariant,
+      ``Sudoku.Rect.mode_margins, ``Sudoku.Rect.stack_comparison,
       ``Sudoku.balance_inversion, ``Sudoku.band_iff_fourier, ``Sudoku.permanent_ratio,
       ``Sudoku.permanent_ne_zero, ``Sudoku.column_flatness, ``Sudoku.row_flatness,
       ``Sudoku.exchange_column, ``Sudoku.exchange_row, ``Sudoku.normalized_minor] do
