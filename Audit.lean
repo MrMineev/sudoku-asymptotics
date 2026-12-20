@@ -420,6 +420,11 @@ run_cmd do
       ``Sudoku.Rect.Stack.mark_gauge, ``Sudoku.Rect.Stack.single_response,
       ``Sudoku.Rect.Stack.impulse_error, ``Sudoku.Rect.Stack.disc_single,
       ``Sudoku.Rect.Stack.leaf_low,
+      ``Sudoku.Rect.Stack.pair_ratio, ``Sudoku.Rect.Stack.ink_overlap,
+      ``Sudoku.Rect.Stack.ink_signed, ``Sudoku.Rect.Stack.disc_pair,
+      ``Sudoku.Rect.Stack.pad_sum, ``Sudoku.Rect.Stack.padded_contraction,
+      ``Sudoku.Rect.Stack.small_charge, ``Sudoku.Rect.Stack.charged_coefficient,
+      ``Sudoku.Rect.Stack.disc_energy_two,
       ``Sudoku.balance_inversion, ``Sudoku.band_iff_fourier, ``Sudoku.permanent_ratio,
       ``Sudoku.permanent_ne_zero, ``Sudoku.column_flatness, ``Sudoku.row_flatness,
       ``Sudoku.exchange_column, ``Sudoku.exchange_row, ``Sudoku.normalized_minor] do
