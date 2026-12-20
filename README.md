@@ -13,9 +13,19 @@ threshold works for **all** heights from zero to $m^2$. Page 2 of the
 formulas. `complete_bands` states the former; `count_ratio` and `mainTerm_eq`
 give the latter in terms of factorials and the [stack factor](Sudoku/RectangleFormula.lean).
 
-Page 3 of the paper gives a separate extension to an $\ell\times k$
-array of complete boxes, uniform in both dimensions. Its proof in
-Section 14 is not part of the Lean formalization.
+[`Sudoku.Whole.uniform_ratio`](Sudoku/WholeAsymptotic.lean) proves the
+page 3 formula for an $\ell\times k$ array of complete boxes, uniformly
+for $0\le\ell,k\le m$. The [count](Sudoku/WholeBoxes.lean) uses one
+bijection from symbols to positions per box. `exact_probabilities`
+gives the finite factorization using the true single-band probabilities;
+[`dependence`](Sudoku/WholeDependence.lean) bounds its relative error by
+$O(m^{-4})$. The explicit factorial approximation has relative error $o(1)$.
+
+The [line estimates](Sudoku/WholeLines.lean) specialize the partial-stack
+proof to zero unfinished rows. In the [graph expansion](Sudoku/WholeExpansion.lean)
+a vertex of degree one contributes zero. The Lean proof sums by the number
+of active bands, starting at two, instead of summing by both dimensions
+as in Section 14.
 
 ```lean
 import Sudoku.RectangleAsymptotic

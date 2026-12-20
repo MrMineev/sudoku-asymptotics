@@ -28,5 +28,6 @@ python3 chkK8.py 8       # square cumulant calculation
 
 The scripts check finite computations, not analytic remainders. The
 separate Lean development proves the square and uniform full-width
-rectangle ratio limits. The two-sided extension and the higher-order
-cycle correction are paper results, not part of those formal statements.
+rectangle ratio limits, and [the two-sided theorem](../Sudoku/WholeAsymptotic.lean)
+including the [dependence estimate](../Sudoku/WholeDependence.lean).
+The higher-order cycle correction remains a paper result.

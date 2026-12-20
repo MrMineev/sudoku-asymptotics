@@ -95,13 +95,13 @@ limiting ratio. In contrast, it suffices to estimate the dependence
 between bands and stacks to additive error $o(1)$ after normalization.
 
 \medskip
-\noindent\textit{Formal verification.} The square ratio limit and both
-full-width formulas on the next page have
+\noindent\textit{Formal verification.} The square ratio limit and all
+rectangle formulas on the next two pages have
 \href{https://github.com/MrMineev/sudoku-asymptotics}{Lean proofs}.
-The theorem \texttt{Sudoku.Rect.uniform\_ratio} gives one error bound for
-all heights at once. The formal proofs differ in some intermediate steps
-and do not cover the two-sided extension on page~\pageref{intro:boxes}
-or the separate higher-order correction to the square count.
+The theorem \texttt{Sudoku.Rect.uniform\_ratio} covers all heights at
+full width; \texttt{Sudoku.Whole.uniform\_ratio} covers both variable
+sides on page~\pageref{intro:boxes}. The separate higher-order correction
+to the square count is not formalized.
 \clearpage
 \subsection*{Full-width rectangles}\label{intro:rect}
 \pdfbookmark[2]{Full-width rectangles}{rect-summary}

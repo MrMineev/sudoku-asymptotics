@@ -71,5 +71,6 @@ public import Sudoku.CompressedTail
 public import Sudoku.RectangleCentral
 public import Sudoku.RectangleBalance
 public import Sudoku.RectangleAsymptotic
+public import Sudoku.WholeAsymptotic
 public import Sudoku.Fourier
 public import Sudoku.Submatrices
