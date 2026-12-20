@@ -414,6 +414,12 @@ run_cmd do
       ``Sudoku.Rect.Stack.dual_poisson_centres, ``Sudoku.Rect.Stack.outer_budget,
       ``Sudoku.Rect.Stack.expense_small, ``Sudoku.Rect.Stack.expense_power,
       ``Sudoku.Rect.Stack.low_outer, ``Sudoku.Rect.Stack.low_transfer,
+      ``Sudoku.Rect.Stack.penalty_orders, ``Sudoku.Rect.Stack.coefficient_bound,
+      ``Sudoku.Rect.Stack.SingleBound.leaf, ``Sudoku.Rect.Stack.response_l1,
+      ``Sudoku.Rect.Stack.gram_l1, ``Sudoku.Rect.Stack.SingleBound.sum,
+      ``Sudoku.Rect.Stack.mark_gauge, ``Sudoku.Rect.Stack.single_response,
+      ``Sudoku.Rect.Stack.impulse_error, ``Sudoku.Rect.Stack.disc_single,
+      ``Sudoku.Rect.Stack.leaf_low,
       ``Sudoku.balance_inversion, ``Sudoku.band_iff_fourier, ``Sudoku.permanent_ratio,
       ``Sudoku.permanent_ne_zero, ``Sudoku.column_flatness, ``Sudoku.row_flatness,
       ``Sudoku.exchange_column, ``Sudoku.exchange_row, ``Sudoku.normalized_minor] do
