@@ -21,7 +21,11 @@ degree bounds on the cleared numerator in the kernel, using
 [packed integer evaluation](Sudoku/RectangleEncoding.lean).
 [`Sudoku.Rect.statement_of_dependence`](Sudoku/RectangleBalance.lean)
 requires just `DependenceEstimate` for the joint row/column density.
-That estimate is an explicit hypothesis, not an axiom.
+[`Q_network`](Sudoku/RectangleCoupling.lean) expresses this density as
+an average of networks after independently permuting the columns in each
+unfinished box row. The [one-sided graph sum](Sudoku/RectangleGraphs.lean)
+allows degree-one stacks. `uniform_Q` proves an $O(m^{-2})$ dependence
+error assuming `StackEnergy`, the remaining single-stack moment bound.
 
 ## Square formula
 
