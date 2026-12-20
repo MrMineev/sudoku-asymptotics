@@ -407,6 +407,13 @@ run_cmd do
       ``Sudoku.Rect.Stack.dual_analytic, ``Sudoku.Rect.Stack.contraction,
       ``Sudoku.Rect.Stack.generating_same, ``Sudoku.Rect.Stack.ratio_permanent,
       ``Sudoku.Rect.Stack.normalized_eq, ``Sudoku.Rect.Stack.observable_bound,
+      ``Sudoku.Rect.outer_floor, ``Sudoku.Rect.view_tail_sum,
+      ``Sudoku.Rect.Stack.clipped_outer, ``Sudoku.Rect.Stack.marked_clipped,
+      ``Sudoku.Rect.Stack.response_energy, ``Sudoku.Rect.Stack.gram_bound,
+      ``Sudoku.Rect.Stack.uniform_response, ``Sudoku.Rect.Stack.small_phase,
+      ``Sudoku.Rect.Stack.dual_poisson_centres, ``Sudoku.Rect.Stack.outer_budget,
+      ``Sudoku.Rect.Stack.expense_small, ``Sudoku.Rect.Stack.expense_power,
+      ``Sudoku.Rect.Stack.low_outer, ``Sudoku.Rect.Stack.low_transfer,
       ``Sudoku.balance_inversion, ``Sudoku.band_iff_fourier, ``Sudoku.permanent_ratio,
       ``Sudoku.permanent_ne_zero, ``Sudoku.column_flatness, ``Sudoku.row_flatness,
       ``Sudoku.exchange_column, ``Sudoku.exchange_row, ``Sudoku.normalized_minor] do

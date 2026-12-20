@@ -110,7 +110,8 @@ theorem observable_bound (hm : 2 ≤ m) (hg : 10^16 ≤ growth m)
     (hp : ClosedDegrees P) (f : Placement m h) (b : Fin k → Bool) (u : Labels m k)
     (c : Array m k → Centre m k) (hc : 0 ≤ C)
     (hd : ∀ z, Disc (64*radius m) (cutoff m) z → size P (observable f b u z (c z)) ≤ C)
-    (hb : 0 ≤ B) (ho : size P (outerPart ζ (m^6) f (pinWeight b u) c) ≤ prob m k h * B) :
+    (hb : 0 ≤ B) {a : Array m k → Centre m k}
+    (ho : size P (outerPart ζ (m^6) f (pinWeight b u) a) ≤ prob m k h * B) :
     ∑ p ∈ P, rms (measured f (pinWeight b u) p)^2 ≤ (26*C+B)^2 := by
   apply contraction hm hg hh hk hz hu hp f _ c hc _ hb ho
   intro z hd'

@@ -73,47 +73,64 @@ theorem share_sum (hh : h < m) (f : Placement m h) (c : Fin m) :
 def viewTail (b : Draw f k) (ρ : ℝ) (K : ℕ) (z : Array m k) (s : Symbol m) :=
   {w | Mesh.Many ρ K w}.indicator (fun w ↦ ‖Sudoku.integrand w‖) (z ∘ view (b s))
 
-theorem outer_product (hh : h < m) (hk : k+1 < m) (hu : ∀ e, ‖z e‖ = 1)
+theorem outer_floor (hh : h < m) (hk : k+1 < m) (hu : ∀ e, ‖z e‖ = 1)
     (hK : 2*(K+1) < m) (hL : 4*K ≤ Mesh.cutoff m) (hr : 2*ρ ≤ Mesh.radius m)
-    (b : Draw f k) :
-    (region m k)ᶜ.indicator (fun w ↦ ‖integrand f w‖) z ≤ ∑ s, viewTail b ρ K z s := by
+    (b : Draw f k) {δ : ℝ} (hδ : 0 ≤ δ) (hδ' : δ ≤ 1) :
+    (region m k)ᶜ.indicator (fun w ↦ ∏ s, max ‖factor f s w‖ δ) z ≤
+      δ^((m-1)^2) + ∑ s, viewTail b ρ K z s := by
   have hn (s) : 0 ≤ viewTail b ρ K z s := Set.indicator_nonneg (fun _ _ ↦ norm_nonneg _) _
-  let D := ∑ s, viewTail b ρ K z s
-  have hd : 0 ≤ D := sum_nonneg fun s _ ↦ hn s
+  let D := δ^((m-1)^2) + ∑ s, viewTail b ρ K z s
+  have hd : 0 ≤ D := add_nonneg (by positivity) (sum_nonneg fun s _ ↦ hn s)
   by_cases hz : z ∈ region m k
   · rw [Set.indicator_of_notMem (by simpa using hz)]
     exact hd
   obtain ⟨c,hc⟩ := common_column hk hu hK hL hr b hz
-  have hl (s) : ‖factor f s z‖ ≤ 1 := by
+  have hl (s) : max ‖factor f s z‖ δ ≤ 1 := by
+    refine max_le ?_ hδ'
     rw [← view_modulus (b s)]
     exact Mesh.modulus_le fun _ ↦ hu _
   let S := univ.filter fun s ↦ permits f s c
-  have ht (s) (hs : s ∈ S) : ‖factor f s z‖ ^ (m^2*(m-1)) ≤ D ^ share f s := by
-    have hv : ‖factor f s z‖ ^ (size f s ^ 2) ≤ D := by
+  have ht (s) (hs : s ∈ S) : max ‖factor f s z‖ δ ^ (m^2*(m-1)) ≤ D ^ share f s := by
+    have hv : max ‖factor f s z‖ δ ^ (size f s ^ 2) ≤ D := by
+      rcases max_choice ‖factor f s z‖ δ with he|he
+      swap
+      · rw [he]
+        apply le_add_of_le_of_nonneg _ (sum_nonneg fun s _ ↦ hn s)
+        apply pow_le_pow_of_le_one hδ hδ'
+        exact Nat.pow_le_pow_left (by unfold size; rw [allowed_card]; split <;> omega) _
+      rw [he]
+      apply le_add_of_nonneg_of_le (by positivity)
       apply le_trans _ (single_le_sum (fun s _ ↦ hn s) (mem_univ s))
       rw [viewTail,Set.indicator_of_mem (show z ∘ view (b s) ∈ {w | Mesh.Many ρ K w}
         from hc s (mem_filter.mp hs).2),Mesh.modulus_pow (z := z ∘ view (b s)) (fun e ↦ hu _),
         view_modulus]
     apply le_trans _ (pow_le_pow_left₀ (by positivity) hv (share f s))
     rw [← pow_mul]
-    apply pow_le_pow_of_le_one (norm_nonneg _) (hl s)
+    apply pow_le_pow_of_le_one (by positivity) (hl s)
     rw [size,allowed_card,share]
     split
     · rw [sq,sq,mul_comm _ m,← mul_assoc]
       gcongr; omega
     · exact le_rfl
-  have he : ‖monomial z (target m k h)‖ = 1 := by simp [monomial,norm_prod,hu]
-  rw [Set.indicator_of_mem (Set.mem_compl hz),integrand,norm_div,he,div_one,
-    generating_product,norm_prod]
-  apply le_trans (b := ∏ s ∈ S, ‖factor f s z‖)
+  rw [Set.indicator_of_mem (Set.mem_compl hz)]
+  apply le_trans (b := ∏ s ∈ S, max ‖factor f s z‖ δ)
   · rw [← prod_mul_prod_compl S]
-    exact mul_le_of_le_one_right (prod_nonneg fun _ _ ↦ norm_nonneg _)
-      (prod_le_one₀ (fun _ _ ↦ norm_nonneg _) (fun s _ ↦ hl s))
+    exact mul_le_of_le_one_right (prod_nonneg fun _ _ ↦ by positivity)
+      (prod_le_one₀ (fun _ _ ↦ by positivity) (fun s _ ↦ hl s))
   apply le_of_pow_le_pow_left₀ (show m^2*(m-1) ≠ 0 from
     mul_ne_zero (pow_ne_zero _ (by omega)) (by omega)) hd
   rw [← prod_pow]
   apply (prod_le_prod₀ (fun _ _ ↦ by positivity) ht).trans_eq
   rw [prod_pow_eq_pow_sum,share_sum hh]
+
+theorem outer_product (hh : h < m) (hk : k+1 < m) (hu : ∀ e, ‖z e‖ = 1)
+    (hK : 2*(K+1) < m) (hL : 4*K ≤ Mesh.cutoff m) (hr : 2*ρ ≤ Mesh.radius m)
+    (b : Draw f k) :
+    (region m k)ᶜ.indicator (fun w ↦ ‖integrand f w‖) z ≤ ∑ s, viewTail b ρ K z s := by
+  have he : ‖monomial z (target m k h)‖ = 1 := by simp [monomial,norm_prod,hu]
+  have ht := outer_floor hh hk hu hK hL hr b le_rfl (zero_le_one' ℝ)
+  simpa only [Set.indicator,integrand,norm_div,he,div_one,generating_product,norm_prod,
+    max_eq_left (norm_nonneg _),zero_pow (pow_ne_zero 2 (by omega : m-1 ≠ 0)),zero_add] using ht
 
 end
 end

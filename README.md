@@ -47,7 +47,14 @@ and [duality](Sudoku/RectangleDual.lean) give
 normalized marked permanent vector has norm at most $C$ on the sparse
 discs and the outer vector has norm at most $B$ times the balance
 probability, the squared measured norm is at most $(26C+B)^2$.
-Uniform estimates for the marked vectors and high rows remain open.
+For total degree at most $m^{1.02}$, [`Stack.low_transfer`](Sudoku/RectangleLow.lean)
+proves this with $B=e^{-m}$ and centres chosen separately at each point
+of the sparse discs. On the outer mesh, zero centres and a
+[lower cutoff on each available permanent](Sudoku/RectangleFloor.lean)
+allow marked factors to vanish without any division. The
+[row Gram bound](Sudoku/RectangleGram.lean) controls the cost of summing
+these marks. The sparse-disc vector bounds, higher total degrees and
+high rows remain open.
 
 ## Square formula
 
