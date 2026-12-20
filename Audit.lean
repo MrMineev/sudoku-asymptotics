@@ -144,6 +144,13 @@ run_cmd do
       ``Sudoku.trace_form, ``Sudoku.SymbolAction.Invariant.rank, ``Sudoku.SymbolAction.Invariant.form,
       ``Sudoku.Network.matrix_flat, ``Sudoku.Network.SymmetricFeature.gram,
       ``Sudoku.Network.SymmetricFeature.local_bounds,
+      ``Sudoku.spectralMap_eigen, ``Sudoku.spectralMap_mul, ``Sudoku.spectralMap_id,
+      ``Sudoku.spectralMap_invariant, ``Sudoku.Network.polar_feature,
+      ``Sudoku.Network.polar_factors, ``Sudoku.Network.polar_gram,
+      ``Sudoku.Network.contribution_card, ``Sudoku.Network.polar_moment,
+      ``Sudoku.Network.polar_rms, ``Sudoku.Network.W_eq_energy,
+      ``Sudoku.Network.polar_control, ``Sudoku.Network.graph_bound_W,
+      ``Sudoku.Network.statement_of_bounded_W, ``Sudoku.Network.statement_of_subquadratic_W,
       ``Sudoku.balance_inversion, ``Sudoku.band_iff_fourier, ``Sudoku.permanent_ratio,
       ``Sudoku.permanent_ne_zero, ``Sudoku.column_flatness, ``Sudoku.row_flatness,
       ``Sudoku.exchange_column, ``Sudoku.exchange_row, ``Sudoku.normalized_minor] do
