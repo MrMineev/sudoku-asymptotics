@@ -76,9 +76,12 @@ theorem one_sided (hm : 8 ≤ m) (hv : ∀ j, StackBounds (G j) v)
     obtain ⟨e,he,rfl⟩ := mem_image.mp hi
     exact ⟨e,rfl,mem_image_of_mem _ he,vertex_flat (Network.row m) hl he⟩
 
+def ActiveEnergy (G : Fin m → Moments m) (v : ℕ → ℝ) (D : ℝ) :=
+  OnSupport (univ : Finset (Cell m)).powerset (networkTerm G) v D
+
 theorem network_error (hm : 8 ≤ m) {R D : ℝ} (hr : 0 ≤ R) (hd : 0 ≤ D)
     (hw : W m ≤ R^2) (hv : ∀ j, StackBounds (G j) v)
-    (he : Restricted v m D) (hx : (4/(m:ℝ))^2 * R * exp (exp 1 * D) ≤ 1/2) :
+    (he : ActiveEnergy G v D) (hx : (4/(m:ℝ))^2 * R * exp (exp 1 * D) ≤ 1/2) :
     |networkSum G - 1| ≤ 2 * ((4/(m:ℝ))^2 * R * exp (exp 1 * D)) := by
   let _ : NeZero m := ⟨by omega⟩
   have := words_nonempty m
@@ -86,12 +89,13 @@ theorem network_error (hm : 8 ≤ m) {R D : ℝ} (hr : 0 ≤ R) (hd : 0 ≤ D)
   rw [networkSum,← add_sum_erase _ _ (empty_mem_powerset _),h,add_sub_cancel_left]
   rw [W_eq_energy] at hw
   exact (abs_sum_le_sum_abs _ _).trans (asymmetric_sum (by omega) (sq_nonneg _) hr hd
-    (restricted_band (by omega) (weight_zero m) hw) he (one_sided hm hv _)
+    (restricted_band (by omega) (weight_zero m) hw) (fun E _ ↦ he E (mem_powerset.mpr
+      (subset_univ _))) (one_sided hm hv _)
     (fun E h ↦ nonempty_iff_ne_empty.mpr (mem_erase.mp h).1) hx)
 
 theorem network_uniform (D : ℝ) (hd : 0 ≤ D) :
     ∃ C : ℝ, ∀ᶠ m in atTop, ∀ (G : Fin m → Moments m) (v : ℕ → ℝ),
-      (∀ j, StackBounds (G j) v) → Restricted v m D →
+      (∀ j, StackBounds (G j) v) → ActiveEnergy G v D →
       |networkSum G - 1| ≤ C / (m:ℝ)^2 := by
   obtain ⟨B,hB⟩ := W_bounded
   let R := √|B|

@@ -383,6 +383,10 @@ run_cmd do
       ``Sudoku.Rect.asymmetric_sum, ``Sudoku.Rect.network_uniform,
       ``Sudoku.Rect.expand_network, ``Sudoku.Rect.Q_fixed, ``Sudoku.Rect.Q_average,
       ``Sudoku.Rect.Q_network, ``Sudoku.Rect.uniform_Q, ``Sudoku.Rect.dependence_of_energy,
+      ``Sudoku.Rect.group_factor, ``Sudoku.Rect.forced_average, ``Sudoku.Rect.root_contract,
+      ``Sudoku.Rect.pinned_bound, ``Sudoku.Rect.forced_bound, ``Sudoku.Rect.active_Q,
+      ``Sudoku.Rect.next_energy, ``Sudoku.Rect.forced_energy, ``Sudoku.Rect.forced_Q,
+      ``Sudoku.Rect.boundary_energy, ``Sudoku.Rect.boundary_ratio, ``Sudoku.Rect.boundary_heights,
       ``Sudoku.balance_inversion, ``Sudoku.band_iff_fourier, ``Sudoku.permanent_ratio,
       ``Sudoku.permanent_ne_zero, ``Sudoku.column_flatness, ``Sudoku.row_flatness,
       ``Sudoku.exchange_column, ``Sudoku.exchange_row, ``Sudoku.normalized_minor] do

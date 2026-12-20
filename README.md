@@ -25,7 +25,12 @@ requires just `DependenceEstimate` for the joint row/column density.
 an average of networks after independently permuting the columns in each
 unfinished box row. The [one-sided graph sum](Sudoku/RectangleGraphs.lean)
 allows degree-one stacks. `uniform_Q` proves an $O(m^{-2})$ dependence
-error assuming `StackEnergy`, the remaining single-stack moment bound.
+error assuming `StackEnergy`. For $H<m$ or $m^2-m\le H\le m^2$,
+[`boundary_heights`](Sudoku/RectangleEndpoints.lean) proves the ratio limit
+unconditionally. In the last band [averaging the missing word](Sudoku/RectangleForced.lean)
+bounds each squared moment by two consecutive square moments; the
+[energy sum](Sudoku/RectangleActive.lean) uses only bands present in
+the rectangle. The interior single-stack moment estimate remains open.
 
 ## Square formula
 

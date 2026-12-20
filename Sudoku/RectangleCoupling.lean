@@ -67,24 +67,27 @@ def StackEnergy : Prop :=
     ∃ v : ℕ → ℝ, (∀ f : Placement m h, StackBounds (stackMoments k f) v) ∧
       v 0 = 0 ∧ v 1 ^ 2 ≤ (D / m)^2 ∧ energy v m ≤ D^2
 
+theorem Q_bound (hf : Feasible m k h) {r : ℝ}
+    (hn : ∀ b : Bottom m h, |networkSum (stackMoments k ∘ placement b) - 1| ≤ r) :
+    |Q m k h - 1| ≤ r := by
+  let _ : NeZero m := ⟨(Nat.zero_lt_of_lt hf.1).ne'⟩
+  have hb : Nonempty (Bottom m h) := Fintype.card_pos_iff.mp (by
+    rw [bottom_card]
+    exact Nat.mul_pos (T_pos hf.1.le) (pow_pos (Nat.factorial_pos _) _))
+  rw [Q_network hf,← expect_const (univ_nonempty (α := Bottom m h)) (1:ℝ),
+    ← expect_sub_distrib]
+  exact (abs_mean_le _).trans (expect_le univ_nonempty fun b _ ↦ hn b)
+
 theorem uniform_Q (he : StackEnergy) :
     ∃ C : ℝ, ∀ᶠ m in atTop, ∀ k h, Feasible m k h → |Q m k h - 1| ≤ C / (m:ℝ)^2 := by
   obtain ⟨D,hd,hv⟩ := he
   obtain ⟨C,hc⟩ := network_uniform (2*D) (by positivity)
   refine ⟨C,?_⟩
   filter_upwards [hv,hc] with m hw hn k h hf
-  have hm := Nat.zero_lt_of_lt hf.1
-  let _ : NeZero m := ⟨hm.ne'⟩
-  have hb : Nonempty (Bottom m h) := Fintype.card_pos_iff.mp (by
-    rw [bottom_card]
-    exact Nat.mul_pos (T_pos hf.1.le) (pow_pos (Nat.factorial_pos _) _))
   obtain ⟨v,hbnd,h0,h1,hen⟩ := hw k h hf
-  have hu (b : Bottom m h) := abs_le.mp (hn (stackMoments k ∘ placement b) v
-    (fun j ↦ hbnd _) (restricted_stack hm h0 h1 hen))
-  rw [Q_network hf,← expect_const (univ_nonempty (α := Bottom m h)) (1:ℝ),
-    ← expect_sub_distrib,abs_le]
-  exact ⟨le_expect univ_nonempty (fun b _ ↦ (hu b).1),
-    expect_le univ_nonempty (fun b _ ↦ (hu b).2)⟩
+  exact Q_bound hf fun b ↦ hn _ v (fun j ↦ hbnd _) (fun E _ _ ↦
+    restricted_stack (Nat.zero_lt_of_lt hf.1) h0 h1 hen _
+      (by simpa using card_le_univ (E.image Prod.fst)))
 
 theorem dependence_of_energy (he : StackEnergy) : DependenceEstimate := by
   obtain ⟨C,hc⟩ := uniform_Q he
