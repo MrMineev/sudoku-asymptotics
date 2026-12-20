@@ -54,5 +54,6 @@ public import Sudoku.PinnedProduct
 public import Sudoku.PinJoint
 public import Sudoku.PinFrequency
 public import Sudoku.MinorSum
+public import Sudoku.FewRows
 public import Sudoku.Fourier
 public import Sudoku.Submatrices

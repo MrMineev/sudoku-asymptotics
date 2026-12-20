@@ -272,6 +272,10 @@ run_cmd do
       ``Sudoku.Pinning.exact_estimate, ``Sudoku.Pinning.deleted_sum,
       ``Sudoku.Pinning.Best.frequency, ``Sudoku.Pinning.lifted_mesh,
       ``Sudoku.Pinning.minor_mass_small, ``Sudoku.Pinning.pool_mesh,
+      ``Sudoku.Pinning.pooled_frequency, ``Sudoku.Pinning.raw_small,
+      ``Sudoku.Compression.few_rows, ``Sudoku.Compression.high_rows,
+      ``Sudoku.Compression.W_small, ``Sudoku.Compression.W_of_smallTotal,
+      ``Sudoku.Compression.statement_of_smallTotal,
       ``Sudoku.balance_inversion, ``Sudoku.band_iff_fourier, ``Sudoku.permanent_ratio,
       ``Sudoku.permanent_ne_zero, ``Sudoku.column_flatness, ``Sudoku.row_flatness,
       ``Sudoku.exchange_column, ``Sudoku.exchange_row, ``Sudoku.normalized_minor] do
