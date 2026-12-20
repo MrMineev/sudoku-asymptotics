@@ -39,13 +39,14 @@ def liftCount (b : I → J) (t : Fin n → J) :=
   ∑ p : Fin n → I, if liftsTo b t p then (1:ℂ) else 0
 
 omit [Fintype J] in
-private theorem two_marks (b : I → J) (t : Fin n → J × J) (σ : Perm I) (p : Fin n → I) :
-    (if marks univ (fun i ↦ (b i,b (σ i))) t p then (1:ℂ) else 0) =
+private theorem two_marks {K : Type} (b : I → J) (c : I → K)
+    (t : Fin n → J × K) (σ : Perm I) (p : Fin n → I) :
+    (if marks univ (fun i ↦ (b i,c (σ i))) t p then (1:ℂ) else 0) =
       ∑ q : Fin n → I, (if liftsTo b (Prod.fst ∘ t) p then (1:ℂ) else 0) *
-        (if liftsTo b (Prod.snd ∘ t) q then (1:ℂ) else 0) * (if σ ∘ p = q then 1 else 0) := by
+        (if liftsTo c (Prod.snd ∘ t) q then (1:ℂ) else 0) * (if σ ∘ p = q then 1 else 0) := by
   rw [sum_eq_single (σ ∘ p)]
-  · have he : marks univ (fun i ↦ (b i,b (σ i))) t p ↔
-        liftsTo b (Prod.fst ∘ t) p ∧ liftsTo b (Prod.snd ∘ t) (σ ∘ p) := by
+  · have he : marks univ (fun i ↦ (b i,c (σ i))) t p ↔
+        liftsTo b (Prod.fst ∘ t) p ∧ liftsTo c (Prod.snd ∘ t) (σ ∘ p) := by
       simp only [marks,liftsTo,mem_univ,true_and,Prod.ext_iff,forall_and,funext_iff,
         Function.comp_apply]
       exact ⟨fun h ↦ ⟨⟨h.1,h.2.1⟩,σ.injective.comp h.1,h.2.2⟩,
@@ -55,17 +56,17 @@ private theorem two_marks (b : I → J) (t : Fin n → J × J) (σ : Perm I) (p 
     rw [ite_eq_right (Ne.symm h),mul_zero]
   · simp
 
-def permSum (b : I → J) (z : J × J → ℂ) :=
-  ∑ σ : Perm I, markedProduct univ (fun i ↦ (b i,b (σ i))) z
+def permSumWith {K : Type} (b : I → J) (c : I → K) (z : J × K → ℂ) :=
+  ∑ σ : Perm I, markedProduct univ (fun i ↦ (b i,c (σ i))) z
 
-theorem permSum_jet (b : I → J) (t : Fin n → J × J) :
-    mixedJet (permSum b) t =
-      liftCount b (Prod.fst ∘ t) * liftCount b (Prod.snd ∘ t) *
+theorem permSumWith_jet {K : Type} [Fintype K] (b : I → J) (c : I → K) (t : Fin n → J × K) :
+    mixedJet (permSumWith b c) t =
+      liftCount b (Prod.fst ∘ t) * liftCount c (Prod.snd ∘ t) *
       ((Fintype.card I - n).factorial : ℂ) := by
-  unfold mixedJet permSum
-  rw [iteratedFDeriv_sum (fun σ _ ↦ marked_smooth univ (fun i ↦ (b i,b (σ i))) n),
+  unfold mixedJet permSumWith
+  rw [iteratedFDeriv_sum (fun σ _ ↦ marked_smooth univ (fun i ↦ (b i,c (σ i))) n),
     Finset.sum_apply,_root_.sum_apply]
-  change (∑ σ : Perm I, mixedJet (markedProduct univ (fun i ↦ (b i,b (σ i)))) t) = _
+  change (∑ σ : Perm I, mixedJet (markedProduct univ (fun i ↦ (b i,c (σ i)))) t) = _
   simp_rw [marked_jet,two_marks]
   rw [sum_comm,liftCount,sum_mul,sum_mul]
   apply sum_congr rfl
@@ -75,10 +76,18 @@ theorem permSum_jet (b : I → J) (t : Fin n → J × J) :
   intro q _
   rw [← mul_sum]
   by_cases hp : liftsTo b (Prod.fst ∘ t) p
-  · by_cases hq : liftsTo b (Prod.snd ∘ t) q
+  · by_cases hq : liftsTo c (Prod.snd ∘ t) q
     · rw [permutation_extensions p q hp.1 hq.1]
     simp [hq]
   simp [hp]
+
+def permSum (b : I → J) := permSumWith b b
+
+theorem permSum_jet (b : I → J) (t : Fin n → J × J) :
+    mixedJet (permSum b) t =
+      liftCount b (Prod.fst ∘ t) * liftCount b (Prod.snd ∘ t) *
+      ((Fintype.card I - n).factorial : ℂ) :=
+  permSumWith_jet b b t
 
 end
 end

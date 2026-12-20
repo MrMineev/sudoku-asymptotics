@@ -37,12 +37,15 @@ def liftFibers (b : I → J) (t : Fin n → J) :
 
 variable [Fintype I] [DecidableEq I] [Fintype J] [DecidableEq J]
 
+def marginProduct (r : J → ℕ) (t : Fin n → J) : ℂ :=
+  ∏ j, ((r j).descFactorial (multiplicityAt t j) : ℂ)
+
 def marginFactor (d : ℕ) (t : Fin n → J) : ℂ :=
   ∏ j, (d.descFactorial (multiplicityAt t j) : ℂ)
 
 omit [DecidableEq I] in
-theorem liftCount_eq (b : I → J) (hb : ∀ j, Fintype.card {x // b x = j} = d)
-    (t : Fin n → J) : liftCount b t = marginFactor d t := by
+theorem liftCount_product (b : I → J) {r : J → ℕ} (hb : ∀ j, Fintype.card {x // b x = j} = r j)
+    (t : Fin n → J) : liftCount b t = marginProduct r t := by
   rw [liftCount,sum_boole,← Fintype.card_subtype,Fintype.card_congr (liftFibers b t),
     Fintype.card_pi,Nat.cast_prod]
   apply prod_congr rfl
@@ -50,29 +53,45 @@ theorem liftCount_eq (b : I → J) (hb : ∀ j, Fintype.card {x // b x = j} = d)
   rw [Fintype.card_embedding_eq,hb,Fintype.card_subtype]
   rfl
 
+omit [DecidableEq I] in
+theorem liftCount_eq (b : I → J) (hb : ∀ j, Fintype.card {x // b x = j} = d)
+    (t : Fin n → J) : liftCount b t = marginFactor d t :=
+  liftCount_product b (r := fun _ ↦ d) hb t
+
 def matchingJet (d : ℕ) (t : Fin n → J × J) : ℂ :=
   marginFactor d (Prod.fst ∘ t) * marginFactor d (Prod.snd ∘ t) /
     (Fintype.card J * d).descFactorial n
 
-theorem normalized_jet (b : I → J) (hb : ∀ j, Fintype.card {x // b x = j} = d)
-    (hI : Fintype.card I = Fintype.card J * d) (hn : n ≤ Fintype.card I)
-    (t : Fin n → J × J) :
-    mixedJet (fun z ↦ permSum b z / (Fintype.card I).factorial) t = matchingJet d t := by
-  have hd : ContDiff ℂ n (permSum b) :=
-    ContDiff.sum fun σ _ ↦ marked_smooth univ (fun i ↦ (b i,b (σ i))) n
-  have he : (fun z ↦ permSum b z / (Fintype.card I).factorial) =
-      ((Fintype.card I).factorial : ℂ)⁻¹ • permSum b := by
+theorem normalized_jet_with {K : Type} [Fintype K] [DecidableEq K]
+    (b : I → J) (c : I → K) {r : J → ℕ} {s : K → ℕ}
+    (hb : ∀ j, Fintype.card {x // b x = j} = r j)
+    (hc : ∀ j, Fintype.card {x // c x = j} = s j)
+    (hn : n ≤ Fintype.card I) (t : Fin n → J × K) :
+    mixedJet (fun z ↦ permSumWith b c z / (Fintype.card I).factorial) t =
+      marginProduct r (Prod.fst ∘ t) * marginProduct s (Prod.snd ∘ t) /
+        (Fintype.card I).descFactorial n := by
+  have hd : ContDiff ℂ n (permSumWith b c) :=
+    ContDiff.sum fun σ _ ↦ marked_smooth univ (fun i ↦ (b i,c (σ i))) n
+  have he : (fun z ↦ permSumWith b c z / (Fintype.card I).factorial) =
+      ((Fintype.card I).factorial : ℂ)⁻¹ • permSumWith b c := by
     ext z
     simp [div_eq_inv_mul]
   rw [he,mixedJet,iteratedFDeriv_const_smul_apply hd.contDiffAt,_root_.smul_apply,smul_eq_mul]
-  change _ * mixedJet (permSum b) t = _
-  rw [permSum_jet,liftCount_eq b hb,liftCount_eq b hb,matchingJet,← hI,
+  change _ * mixedJet (permSumWith b c) t = _
+  rw [permSumWith_jet,liftCount_product b hb,liftCount_product c hc,
     ← Nat.factorial_mul_descFactorial hn,Nat.cast_mul]
   have hnz : ((Fintype.card I - n).factorial : ℂ) ≠ 0 :=
     Nat.cast_ne_zero.mpr (Nat.factorial_ne_zero _)
   have hdz : ((Fintype.card I).descFactorial n : ℂ) ≠ 0 :=
     Nat.cast_ne_zero.mpr (Nat.descFactorial_pos.mpr hn).ne'
   field_simp
+
+theorem normalized_jet (b : I → J) (hb : ∀ j, Fintype.card {x // b x = j} = d)
+    (hI : Fintype.card I = Fintype.card J * d) (hn : n ≤ Fintype.card I)
+    (t : Fin n → J × J) :
+    mixedJet (fun z ↦ permSum b z / (Fintype.card I).factorial) t = matchingJet d t := by
+  rw [matchingJet,← hI]
+  exact normalized_jet_with b b (r := fun _ ↦ d) (s := fun _ ↦ d) hb hb hn t
 
 theorem small_jet (hn : n ≤ m) (t : Fin n → Cell m) :
     mixedJet (fun z ↦ (permMatrix (1 + z)).permanent / m.factorial) t =
