@@ -439,6 +439,17 @@ in another column. [HitSum](Sudoku/HitSum.lean) bounds this extra cost
 by counting the possible hits. [EnvelopeDecay](Sudoku/EnvelopeDecay.lean)
 preserves the phase damping for the weighted maximum over all minors.
 
+[RelativeLetters](Sudoku/RelativeLetters.lean) retains the singleton
+factors when centring by exact complex marginals and dividing by the
+original permanent, provided its modulus is at least $\delta m!$.
+The expansion remainder bounds the marginal residual without any
+lower bound on individual row sums. For $D=m^{-1}\sum|z_{ij}-1|^2$,
+[LetterSquares](Sudoku/LetterSquares.lean) gives a common majorant
+whose squared sum over letters is $O_\delta(a+D)$. Allowing a fixed
+set of representative letters to cost one instead adds at most the
+size of that set. Summing the repeated-letter patterns and controlling
+the row maps are still needed.
+
 ## Build
 
 With [elan](https://github.com/leanprover/elan) installed:
