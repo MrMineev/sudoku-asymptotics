@@ -351,6 +351,12 @@ run_cmd do
       ``Sudoku.Rect.weighted_trim, ``Sudoku.Rect.site_discrepancy, ``Sudoku.Rect.raw_patch,
       ``Sudoku.Rect.restore_product, ``Sudoku.Rect.perturb_small, ``Sudoku.Rect.raw_six,
       ``Sudoku.Rect.central_six, ``Sudoku.Rect.central_of_six, ``Sudoku.Rect.statement_of_six,
+      ``Sudoku.Rect.logJet_eq, ``Sudoku.Rect.jetSix_polynomial, ``Sudoku.Rect.logSix_bound,
+      ``Sudoku.Rect.shifted_analytic, ``Sudoku.Rect.rayMean_joint, ``Sudoku.Rect.rayMean_jet_diff,
+      ``Sudoku.Rect.interpolate_law, ``Sudoku.Rect.blend_bound, ``Sudoku.Rect.jet_gap,
+      ``Sudoku.Rect.exact_moment, ``Sudoku.Rect.tuple_exact, ``Sudoku.Rect.fullJet_eq,
+      ``Sudoku.Rect.repeatedJet_one, ``Sudoku.Rect.repeatedJet_three, ``Sudoku.Rect.repeated_gap,
+      ``Sudoku.Rect.six_of_repeated, ``Sudoku.Rect.statement_of_repeated,
       ``Sudoku.balance_inversion, ``Sudoku.band_iff_fourier, ``Sudoku.permanent_ratio,
       ``Sudoku.permanent_ne_zero, ``Sudoku.column_flatness, ``Sudoku.row_flatness,
       ``Sudoku.exchange_column, ``Sudoku.exchange_row, ``Sudoku.normalized_minor] do
