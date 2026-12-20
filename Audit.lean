@@ -319,6 +319,11 @@ run_cmd do
       ``Sudoku.Mesh.compressed_product, ``Sudoku.Mesh.compressed_cover,
       ``Sudoku.Mesh.compressed_close, ``Sudoku.Mesh.compressed_step,
       ``Sudoku.Mesh.compressed_total, ``Sudoku.Mesh.compressed_tail,
+      ``Sudoku.Rect.view_modulus, ``Sudoku.Rect.view_rank, ``Sudoku.Rect.exceptions_cost,
+      ``Sudoku.Rect.anchor, ``Sudoku.Rect.glue, ``Sudoku.Rect.common_column,
+      ``Sudoku.Rect.share_sum, ``Sudoku.Rect.outer_product, ``Sudoku.Rect.view_penalty,
+      ``Sudoku.Rect.absolute_outer, ``Sudoku.Rect.central_error, ``Sudoku.Rect.relative_error,
+      ``Sudoku.Rect.interior_of_central, ``Sudoku.Rect.statement_of_central,
       ``Sudoku.balance_inversion, ``Sudoku.band_iff_fourier, ``Sudoku.permanent_ratio,
       ``Sudoku.permanent_ne_zero, ``Sudoku.column_flatness, ``Sudoku.row_flatness,
       ``Sudoku.exchange_column, ``Sudoku.exchange_row, ``Sudoku.normalized_minor] do
