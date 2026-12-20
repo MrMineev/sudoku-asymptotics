@@ -105,10 +105,16 @@ in the unused slots turn the permutation tensor into an injection tensor.
 injections that use a forbidden letter. The [balance cost](Sudoku/RectangleThinCost.lean)
 is subexponential on the cubic scale.
 
-`Stack.statement_of_sparse_tails` now reduces the all-heights ratio limit
-to [two estimates](Sudoku/RectangleRemainders.lean): `DegreeEstimate`
-for light masks above the cutoff and `FewEstimate` for a small positive
-number of high rows.
+[`Stack.few`](Sudoku/RectangleFew.lean) handles a small positive number of
+high rows. [Fixing one unused slot](Sudoku/RectangleSlot.lean) to the
+forbidden letter, or averaging it for unrestricted symbols, allows a
+[common minor bound](Sudoku/RectanglePinFrequency.lean). The
+[compressed mesh sum](Sudoku/RectanglePool.lean) accounts for the repeated
+dummy row even after deleting rows and columns.
+
+`Stack.statement_of_degree` reduces the all-heights ratio limit to
+[`DegreeEstimate`](Sudoku/RectangleRemainders.lean) for light masks
+above the total-degree cutoff.
 
 ## Square formula
 
