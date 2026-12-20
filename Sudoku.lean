@@ -56,5 +56,7 @@ public import Sudoku.PinFrequency
 public import Sudoku.MinorSum
 public import Sudoku.FewRows
 public import Sudoku.MarkedTable
+public import Sudoku.ObservableDisc
+public import Sudoku.DiscLetters
 public import Sudoku.Fourier
 public import Sudoku.Submatrices

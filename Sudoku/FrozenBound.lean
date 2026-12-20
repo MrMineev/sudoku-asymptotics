@@ -26,7 +26,7 @@ structure ComparisonScheme (ζ : ℂ) (q m : ℕ) (A ε : ℝ)
   initial : ∀ z, inside 1 (radius m) z →
     ‖comparisonRatio z - Complex.exp (G ∅ z)‖ ≤ A * ‖Complex.exp (G ∅ z)‖
 
-private theorem outer_bound [NeZero q] (hz : IsPrimitiveRoot ζ q) (hm : 1000 ≤ m)
+theorem outer_bound [NeZero q] (hz : IsPrimitiveRoot ζ q) (hm : 1000 ≤ m)
     (hq : m^2 < q) (hg : 10^16 ≤ growth m) (hl : log m ≤ growth m / 1000000)
     (F : Finset (Cell m)) :
     ∑ k : Cell m → Fin q, ‖∏ e, outerWeight ζ F e (k e)‖ ≤
@@ -76,7 +76,8 @@ private theorem frozen_bound_sum [NeZero q] (hz : IsPrimitiveRoot ζ q) (hm : 10
       univ 1 (fun _ ↦ mem_ball_self (by positivity))).trans_eq
     rw [card_univ,show Fintype.card (Cell m) = m^2 by simp [Cell,sq],budget]
     ring
-  unfold frozenSum
+  unfold frozenSum freezeSum
+  unfold frozenRatio at he
   apply (norm_sum_le _ _).trans
   simp only [norm_mul]
   apply (sum_le_sum fun k _ ↦ mul_le_mul_of_nonneg_left (he k) (norm_nonneg _)).trans
@@ -125,7 +126,8 @@ private theorem central_bound [NeZero q] (hz : IsPrimitiveRoot ζ q) (hm : 1000 
     have ht (k : Cell m → Fin q) : frozenRatio ∅ (phase ζ k) = comparisonRatio := by
       funext z
       rw [frozenRatio,show freeze ∅ (phase ζ k) z = z by funext i; simp [freeze]]
-    unfold frozenSum
+    unfold frozenSum freezeSum
+    unfold frozenRatio at ht
     simp_rw [ht,← sum_mul]
     rw [← Fintype.prod_sum (fun e (a : Fin q) ↦ outerWeight ζ ∅ e a)]
     simp [outerWeight,Cell,sq,mul_div_cancel₀ _ (Nat.cast_ne_zero.mpr (NeZero.ne q) : (q : ℂ) ≠ 0),P]

@@ -26,9 +26,12 @@ def mixedWeight (ζ : ℂ) (F : Finset (Cell m)) (e : Cell m) (a : Fin q) :=
 def outerWeight (ζ : ℂ) (F : Finset (Cell m)) (e : Cell m) (a : Fin q) :=
   if e ∈ F then farWeight ζ m a else nearMass ζ q m / (q : ℂ)
 
-def frozenSum (ζ : ℂ) (q : ℕ) (F : Finset (Cell m)) :=
+def freezeSum (ζ : ℂ) (q : ℕ) (F : Finset (Cell m)) (v : (Cell m → ℂ) → ℂ) :=
   ∑ k : Cell m → Fin q, (∏ e, outerWeight ζ F e (k e)) *
-    partialAvg (meshPoint ζ) (nearLaw (q := q) ζ m) univ (frozenRatio F (phase ζ k)) 1
+    partialAvg (meshPoint ζ) (nearLaw (q := q) ζ m) univ (fun z ↦ v (freeze F (phase ζ k) z)) 1
+
+abbrev frozenSum (ζ : ℂ) (q : ℕ) (F : Finset (Cell m)) :=
+  freezeSum ζ q F comparisonRatio
 
 private def mix (F : Finset (Cell m)) (k l : Cell m → Fin q) (e : Cell m) :=
   if e ∈ F then k e else l e
@@ -40,10 +43,10 @@ private def swapOutside (F : Finset (Cell m)) :
   left_inv t := by ext e <;> simp [mix] <;> split <;> simp_all
   right_inv t := by ext e <;> simp [mix] <;> split <;> simp_all
 
-theorem frozen_identity [NeZero q] (h : LocalLaw (meshPoint (q := q) ζ) (nearLaw ζ m)
-    1 (radius m)) (hn : nearMass ζ q m ≠ 0) (F : Finset (Cell m)) :
-    frozenSum ζ q F =
-      ∑ k : Cell m → Fin q, (∏ e, mixedWeight ζ F e (k e)) * comparisonRatio (phase ζ k) := by
+theorem freeze_identity [NeZero q] (h : LocalLaw (meshPoint (q := q) ζ) (nearLaw ζ m)
+    1 (radius m)) (hn : nearMass ζ q m ≠ 0) (F : Finset (Cell m)) (v : (Cell m → ℂ) → ℂ) :
+    freezeSum ζ q F v =
+      ∑ k : Cell m → Fin q, (∏ e, mixedWeight ζ F e (k e)) * v (phase ζ k) := by
   let d := fun e : Cell m ↦ fun a : Fin q ↦ if e ∈ F then nearLaw ζ m a else (q : ℂ)⁻¹
   have hd (e) : ∑ a, d e a = 1 := by
     by_cases he : e ∈ F
@@ -53,11 +56,11 @@ theorem frozen_identity [NeZero q] (h : LocalLaw (meshPoint (q := q) ζ) (nearLa
     rw [← Fintype.prod_sum d]
     simp [hd]
   let g := fun t : (Cell m → Fin q) × (Cell m → Fin q) ↦
-    (∏ e, mixedWeight ζ F e (t.1 e)) * comparisonRatio (phase ζ t.1) * ∏ e, d e (t.2 e)
+    (∏ e, mixedWeight ζ F e (t.1 e)) * v (phase ζ t.1) * ∏ e, d e (t.2 e)
   have he := (swapOutside F).sum_comp g
   rw [Fintype.sum_prod_type,Fintype.sum_prod_type] at he
   apply Eq.trans _ (he.trans _)
-  · unfold frozenSum partialAvg
+  · unfold freezeSum partialAvg
     simp only [mul_sum]
     apply sum_congr rfl
     intro k _
@@ -75,16 +78,22 @@ theorem frozen_identity [NeZero q] (h : LocalLaw (meshPoint (q := q) ζ) (nearLa
     have hf : freeze F (phase ζ k) (fixCells (meshPoint ζ) univ l 1) = phase ζ (mix F k l) := by
       funext e
       by_cases he' : e ∈ F <;> simp [freeze,fixCells,phase,mix,meshPoint,he']
-    rw [← mul_assoc,hp,frozenRatio,hf]
+    rw [← mul_assoc,hp,hf]
     exact mul_right_comm _ _ _
   apply sum_congr rfl
   intro k _
   simp only [g,← mul_sum,hd',mul_one]
 
-private theorem mixed_partition (ζ : ℂ) (k : Cell m → Fin q) :
+theorem frozen_identity [NeZero q] (h : LocalLaw (meshPoint (q := q) ζ) (nearLaw ζ m)
+    1 (radius m)) (hn : nearMass ζ q m ≠ 0) (F : Finset (Cell m)) :
+    frozenSum ζ q F =
+      ∑ k : Cell m → Fin q, (∏ e, mixedWeight ζ F e (k e)) * comparisonRatio (phase ζ k) :=
+  freeze_identity h hn F comparisonRatio
+
+private theorem mixed_partition (ζ : ℂ) (v : (Cell m → ℂ) → ℂ) (k : Cell m → Fin q) :
     (∑ F : Finset (Cell m), if F.card < cutoff m then
-      (∏ e, mixedWeight ζ F e (k e)) * comparisonRatio (phase ζ k) else 0) =
-    (rawRegion m).indicator comparisonRatio (phase ζ k) * ∏ e, cellWeight ζ m (k e) := by
+      (∏ e, mixedWeight ζ F e (k e)) * v (phase ζ k) else 0) =
+    (rawRegion m).indicator v (phase ζ k) * ∏ e, cellWeight ζ m (k e) := by
   let B := univ.filter fun e ↦ radius m ≤ ‖meshPoint ζ (k e) - 1‖
   have hb (e) : e ∈ B ↔ radius m ≤ ‖meshPoint ζ (k e) - 1‖ := by simp [B]
   have hr : phase ζ k ∈ rawRegion m ↔ B.card < cutoff m := by
@@ -112,15 +121,21 @@ private theorem mixed_partition (ζ : ℂ) (k : Cell m → Fin q) :
     rw [prod_eq_zero (mem_univ e) hz,zero_mul,ite_self]
   simp
 
-theorem frozen_expansion [NeZero q] (h : LocalLaw (meshPoint (q := q) ζ) (nearLaw ζ m)
-    1 (radius m)) (hn : nearMass ζ q m ≠ 0) :
-    productAverage ζ q ((rawRegion m).indicator comparisonRatio) =
-      ∑ F : Finset (Cell m), if F.card < cutoff m then frozenSum ζ q F else 0 := by
-  simp_rw [frozen_identity h hn,ite_sum_zero]
+theorem freeze_expansion [NeZero q] (h : LocalLaw (meshPoint (q := q) ζ) (nearLaw ζ m)
+    1 (radius m)) (hn : nearMass ζ q m ≠ 0) (v : (Cell m → ℂ) → ℂ) :
+    productAverage ζ q ((rawRegion m).indicator v) =
+      ∑ F : Finset (Cell m), if F.card < cutoff m then freezeSum ζ q F v else 0 := by
+  simp_rw [freeze_identity h hn,ite_sum_zero]
   rw [sum_comm]
   simp_rw [mixed_partition,cellWeight,prod_div_distrib,prod_const,card_univ,
     show Fintype.card (Cell m) = m^2 by simp [Cell,sq],← mul_div_assoc,← sum_div]
   rfl
+
+theorem frozen_expansion [NeZero q] (h : LocalLaw (meshPoint (q := q) ζ) (nearLaw ζ m)
+    1 (radius m)) (hn : nearMass ζ q m ≠ 0) :
+    productAverage ζ q ((rawRegion m).indicator comparisonRatio) =
+      ∑ F : Finset (Cell m), if F.card < cutoff m then frozenSum ζ q F else 0 :=
+  freeze_expansion h hn comparisonRatio
 
 end
 end
