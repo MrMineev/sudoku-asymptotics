@@ -31,5 +31,6 @@ public import Sudoku.MarkedEnergy
 public import Sudoku.FrameFourier
 public import Sudoku.SymbolDecay
 public import Sudoku.PhaseLetters
+public import Sudoku.RelativeLetters
 public import Sudoku.Fourier
 public import Sudoku.Submatrices

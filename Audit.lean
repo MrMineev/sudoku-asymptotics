@@ -175,6 +175,11 @@ run_cmd do
       ``Sudoku.Network.Plan.Control.variation_bound, ``Sudoku.Network.Plan.Control.permanent,
       ``Sudoku.envelope_decay, ``Sudoku.Network.unique_bound, ``Sudoku.Network.gain_bound,
       ``Sudoku.Network.phase_letters,
+      ``Sudoku.Network.Paired.count, ``Sudoku.Network.relative_frequency,
+      ``Sudoku.Network.residual_product, ``Sudoku.Network.marginal_residual,
+      ``Sudoku.Network.variation_squares, ``Sudoku.Network.weight_squares,
+      ``Sudoku.Network.free_squares, ``Sudoku.Network.relative_letter_product,
+      ``Sudoku.Network.relative_letter_frequency,
       ``Sudoku.balance_inversion, ``Sudoku.band_iff_fourier, ``Sudoku.permanent_ratio,
       ``Sudoku.permanent_ne_zero, ``Sudoku.column_flatness, ``Sudoku.row_flatness,
       ``Sudoku.exchange_column, ``Sudoku.exchange_row, ``Sudoku.normalized_minor] do
