@@ -14,10 +14,14 @@ counts each valid rectangle once, not once per completion. Lean proves
 word formula](Sudoku/RectangleLast.lean), and [the independent injection
 model](Sudoku/RectangleSample.lean). The [target](Sudoku/RectangleFormula.lean)
 allows any sequence of heights $0\le H(m)\le m^2$.
-[`Sudoku.Rect.statement_of_estimates`](Sudoku/RectangleReduction.lean)
-requires two open estimates: `InteriorEstimate` for the balance probability
-with $1\le k\le m-2$, and `DependenceEstimate` for the joint row/column
-density. Neither is assumed as an axiom.
+[`Sudoku.Rect.uniform_stack`](Sudoku/RectangleBalance.lean) proves the
+partial-stack estimate with uniform logarithmic error $o(1/m)$. The
+[arithmetic certificate](Sudoku/RectangleJointDegree.lean) checks both
+degree bounds on the cleared numerator in the kernel, using
+[packed integer evaluation](Sudoku/RectangleEncoding.lean).
+[`Sudoku.Rect.statement_of_dependence`](Sudoku/RectangleBalance.lean)
+requires just `DependenceEstimate` for the joint row/column density.
+That estimate is an explicit hypothesis, not an axiom.
 
 ## Square formula
 
