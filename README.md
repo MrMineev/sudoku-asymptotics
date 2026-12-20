@@ -38,7 +38,16 @@ $O(m^{-2})$ and full squared norm at most $1+O((k/m)^2)$.
 [`Stack.spectrum_bound`](Sudoku/RectanglePins.lean) separates light marks
 from high rows. The [weighted Fourier frame](Sudoku/RectangleFrame.lean)
 keeps the order average inside the norm, including when some whole words
-are fixed. Bounding these contributions uniformly remains open.
+are fixed. The [independent-cell transfer](Sudoku/RectangleFrameTransfer.lean)
+uses only the pairing with the measured vector on each degree fibre.
+This lets the centres depend on the array without requiring them to be
+holomorphic. [Two-stage domination](Sudoku/RectangleDomination.lean)
+and [duality](Sudoku/RectangleDual.lean) give
+[`Stack.observable_bound`](Sudoku/RectangleObservables.lean): if the
+normalized marked permanent vector has norm at most $C$ on the sparse
+discs and the outer vector has norm at most $B$ times the balance
+probability, the squared measured norm is at most $(26C+B)^2$.
+Uniform estimates for the marked vectors and high rows remain open.
 
 ## Square formula
 
