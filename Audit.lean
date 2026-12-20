@@ -242,6 +242,10 @@ run_cmd do
       ``Sudoku.SymbolAction.block_rank, ``Sudoku.SymbolAction.block_cover,
       ``Sudoku.SymbolAction.fourth_dimension, ``Sudoku.SymbolAction.small_remainder,
       ``Sudoku.SymbolAction.spectral_cover, ``Sudoku.SymbolAction.cover_span,
+      ``Sudoku.Compression.unitary_identity, ``Sudoku.Compression.polarization,
+      ``Sudoku.Compression.tensor_unitary, ``Sudoku.Compression.orbit_mem,
+      ``Sudoku.Compression.covered_orbit, ``Sudoku.Compression.spectral_orbit,
+      ``Sudoku.Compression.channel_dimension, ``Sudoku.Compression.cost_small,
       ``Sudoku.balance_inversion, ``Sudoku.band_iff_fourier, ``Sudoku.permanent_ratio,
       ``Sudoku.permanent_ne_zero, ``Sudoku.column_flatness, ``Sudoku.row_flatness,
       ``Sudoku.exchange_column, ``Sudoku.exchange_row, ``Sudoku.normalized_minor] do
