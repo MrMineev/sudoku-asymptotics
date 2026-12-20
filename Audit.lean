@@ -157,6 +157,13 @@ run_cmd do
       ``Sudoku.SymbolAction.layer_idem, ``Sudoku.SymbolAction.layer_sum,
       ``Sudoku.SymbolAction.marked_bound, ``Sudoku.Network.tensor_frame,
       ``Sudoku.Network.W_fullRoot, ``Sudoku.Network.W_marked,
+      ``Sudoku.SymbolAction.layer_annihilates, ``Sudoku.SymbolAction.marked_singleton,
+      ``Sudoku.Network.component_local, ``Sudoku.Network.markedEnergy_singleton,
+      ``Sudoku.Network.replacements_zero, ``Sudoku.Network.centred_projection,
+      ``Sudoku.Network.sample_zero, ``Sudoku.Network.sample_pair,
+      ``Sudoku.Network.pairing_observation, ``Sudoku.Network.degree_bound,
+      ``Sudoku.Network.frameFourier_pair, ``Sudoku.Network.degree_fourier_bound,
+      ``Sudoku.Network.W_fourier,
       ``Sudoku.balance_inversion, ``Sudoku.band_iff_fourier, ``Sudoku.permanent_ratio,
       ``Sudoku.permanent_ne_zero, ``Sudoku.column_flatness, ``Sudoku.row_flatness,
       ``Sudoku.exchange_column, ``Sudoku.exchange_row, ``Sudoku.normalized_minor] do

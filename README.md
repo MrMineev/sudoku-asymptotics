@@ -395,6 +395,15 @@ projections at a given size has a spectral gap of at least one on its
 range, by commutation with each summand. This gives the frame bound
 without classifying representations of the symmetric group.
 
+[FrameFourier](Sudoku/FrameFourier.lean) bounds the marked energy at
+each degree list by the squared norm of a finite Fourier sum. In each
+row one can subtract an arbitrary complex vector from every letter
+indicator, even choosing it separately at each frequency. Corrections
+cancel in the pairing after summing over all sets of the prescribed
+size: fixing the unreplaced positions leaves a function of strictly
+lower degree. This works on unbalanced words, so it applies before the
+Fourier filter imposes balance.
+
 ## Build
 
 With [elan](https://github.com/leanprover/elan) installed:
