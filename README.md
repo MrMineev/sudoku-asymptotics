@@ -471,8 +471,19 @@ of $t$ marks by $(em)^t$ times the Frobenius norm of the original
 one-box transition projected by `marked S`. [CopySwitch](Sudoku/CopySwitch.lean)
 uses transpositions to count the balanced words extending a given
 restriction. [ProjectedGram](Sudoku/ProjectedGram.lean) removes the
-spectral absolute value exactly after squaring. The projected transition
-estimate and the sums over masks and frequencies remain open.
+spectral absolute value exactly after squaring.
+
+[AgreementProjection](Sudoku/AgreementProjection.lean) bounds the squared
+projected transition norm by $(3e^2\sqrt t/m)^t$ at every degree. For two
+independent neighbours $y,z$ of a uniform word, let $A_t$ be the expected
+product of $m\,1_{y_i=z_i}-1$ on $t$ distinct positions.
+[Agreement](Sudoku/Agreement.lean) moves one test within a letter fibre.
+Summing gives $(m^2-t)A_{t+1}\le t(2A_t+A_{t-1})$ for $1\le t<m^2$:
+a fully occupied fibre contributes nothing on the left and a nonnegative
+sum on the right by [AgreementSquares](Sudoku/AgreementSquares.lean).
+[AgreementBound](Sudoku/AgreementBound.lean) solves this recurrence.
+The resulting `frequency_explicit` depends on the mask only through
+its row and symbol counts. Summation over masks and frequencies remains open.
 
 ## Build
 
