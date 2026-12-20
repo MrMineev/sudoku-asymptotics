@@ -387,6 +387,14 @@ $(4e\sqrt{\mathcal W}/m)^{a+b}$. Thus bounded energy implies
 `Network.statement_of_subquadratic_W`. **This scalar estimate is still
 open in Lean.**
 
+[MarkedEnergy](Sudoku/MarkedEnergy.lean) bounds $1+\mathcal W$ by a sum
+of squared norms indexed by one set of symbol positions per row. Each
+row projection keeps the exact degree given by its set size, then
+averages over permutations fixing the set pointwise. The sum of the
+projections at a given size has a spectral gap of at least one on its
+range, by commutation with each summand. This gives the frame bound
+without classifying representations of the symmetric group.
+
 ## Build
 
 With [elan](https://github.com/leanprover/elan) installed:

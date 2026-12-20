@@ -27,5 +27,6 @@ public import Sudoku.GraphEnergy
 public import Sudoku.DiagramBound
 public import Sudoku.SymbolFlat
 public import Sudoku.SpectralEnergy
+public import Sudoku.MarkedEnergy
 public import Sudoku.Fourier
 public import Sudoku.Submatrices
