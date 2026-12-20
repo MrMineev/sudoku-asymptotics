@@ -60,5 +60,6 @@ public import Sudoku.ObservableDisc
 public import Sudoku.DiscLetters
 public import Sudoku.DiscSeries
 public import Sudoku.DiscSummation
+public import Sudoku.Asymptotic
 public import Sudoku.Fourier
 public import Sudoku.Submatrices

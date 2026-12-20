@@ -295,6 +295,13 @@ run_cmd do
       ``Sudoku.Network.Parallel.remove_edge, ``Sudoku.Network.Parallel.tail,
       ``Sudoku.Network.Disc.repeated_eventually, ``Sudoku.Network.Disc.many_rows,
       ``Sudoku.Network.Disc.level_eventually, ``Sudoku.Network.Disc.disc_of_saving,
+      ``Sudoku.Network.Disc.raw_zero, ``Sudoku.Network.Disc.leg_l1,
+      ``Sudoku.Network.Disc.strip_operator, ``Sudoku.Network.Disc.Good.private_link,
+      ``Sudoku.Network.Disc.Good.blocks, ``Sudoku.Network.Disc.Good.saving,
+      ``Sudoku.Network.Disc.bound, ``Sudoku.Network.small_subquadratic,
+      ``Sudoku.Network.W_subquadratic, ``Sudoku.Network.W_bounded,
+      ``Sudoku.Network.graph_estimate, ``Sudoku.Q_tendsto_one,
+      ``SudokuTarget.sudoku_asymptotic, ``SudokuTarget.count_ratio,
       ``Sudoku.balance_inversion, ``Sudoku.band_iff_fourier, ``Sudoku.permanent_ratio,
       ``Sudoku.permanent_ne_zero, ``Sudoku.column_flatness, ``Sudoku.row_flatness,
       ``Sudoku.exchange_column, ``Sudoku.exchange_row, ``Sudoku.normalized_minor] do

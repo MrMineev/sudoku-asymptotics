@@ -1,12 +1,12 @@
 # Counting labelled Sudoku squares
 
-**Work in progress.** Lean proves the single-band asymptotic and reduces
-the full count to asymptotic independence of bands and stacks. The latter
-is still open in Lean. The research draft has not been independently verified.
+[`SudokuTarget.sudoku_asymptotic`](Sudoku/Asymptotic.lean) proves the
+multiplicative asymptotic in Lean, with no hypotheses. The companion
+theorem `SudokuTarget.count_ratio` states the result as a ratio limit.
 
 Let $N=m^2$. Write $S(m)$ for the number of $N\times N$ grids with symbols
 $1,\ldots,N$ and no repeats in any row, column or aligned $m\times m$ box.
-We count all labellings, without dividing by symmetries. The target is
+We count all labellings, without dividing by symmetries. As $m\to\infty$,
 
 ```math
 S(m)\sim\frac{(m!)^{2mN}}{(N!)^N}
@@ -14,8 +14,20 @@ S(m)\sim\frac{(m!)^{2mN}}{(N!)^N}
 \exp\left(-\frac m2+\frac34-\frac1{12m}\right)\right]^{2m}.
 ```
 
-[`SudokuTarget.statement_iff_ratio`](Sudoku/Target.lean) checks that the
-ratio itself must tend to one, not just its $m^4$-th root.
+The [standalone definitions](Sudoku/Target.lean) use only Mathlib.
+`count` is the cardinality of the finite set of grids satisfying the three
+injectivity conditions. `mainTerm` writes the exponential factor after
+raising it to the power $2m$, with exponent $-m^2+3m/2-1/6$.
+
+```lean
+import Sudoku.Asymptotic
+open Filter Topology SudokuTarget
+
+example : Tendsto (fun m : ℕ ↦ (count m : ℝ) / mainTerm m) atTop (𝓝 1) :=
+  count_ratio
+
+#print axioms SudokuTarget.count_ratio
+```
 
 ## What Lean proves
 
@@ -328,7 +340,7 @@ absolute value less than $B$. [LowCoefficients](Sudoku/LowCoefficients.lean)
 therefore gives divisibility by $X^{14}$, leaving an $O(x^2)$ error after
 division. This completes [`Sudoku.band_estimate`](Sudoku/BandEstimate.lean).
 
-## Remaining proof obligation
+## Asymptotic independence of bands and stacks
 
 [`Sudoku.statement_iff_Q`](Sudoku/BandEstimate.lean) proves the target is
 equivalent to $Q\to1$ without any hypotheses. One sufficient condition,
@@ -384,8 +396,8 @@ sum exactly. For independent uniform skeletons $s,t$ it is
 `Network.graph_bound_W` bounds the mass at support sizes $a,b$ by
 $(4e\sqrt{\mathcal W}/m)^{a+b}$. Thus bounded energy implies
 `GraphEstimate`. Even $\mathcal W=o(m^2)$ suffices for the count by
-`Network.statement_of_subquadratic_W`. **This scalar estimate is still
-open in Lean.**
+`Network.statement_of_subquadratic_W`. The proof below gives the stronger
+bound $\mathcal W=O(1)$ in [`Network.W_bounded`](Sudoku/Asymptotic.lean).
 
 [MarkedEnergy](Sudoku/MarkedEnergy.lean) bounds $1+\mathcal W$ by a sum
 of squared norms indexed by one set of symbol positions per row. Each
@@ -533,7 +545,64 @@ $$
 where the sum is over masks $p$ with $A=$ `markCount p`.
 `Masking.W_outside` bounds $W$ by the energy outside this interval
 using the ceiling of the lower endpoint and floor of the upper one.
-Bounding these two remaining ranges is still open.
+
+## High rows and low total degree
+
+[LimitedEnergy](Sudoku/LimitedEnergy.lean) extends the middle range when
+every row has at most a small fixed fraction of its positions marked.
+[ExposedEnergy](Sudoku/ExposedEnergy.lean) separates out the other rows.
+When at least a fixed positive fraction of rows are high,
+[ManyRows](Sudoku/ManyRows.lean) uses spectral compression and a bound on
+the transformed permutation tensor. With fewer high rows,
+[FewRows](Sudoku/FewRows.lean) instead fixes whole words in the Fourier
+expansion. Together these give, eventually,
+
+```math
+\mathcal W(m)\le \mathrm{smallTotal}(m)+2e^{-m},
+\qquad
+\mathrm{smallTotal}(m)=\sum_{A<\lceil100m\log m\rceil}
+  \sum_{p:\,\mathrm{markCount}(p)=A}\mathrm{markedEnergy}(p).
+```
+
+[MarkedTable](Sudoku/MarkedTable.lean) transfers the low-degree sum to the
+independent-cell average from the band proof. [ObservableDisc](Sudoku/ObservableDisc.lean)
+reduces boundedness of `smallTotal` to a uniform bound on the norm of the
+marked observables on polydiscs with a sparse set of frozen coordinates.
+
+### The last estimate
+
+At fixed degree $A$, [DiscEnergy](Sudoku/DiscEnergy.lean) bounds each
+mask by a product of row and symbol costs. The sum of those bounds can
+grow exponentially in $A$. Three estimates turn this into geometric decay:
+
+1. [DiscSeries](Sudoku/DiscSeries.lean) charges heavy rows and symbols
+   marked at least three times. The charged series controls masks where
+   these account for too many marks.
+2. A symbol marked twice joins two rows. For masks with many parallel
+   edges, [ParallelCount](Sudoku/ParallelCount.lean) deletes two such
+   symbols at a time and counts the possible inverse operations at fixed
+   margins. [ParallelMass](Sudoku/ParallelMass.lean) sums the resulting bound.
+3. Otherwise, after singleton cancellation, [IsolatedRows](Sudoku/IsolatedRows.lean)
+   selects at least $cA$ bounded-size rows with disjoint symbol supports.
+   Each selected row has a pair joining it to another row with which it
+   shares no other symbol.
+
+For the third case, separate that pair's letter from the other $t-1$
+letters of a selected row. Relabelling makes all unused letters equivalent.
+The signed sum over the separated letter is zero, with weights given by
+the number of balanced completions. [LegBound](Sudoku/LegBound.lean)
+uses this to bound the squared operator norm of the resulting matrix by
+$4(t-1)/m$ times its squared Hilbert–Schmidt norm.
+[PrivateLink](Sudoku/PrivateLink.lean) contracts the pair first.
+[RowBlocks](Sudoku/RowBlocks.lean) shows that eliminating the rest of this
+row preserves the other selected rows, so the savings multiply.
+
+[DiscSaving](Sudoku/DiscSaving.lean) thus proves `DiscBound`: the sum
+of squared norms at each low degree is at most a constant times $2^{-A}$
+by [DiscSummation](Sudoku/DiscSummation.lean). This gives bounded
+$\mathrm{smallTotal}$ and hence bounded $\mathcal W$.
+[Asymptotic](Sudoku/Asymptotic.lean) deduces the graph estimate,
+$Q\to1$, and finally the count ratio using the single-band estimate.
 
 ## Build
 
