@@ -46,7 +46,7 @@ private theorem pair_exists {i j : Fin (n+1)} (h : i ≠ j) : ∃ l : Fin n, j =
   obtain ⟨l,hl⟩ := Fin.exists_succ_eq_of_ne_zero hn
   exact ⟨l, by rw [skip, hl, Equiv.swap_apply_self]⟩
 
-private theorem spread_step {z : Cell (n+2) → ℂ} (hu : ∀ e, ‖z e‖ = 1)
+theorem spread_step {z : Cell (n+2) → ℂ} (hu : ∀ e, ‖z e‖ = 1)
     (hs : Spread z δ) {M : ℝ} (hm : 0 ≤ M) (hb : ∀ p : Cuts n, modulus (z ∘ retain p) ≤ M) :
     modulus z ≤ exp (-(δ^2 / 8)) * M := by
   obtain ⟨j,l,hjl,h⟩ := hs
