@@ -41,5 +41,6 @@ public import Sudoku.MaskRate
 public import Sudoku.MeshWindow
 public import Sudoku.MiddleEnergy
 public import Sudoku.LimitedEnergy
+public import Sudoku.HighTrace
 public import Sudoku.Fourier
 public import Sudoku.Submatrices

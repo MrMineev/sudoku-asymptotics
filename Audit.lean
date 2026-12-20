@@ -222,6 +222,10 @@ run_cmd do
       ``Sudoku.Network.Masking.bulk_frame, ``Sudoku.Network.Masking.bulk_window,
       ``Sudoku.Network.Masking.bulk_energy, ``Sudoku.Network.Masking.W_remaining,
       ``Sudoku.Network.Masking.statement_of_remaining,
+      ``Sudoku.SymbolAction.fresh_diff, ``Sudoku.SymbolAction.high_differences,
+      ``Sudoku.SymbolAction.movable_rank, ``Sudoku.SymbolAction.high_rank,
+      ``Sudoku.SymbolAction.layer_rank, ``Sudoku.SymbolAction.high_form,
+      ``Sudoku.SymbolAction.high_transition, ``Sudoku.SymbolAction.high_transition_eigen,
       ``Sudoku.balance_inversion, ``Sudoku.band_iff_fourier, ``Sudoku.permanent_ratio,
       ``Sudoku.permanent_ne_zero, ``Sudoku.column_flatness, ``Sudoku.row_flatness,
       ``Sudoku.exchange_column, ``Sudoku.exchange_row, ``Sudoku.normalized_minor] do
