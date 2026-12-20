@@ -95,6 +95,42 @@ theorem LocalLaw.stable_partial (h : LocalLaw x p c r) (s : Stable c r f) (S : F
     simp only [he,sum_sub_distrib,one_div,← div_eq_mul_inv] at hb
     exact hb
 
+theorem LocalLaw.partial_step (h : LocalLaw x p c r) (s : Stable c r f)
+    (hj : j ∉ S) {y : J → ℂ} (hy : inside c r y) (he : y j = c) :
+    ‖partialAvg x p (insert j S) f y - partialAvg x p S f y‖ ≤
+      ‖partialAvg x p S f y‖ / 2 := by
+  rw [h.partial_insert hj]
+  have ht := h.close_avg (g := fun t ↦ partialAvg x p S f (update y j t))
+    ((h.stable_partial s S).line h j hy)
+  simpa only [← he,update_eq_self] using ht
+
+theorem LocalLaw.dominated (h : LocalLaw x p c r) (s : Stable c r f)
+    {g : (J → ℂ) → ℂ} (hg : regular c r g) {A : ℝ} (ha : 0 ≤ A)
+    (hb : ∀ y, inside c r y → ‖g y‖ ≤ ‖f y‖ * A)
+    (S : Finset J) (hz : inside c r z) :
+    ‖partialAvg x p S g z‖ ≤ ‖partialAvg x p S f z‖ * A := by
+  induction S using Finset.induction_on generalizing z with
+  | empty => simpa only [h.partial_empty] using hb z hz
+  | @insert j S hj ih =>
+    let F := fun a ↦ partialAvg x p S f (update z j a)
+    let G := fun a ↦ partialAvg x p S g (update z j a)
+    have hs := h.stable_partial s S
+    have hn (a) (hw : a ∈ ball c (64*r)) : F a ≠ 0 := hs.nz _ (hz.update_mem hw)
+    have ht := h.weighted (g := F) (hn c (mem_ball_self (by linarith [h.pos])))
+      (hs.line h j hz)
+    have hd : DifferentiableOn ℂ (fun a ↦ G a / F a) (ball c (64*r)) :=
+      (h.partial_regular hg S z hz j).div (hs.analytic z hz j) hn
+    have hu := ht.bound hd ha (fun a hw ↦ by
+      rw [norm_div,div_le_iff₀ (norm_pos_iff.mpr (hn a hw)),mul_comm]
+      exact ih (hz.update_mem hw))
+    have he (i) : p i * F (x i) * (G (x i) / F (x i)) = p i * G (x i) := by
+      by_cases hi : p i = 0
+      · simp [hi]
+      rw [mul_assoc,mul_div_cancel₀ _ (hn _ (h.mem hi))]
+    simp only [he] at hu
+    rw [h.partial_insert hj,h.partial_insert hj]
+    exact hu
+
 theorem LocalLaw.stable_ratio (h : LocalLaw x p c r) (s : Stable c r f)
     (hj : j ∉ S) (hz : inside c r z) {w : ℂ} (hw : w ∈ ball c (64*r)) :
     ‖partialAvg x p S f (update z j w) / partialAvg x p (insert j S) f z‖ ≤ 3 := by
