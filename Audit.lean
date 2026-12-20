@@ -208,6 +208,12 @@ run_cmd do
       ``Sudoku.Network.Masking.frequency_rescale, ``Sudoku.Network.Masking.gauge_distance,
       ``Sudoku.Network.Masking.uniform_window, ``Sudoku.Network.Masking.large_piece,
       ``Sudoku.Network.Masking.window_reduction,
+      ``Sudoku.Network.Masking.small_mark, ``Sudoku.Network.Masking.small_energy,
+      ``Sudoku.Network.Masking.mask_mass, ``Sudoku.Network.Masking.small_joint,
+      ``Sudoku.Network.Masking.pivot_rotation, ``Sudoku.Network.Masking.pivot_sum,
+      ``Sudoku.Network.Masking.damping_average, ``Sudoku.Network.Masking.small_piece,
+      ``Sudoku.Network.Masking.middle_energy, ``Sudoku.Network.Masking.W_outside,
+      ``Sudoku.Network.Masking.statement_of_outside,
       ``Sudoku.balance_inversion, ``Sudoku.band_iff_fourier, ``Sudoku.permanent_ratio,
       ``Sudoku.permanent_ne_zero, ``Sudoku.column_flatness, ``Sudoku.row_flatness,
       ``Sudoku.exchange_column, ``Sudoku.exchange_row, ``Sudoku.normalized_minor] do

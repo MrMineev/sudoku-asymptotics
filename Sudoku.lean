@@ -39,5 +39,6 @@ public import Sudoku.AgreementProjection
 public import Sudoku.MaskFrequency
 public import Sudoku.MaskRate
 public import Sudoku.MeshWindow
+public import Sudoku.MiddleEnergy
 public import Sudoku.Fourier
 public import Sudoku.Submatrices
