@@ -276,6 +276,12 @@ run_cmd do
       ``Sudoku.Compression.few_rows, ``Sudoku.Compression.high_rows,
       ``Sudoku.Compression.W_small, ``Sudoku.Compression.W_of_smallTotal,
       ``Sudoku.Compression.statement_of_smallTotal,
+      ``Sudoku.Mesh.absolute_tail, ``Sudoku.Network.Masking.crude_joint,
+      ``Sudoku.Network.Masking.lowCost_small, ``Sudoku.Network.Masking.low_tail,
+      ``Sudoku.Network.Masking.observable_invariant, ``Sudoku.Network.Masking.observable_eq,
+      ``Sudoku.Network.Masking.central_piece, ``Sudoku.Network.Masking.small_table,
+      ``Sudoku.Network.Masking.bounded_small, ``Sudoku.Network.Masking.small_of_table,
+      ``Sudoku.Network.Masking.statement_of_table,
       ``Sudoku.balance_inversion, ``Sudoku.band_iff_fourier, ``Sudoku.permanent_ratio,
       ``Sudoku.permanent_ne_zero, ``Sudoku.column_flatness, ``Sudoku.row_flatness,
       ``Sudoku.exchange_column, ``Sudoku.exchange_row, ``Sudoku.normalized_minor] do
