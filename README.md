@@ -505,8 +505,20 @@ C^A & A\le m,\\
 \end{cases}
 $$
 In particular `window_sum` gives a geometric tail between
-$(2C)^4m$ and $m^3/(2C)^4$ at fixed frequency. The low and high
-ends still need sharper bounds, as does the sum over frequencies.
+$(2C)^4m$ and $m^3/(2C)^4$ at fixed frequency.
+
+**Summing over large permanents.** For any $R\ge0$, a phase with
+$|\operatorname{per} z|/m!\ge e^{-R}$ admits row and column rotations
+with deviation at most $128(R+1)$. These leave the marginal-centred
+Fourier vector unchanged. Write $T=$ `threshold R` for the resulting
+uniform value of $(2C)^4$ at that deviation bound. The absolute
+Fourier sum divided by the skeleton count costs at most
+$\exp(10m\log m)$ eventually, by `Mesh.absolute_loss`.
+For $L\ge\max(10,100m\log m,Tm)$ and $TU\le m^3$,
+`Masking.window_reduction` therefore bounds the square root of the
+marked energy on $L\le A<U$ by $e^{-L/10}$ plus the norm of the
+sum on the complementary frequencies, with arbitrary centres there.
+The complementary sum and the two ends of the degree range remain open.
 
 ## Build
 
