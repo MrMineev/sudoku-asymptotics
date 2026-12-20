@@ -45,5 +45,6 @@ public import Sudoku.HighTrace
 public import Sudoku.HighDecay
 public import Sudoku.ExposedEnergy
 public import Sudoku.CoverSpan
+public import Sudoku.SparseCost
 public import Sudoku.Fourier
 public import Sudoku.Submatrices
