@@ -369,6 +369,11 @@ run_cmd do
       ``Sudoku.Rect.modelTerm_eq, ``Sudoku.Rect.modelTerm_map, ``Sudoku.Rect.model_agrees,
       ``Sudoku.Rect.sum_patterns, ``Sudoku.Rect.arithmetic_compressed,
       ``Sudoku.Rect.statement_of_compressed,
+      ``Sudoku.Rect.clearBase_large, ``Sudoku.Rect.LowDegree.bound,
+      ``Sudoku.Rect.compressed_of_degree, ``Sudoku.Rect.Circuit.ev_match,
+      ``Sudoku.Rect.Circuit.ev_exponential, ``Sudoku.Rect.Circuit.ev_moments,
+      ``Sudoku.Rect.Circuit.ev_jet, ``Sudoku.Rect.Circuit.ev_cumulant,
+      ``Sudoku.Rect.Circuit.residual_represents, ``Sudoku.Rect.Circuit.compressed_of_residual,
       ``Sudoku.balance_inversion, ``Sudoku.band_iff_fourier, ``Sudoku.permanent_ratio,
       ``Sudoku.permanent_ne_zero, ``Sudoku.column_flatness, ``Sudoku.row_flatness,
       ``Sudoku.exchange_column, ``Sudoku.exchange_row, ``Sudoku.normalized_minor] do
