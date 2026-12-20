@@ -23,5 +23,6 @@ public import Sudoku.FixedPatterns
 public import Sudoku.CompressedJets
 public import Sudoku.BandEstimate
 public import Sudoku.GraphSum
+public import Sudoku.GraphEnergy
 public import Sudoku.Fourier
 public import Sudoku.Submatrices

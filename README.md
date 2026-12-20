@@ -335,9 +335,20 @@ equivalent to $Q\to1$ without any hypotheses. One sufficient condition,
 [`GraphEstimate`](Sudoku/GraphSum.lean), is that for some constant $C$,
 eventually the sum of absolute diagram weights with $a$ active bands and
 $b$ active stacks is at most $(C/m)^{a+b}$ for all $2\le a,b\le m$.
-The spectral energy bound and its application to these weights remain
-to be proved. Lean already shows that this estimate implies
-$|Q-1|\le 4(C/m)^4$ for all sufficiently large $m$.
+This estimate implies $|Q-1|\le 4(C/m)^4$ for all sufficiently large $m$.
+
+[GraphEnergy](Sudoku/GraphEnergy.lean) proves `GraphEstimate` if the
+degree weights $w_0=w_1=0,w_2,\ldots,w_m$ satisfy two bounds:
+
+* $\sum_d\binom md w_d^2\le R^2$;
+* each diagram is bounded in absolute value by $(c/m)^{a+b}$ times the
+  product of the weights at its active vertices.
+
+Here $R,c$ must be uniform in $m$. For fixed active sets, Cauchy–Schwarz
+separates the two sides. Restricting neighbours to $b$ stacks costs at most
+$(b/m)^2 R^2$ per band in the squared sum. Summing over supports uses
+$\binom ma(b/m)^a\le e^b$ and its transpose, giving $C=ecR$.
+Constructing weights with both properties remains open.
 
 ## Build
 
