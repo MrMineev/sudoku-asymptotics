@@ -267,6 +267,11 @@ run_cmd do
       ``Sudoku.Pinning.price_charge, ``Sudoku.Pinning.mask_energy,
       ``Sudoku.Pinning.tilted_rows, ``Sudoku.Pinning.bill_sum,
       ``Sudoku.Pinning.pin_joint, ``Sudoku.Pinning.coarse_joint,
+      ``Sudoku.Pinning.best_exists, ``Sudoku.Pinning.Best.minors,
+      ``Sudoku.Pinning.Best.aligned, ``Sudoku.Pinning.Best.row_sum,
+      ``Sudoku.Pinning.exact_estimate, ``Sudoku.Pinning.deleted_sum,
+      ``Sudoku.Pinning.Best.frequency, ``Sudoku.Pinning.lifted_mesh,
+      ``Sudoku.Pinning.minor_mass_small, ``Sudoku.Pinning.pool_mesh,
       ``Sudoku.balance_inversion, ``Sudoku.band_iff_fourier, ``Sudoku.permanent_ratio,
       ``Sudoku.permanent_ne_zero, ``Sudoku.column_flatness, ``Sudoku.row_flatness,
       ``Sudoku.exchange_column, ``Sudoku.exchange_row, ``Sudoku.normalized_minor] do
