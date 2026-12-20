@@ -1,0 +1,50 @@
+\section{The band variance and the first cycle correction}\label{sec:extra}
+These refinements are not needed for Theorem~\ref{main}. Sample $m$
+column words independently with law $u$. They specify the column
+contents of every box in one band. Let $f_{\rm band}$ count the
+fillings with those contents and with all band rows valid. Set
+$F=f_{\rm band}/\E_{u^{\otimes m}}f_{\rm band}$.
+
+\begin{corollary}[Band variance and first correction]\label{cor:extra}
+\begin{equation}\label{extra}
+ \operatorname{Var}_{u^{\otimes m}}F=\frac{1+o(1)}{4m^2},\qquad
+ Q=1+\frac{1+o(1)}{8m^4}.
+\end{equation}
+\end{corollary}
+The second expansion is relative to the \emph{exact} band count. The error when using \eqref{band} is larger than this correction.
+
+\paragraph{The pair eigenvalue of the skeleton.}
+Let $\mathsf P$ be the transition from one row of a uniform skeleton to another. On the centred pair indicators $I_{ij}-1/(m+1)$, where $I_{ij}(x)=\one_{x(i)=x(j)}$, it acts by a scalar: the conditional expectation of the output indicator depends only on equality of the input letters. They span the entire letter-invariant degree-two space by averaging over letter permutations. Its dimension is $M$, since in the permutation representation on unordered pairs only the $(N-2,2)$ constituent survives (the sum at each fixed position is constant). Direct orthogonal sampling gives $K=-1/m$ there.
+
+Use $g=I_{12}-I_{13}-I_{42}+I_{43}$. Its squared norm is $4/m+O(m^{-2})$ since two distinct equality tests have joint probability $O(m^{-2})$ under balance. In the normalized tilted law of one permutation from the small-degree calculation let $p_{yz}$ be the joint probability for two specified rows and $u_y,v_z$ the two marginals. The product expectation of $g$ in the two rows under four independent tilted permutations is exactly
+\[
+ 4\sum_{y,z}(p_{yz}-u_yv_z)^2 .
+\]
+Indeed $g$ is the scalar product of the two independent differences of letter basis vectors at positions $(1,4)$ and $(2,3)$. These are algebraic squares, not absolute squares.
+
+On the good contours, the diagonal $p_{yy}=0$ and $u_y=W_{iy}(1+O(1/m))/m$, with the same formula for $v_y$ in its row. For $y\ne z$ we have $p_{yz}=u_yv_z+O(m^{-3})$. To justify the precision, for submatrices with one or two rows and columns removed the ratios of permanents on exchanging one line are $1+O(1/m)$ by the minor recurrence in Step~1 of Proposition~\ref{prop:Eprime}. In expanding the full matrix or its first minor along the next row, all the cofactors consequently have this relative precision, while the sum of the row is $m+O(1)$ and its absolute sum $O(m)$. This proves the stated marginal estimates. Since all but $o(m)$ entries in each row are $1+o(1)$, the diagonal contribution to the sum is $(1+o(1))/m^3$, and the off-diagonal part is $O(m^{-4})$.
+
+The normalized contour measure has mass $1+o(1)$ and bounded total variation by the balance calculation; the excluded tails are exponentially small also with these four marked positions. Thus the eigenvalue $\lambda_*=\langle g,\mathsf P g\rangle/\|g\|^2$ is $(1+o(1))/m^2$.
+
+\paragraph{Using the whole spectral bound.}
+For $t\ge3$, $\|K|_{U_t}\|=O(m^{-3/2})$: the HS estimate before the final diagonal rescaling in \eqref{frame} bounds every eigenvalue on $U_t$ because the images of the subset lifts span that level after projection. Check the endpoints of $3\le t\le c N$ by log-convexity for small fixed $c$, and use \eqref{high} above. Thus off constants $\|K\|\le1/m$ for large $m$. We have $F=K^{\otimes m}f$, by sampling the column words of a uniform band given its row words. Indeed all column words have equal
+probability before the row constraints; their density after conditioning
+on those constraints is both $F$ and $K^{\otimes m}f$.
+
+Its variance uses $K^2$ instead of $|K|$ in \eqref{goal}, omitting the constant. With three or more active rows this costs at most $m^{-3}\cW$. Two active rows of different degrees cannot couple by symbol symmetry (the two-row tensor intertwines the symbol representations). If both degrees exceed two the same $O(m^{-3}\cW)$ bound applies. The pair contribution is
+\[
+ \binom m2 M\,\lambda_*^2 m^{-4}\sim (4m^2)^{-1}.
+\]
+
+\paragraph{The four-cycle.}
+By \eqref{graphs} the sum for $a+b\ge5$ is $O(m^{-5})$. Each remaining
+nonempty term is a four-cycle. Regard $\tau_2$ as an operator and put
+$U=\tau_2\operatorname{sgn}(K_0)$. Contracting around the cycle gives
+$\tr U^4$. On the pair space $U$ acts by $-\lambda_*/m$, so the
+contribution of that space from all cycles is
+\[
+ \binom m2^2 M(\lambda_*/m)^4\sim\frac1{8m^4}.
+\]
+
+On the higher degrees the squared HS norm is $O(m^{-2})$ since $\binom m2 w_2^2\le\cW$, and each nonzero singular value has multiplicity $\Omega(N^3)$ by the same dimension argument as before, now starting at degree three. The absolute fourth trace there is at most the product of squared HS and squared operator norms, $O(m^{-10})$. Multiplying by $\binom m2^2$ gives \eqref{extra}.
+\qed

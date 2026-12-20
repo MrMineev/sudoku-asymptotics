@@ -1,0 +1,12 @@
+*.aux
+*.log
+*.toc
+*.loe
+*.fls
+*.fdb_latexmk
+*.out
+/band.pdf
+/cycle.pdf
+/marks.pdf
+/strip.pdf
+/whole.pdf

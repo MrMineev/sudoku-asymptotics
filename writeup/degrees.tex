@@ -1,0 +1,302 @@
+\section{The symbol degree of a word}\label{sec:frame}
+The graph counts boxes, but a test of one box can involve anything
+from two symbols to all $N$. To distinguish these cases we resolve
+functions of a word by the number of positions needed to describe them.
+Write $J_q$ for the $q\times q$ all-ones matrix, or $J$ when its
+size is clear. Set $(n)_k=0$ for integers $k>n\ge0$.
+For a square matrix $A$ of size $q$, its permanent is
+$\per A=\sum_{\sigma}\prod_{i=1}^q A_{i,\sigma(i)}$, summed over
+permutations of $[q]$. Its normalized permanent is $\per A/q!$.
+We use $C,c$ for positive absolute constants, not necessarily the same
+at each occurrence. A subscript indicates dependence on a fixed parameter.
+
+\subsection{The decomposition}
+For $0\le t\le N$, let $V_t$ be the span of all functions on $X$ that depend on at most $t$
+specified positions. Put $U_0=V_0$ and $U_t=V_t\ominus V_{t-1}$ for $t>0$.
+For example, a single test $x(s)=y$ belongs to $V_1$, whereas the
+centred test that two symbols receive the same letter belongs to $U_2$.
+Let $\Pi_{U_t}$ be the orthogonal projection onto $U_t$.
+
+The symmetric group on $[N]$ acts by permuting symbol positions. We use
+the standard partition notation for its irreducible modules, writing
+$\lambda=(\lambda_1,\lambda_2,\ldots)$ for the nonincreasing row
+lengths of a partition of $N$, and $d_\lambda$ for the dimension of
+the module of shape $\lambda$
+\cite{Sagan,FH}. An isotypic component is the sum of all copies of one
+irreducible module.
+
+\begin{lemma}[Symbol degree and minimum dimension]\label{lem:dim}
+The space $U_t$ consists of the isotypic components in $L^2(u)$ with
+$\lambda_1=N-t$. It is preserved by $K$, which vanishes on $U_1$.
+For large $m$, every nonzero invariant subspace of mean-zero,
+letter-invariant functions under symbol permutations has dimension at
+least $M=N(N-3)/2$. At $t\ge\delta N$ every constituent has dimension
+at least $\exp(c_\delta N)$ for fixed $\delta>0$.
+\end{lemma}
+\begin{proof}
+Functions on a specified subset are fixed by permutations of its
+complement. By branching, a shape has such fixed vectors exactly when
+$\lambda_1\ge N-t$. Taking all translates includes every such copy;
+subtracting $V_{t-1}$ gives equality. All shapes have at most $m$ rows
+by Young's rule. The operator $K$ commutes with symbol permutations.
+Averaging over letter names sends every single-position test to a
+constant, so $U_1$ has no letter-invariant part and $K$ kills it.
+For $2\le t\le N/4$ the hook formula gives, with $\bar\lambda$ the
+shape after removing the top row and $b_j$ its column lengths,
+\[
+ d_\lambda\ge\binom Nt d_{\bar\lambda}\exp(-t/(N-2t+1)),
+\]
+since the extra factors in the top hook product are $1+b_j/(N-t-j+1)$
+with $\sum b_j=t$, $b_j=0$ for $j>t$. At $t=2$ the two dimensions
+are $M$ and $M+1$; for $3\le t\le N/4$ the bound is $\Omega(N^3)$.
+For $t\ge\delta N$, if $\lambda_1<N/4$ all hooks are at most $N/4+m$.
+Otherwise the top hook product is at most $(\lambda_1+m)!/m!$ and
+the remaining product at most $t!$. Stirling's formula gives the
+exponential lower bound in either case.
+\end{proof}
+
+For each list $\mathbf t=(t_1,\ldots,t_m)\in\{0,\ldots,N\}^m$ define
+the energy $\mathcal E(\mathbf t)$ by the inner product below.
+\begin{lemma}[Nonnegative energy decomposition]\label{lem:energy}
+\begin{equation}\label{energy}
+ 1+\cW=\sum_{\mathbf t}\mathcal E(\mathbf t),\qquad
+ \mathcal E(\mathbf t)=
+ \left\langle f,\left(\bigotimes_{i=1}^m |K|\Pi_{U_{t_i}}\right)f\right\rangle .
+\end{equation}
+Every term is nonnegative and vanishes if any $t_i=1$.
+\end{lemma}
+\begin{proof}
+Insert $\sum_t\Pi_{U_t}=I$ in every factor of~\eqref{goal}.
+By Lemma~\ref{lem:dim} these projections commute with $|K|$,
+so each product is positive semidefinite and the degree-one factor
+is zero.
+\end{proof}
+We call $A=\sum_i t_i$ the
+\emph{total degree}. The estimates will be applied in this order:
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Range & Method\\ \midrule
+$A\ge\epsilon m^3$ & Projection onto large representations (\S\ref{sec:macro})\\
+$A\le m^{1.02}$ & Deformed Fourier integral (\S\ref{sec:low})\\
+$m^{1.02}<A<\epsilon m^3$ & Real Fourier integral (\S\ref{sec:rest})\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here $\epsilon>0$ will be a sufficiently small fixed constant. The
+exponent $1.02$ is chosen strictly between $1$ and the Fourier tail
+exponent $1.05$.
+
+\subsection{A fourth-trace estimate}
+\begin{lemma}[Decay at high symbol degree]\label{lem:trace}
+For every fixed $\delta>0$ there exists $c_\delta>0$ such that
+\begin{equation}\label{high}
+ \|K|_{U_t}\|\le e^{-c_\delta N}\quad(t\ge\delta N).
+\end{equation}
+\end{lemma}
+\begin{proof}
+If $\mu$ is an eigenvalue on a shape $\lambda$, then
+$d_\lambda|\mu|^4\le\tr K^4$. In view of the dimension bound it suffices
+to show $\log\tr K^4=o(N)$.
+
+Run the stationary walk for two steps, with endpoints $x,z$. Let
+$B_{ij}=|\{s:x(s)=i,\ z(s)=j\}|$. Conditional on the middle word, each of
+its $m$ fibres independently induces a uniform permutation between the
+letters of $x$ and $z$. Thus $B$ is a sum of $m$ independent permutation
+matrices. Regard its entries as edge multiplicities, with each edge
+labelled by its symbol. A common neighbour of $x,z$ assigns letters to
+these edges, once at each endpoint. Hence the number $c(B)$ of ordered
+decompositions into perfect matchings satisfies
+\[
+ K^2(x,z)=\frac{c(B)}{(m!)^{2m}},\qquad
+ \tr K^4=|X|\E K^2(x,z)=\frac{N!}{(m!)^{3m}}\E c(B).
+\]
+For fixed small $\eta$, except with probability $\exp(-\Omega_\eta(N\log m))$ at most $\eta m$ rows have an entry above $\eta m$. Indeed prescribe the offending rows, columns and sets of permutations hitting them, at cost $e^{O(N+m\log m)}$ choices, and use $1/(m)_a\le(e/m)^a$ for $a$ prescribed images.
+
+At residual degree $d$, row maximum bounded by $L_i=\min(d,\max_j B_{ij})$, the log number of labelled perfect matchings is at most
+\[
+ \sum_i\int_0^1\log(L_i+(d-L_i)s)\,ds
+ =\sum_i\left(\log d-1+\frac{(L_i/d)\log(d/L_i)}{1-L_i/d}\right).
+\]
+Expose a uniform matching by independent row priorities; given the matching and a row's priority, all edges to its matched column are available and each other column is available with probability $s$. Use entropy and Jensen, with the quotient at one defined by continuity. At each stage the decomposition tree branches into at most
+the stated number of choices, uniformly over the previous choices.
+Sum over $d$: exceptional rows and $d\le\sqrt\eta m$ cost at most $(\eta+\sqrt\eta)N$ in correction, the others $O(\sqrt\eta\log(1/\eta))N$. The main term cancels the prefactor up to $O(m\log m)$. Use $c(B)\le(m!)^m$ on the exceptional event and let $\eta\downarrow0$.
+\end{proof}
+
+\subsection{An upper bound by marked positions}
+For degrees smaller than a fixed proportion of $N$ we need a different
+bound. We resolve each degree into statistics on specified subsets of
+positions. The subsets overlap, so the resulting family is a frame,
+not an orthogonal basis.
+
+For a $t$-subset $S$ of positions write $x|_S$ in increasing order.
+If $y\in[m]^t$ contains $n_a(y)$ copies of letter $a$, its probability
+under restriction of a uniform word is
+$p_t(y)=\prod_a(m)_{n_a(y)}/(N)_t$ by sampling without replacement.
+Let $J_S:L^2(p_t)\to L^2(u)$ lift $g$ to $x\mapsto g(x|_S)$.
+Its image is invariant under $K$ and all symbol-isotypic projections.
+Put $B_t=J_S^* |K|\Pi_{U_t}J_S$. On $U_t$,
+\[
+ \sum_{|S|=t} J_SJ_S^*\ \text{acts on shape }\lambda\text{ by }
+ \binom Nt d_{\bar\lambda}/d_\lambda\ge1.
+\]
+Indeed it is the sum of subgroup averages, central, and the fixed-space dimension follows by branching. The inequality follows from the hook formula. Hence $|K|\Pi_{U_t}\le\sum_S J_SB_tJ_S^*$.
+
+The projection $J_SJ_S^*$ is averaging over permutations of the
+complement of $S$. It commutes with $K$, so its restriction also
+commutes with the spectral absolute value. The following freedom to
+centre the subset statistics will be important after Fourier inversion.
+
+Write $\delta_y$ for the point mass at $y$. In row $i$ we can replace
+$\delta_{x_i(s)}$ by $\delta_{x_i(s)}-q_i$ for \emph{any} complex vector
+$q_i$ fixed across symbols. The reason is that replacing even one
+slot by a constant removes a symbol index.
+
+To see this, use the map with components $B_t^{1/2}J_S^*$ and project
+its target onto the symbol isotypes of degree $t$. This does not
+change the original output: the map intertwines the actions and
+annihilates every other input degree. Use all ordered injections,
+dividing the squared norm by $t!$, with symbol action on indices only.
+A correction ignoring one index lies in the image of the permutation
+module on ordered $(t-1)$-tuples, which has no such isotype by branching.
+Dividing the marginal by $p_t$ on valid words and taking the square
+root operator on the letter coordinates commute with this action.
+The same projection works after integration with varying $q_i$.
+Tensor these statements over rows.
+
+In counting-measure coordinates, scale each moment of $t$ letters by $m^{t/2}$. The quadratic form applied to it is the matrix
+\[
+ L_t=\operatorname{diag}((m^tp_t)^{-1/2})\,\widehat B_t\,
+       \operatorname{diag}((m^tp_t)^{-1/2}),
+\]
+where the hat denotes orthonormal counting coordinates and invalid
+words are zeroed. Explicitly, conjugate $B_t$ by multiplication by
+$\sqrt{p_t}$ on the support of $p_t$. Set $L_0=1$.
+For a list $\mathbf t$, choose $S_i\subseteq[N]$ with $|S_i|=t_i$,
+write $\mathbf S=(S_i)_i$ and use a letter $y_{is}$ at each selected
+position. Under the uniform skeleton law (expectation $\E_f$), set
+\[
+ z_{\mathbf S}((y_{is}))=
+ m^{\sum_i t_i/2}\E_f\prod_i\prod_{s\in S_i}
+ (\one_{\{x_i(s)=y_{is}\}}-q_i(y_{is})).
+\]
+\begin{lemma}[Centred frame inequality and row cost]\label{lem:frame}
+For $1\le t\le N$,
+\begin{equation}\label{frame}
+ \|L_t\|_{\HS}\le(C\sqrt t/m)^{t/2}.
+\end{equation}
+For arbitrary row centres $q_i$, in counting norm,
+\[
+\mathcal E(\mathbf t)
+\le \sum_{\mathbf S}\left\|\left(\bigotimes_i L_{t_i}^{1/2}\right)z_{\mathbf S}\right\|_2^2.
+\]
+\end{lemma}
+\begin{proof}
+The second inequality is the Gram form just derived: dropping the
+final orthogonal projection only increases the squared norm.
+Ordered and unordered sums agree after normalization by the
+factorials, by symmetry under permuting slots.
+
+For~\eqref{frame}, write $[z^k]$ for extraction of the coefficient
+of $z^k$ and $Y_1,\ldots,Y_k$ for an ordered uniform sample of
+distinct letters from $[m]$.
+Here and below absolute constants raised to the power $t$ are harmless. The nonzero $m^tp_t$ lie between $e^{-Ct}$ and $e^{Ct}$. The compression of $K$ to the $t$ slots is independent injective sampling within each input letter. Project its output to top degree: one may replace the sampling measure by the product of centred injective measures on the blocks, since every correction ignores an input position. Extend functions by zero on invalid words. For an injective sample of size $k$, let $b_k$ be the total variation norm (sum of absolute masses) of $\E\bigotimes_{j=1}^k(\delta_{Y_j}-u_m)$, $u_m$ uniform. We have $b_1=0$ and
+\[
+ b_k\le \frac{2^k k!}{(m)_k}[z^k]\exp\left(m\sum_{j\ge2}z^j/j\right)
+ \le(C\sqrt{k/m})^k.
+\]
+To see this, expand the restriction to distinct samples by
+M\"obius inversion on set partitions. A block of size $j$ has absolute
+coefficient $(j-1)!$ and $m$ choices of its common letter. The sum over
+a singleton block vanishes by centring. Each tensor of centred point
+masses has $\ell^1$ norm at most $2^k$. The exponential formula for
+the remaining blocks gives the coefficient above. Bound it by evaluating at $z=\sqrt{k/m}/2$.
+
+Each centred transition entry is bounded by $(2e/m)^t$ by expansion. Its squared HS norm is thus at most
+\[
+ C^t m^{-t} t![z^t]\left(\sum_{k=0}^m b_k z^k/k!\right)^m
+ \le (C\sqrt t/m)^t.
+\]
+Indeed the series is at most $e^{Cz^2/m}$ for $z\ge0$ by comparison with $\sum_{k\ge2}(Ce z/\sqrt{mk})^k$ (use Cauchy--Schwarz with weights $2^{-k}$ for large argument); take $z=\sqrt t$. Orthogonal projection and spectral absolute value do not increase this bound, proving \eqref{frame}.
+
+\end{proof}
+\subsection{One distinguished position}
+The following refinement applies when a position is the only link
+between two rows. In the matrix entries of $L_t$, the row and column
+indices each contain $t$ letters. We call these two lists the two
+\emph{replicas}. To flatten a tensor means to group its indices into
+two lists and regard it as a matrix between the corresponding spaces.
+
+\begin{lemma}[One-slot flattening]\label{lem:leg}
+For each fixed $T_0$, $2\le t\le T_0$, flatten $L_t$ as a tensor with one leg consisting of the two replica letters at one slot, the rest on the other side. Its operator norm is at most
+\begin{equation}\label{leg}
+ (C_{T_0}/m)\|L_t\|_{\HS}.
+\end{equation}
+\end{lemma}
+Indeed $\widehat B_t$ has rank bounded by the number of partitions of $[t]$ by letter invariance. Each unit eigenvector of nonzero eigenvalue is invariant under simultaneous relabelling of its letters. Its one-slot flattening restricted to mean-zero letters has operator norm at most $1/\sqrt{m-1}$ by irreducibility. Its constant component has norm $O_{T_0}(1/m)$: summing against $\sqrt{p_t}$ in that slot gives zero by top degree, and $m^tp_t=1+O_{T_0}(1/m)$ uniformly. The diagonal rescaling changes a unit vector by $O_{T_0}(1/m)$. Apply these bounds to both copies in the rank-one expansion, then Cauchy--Schwarz over the bounded rank.
+
+\section{Many words of large degree}\label{sec:macro}
+\begin{proposition}[Many high words]\label{prop:macro}
+For fixed $\delta,\xi>0$,
+\[
+ \sum_{\mathbf t:\,|\{i:t_i\ge\delta N\}|\ge\xi m}\mathcal E(\mathbf t)
+ \le e^{-c_{\delta,\xi}m^3}
+\]
+for all sufficiently large $m$.
+\end{proposition}
+The bound \eqref{high} alone would have to compete with $\|f\|^2$,
+which can be exponential on the same scale. The extra information is
+that a shape either has very large dimension, or most of its boxes lie
+in its first few rows. In the second case we can bound the projection
+of the permutation tensor itself.
+
+\subsection{Low-rank projections of a permutation tensor}
+Use $V=\C^m$ with standard basis $e_1,\ldots,e_m$ and the counting
+inner product. In the unrestricted uniform product space the orthonormal
+coordinates of the single-symbol permutation density are
+\[
+ v=\frac{m^{m/2}}{m!}\sum_{\pi}e_{\pi(1)}\otimes\cdots\otimes e_{\pi(m)} .
+\]
+\begin{lemma}[Projection of a uniform permutation]\label{lem:projection}
+For orthogonal projections $P_i$ of ranks at most $\sqrt m$, except on at most $\alpha m$ factors with arbitrary orthogonal projections,
+\begin{equation}\label{lowrank}
+ \left\|\bigotimes_i P_i\,v\right\|\le \exp((o_{\alpha\to0}(1)+o_m(1))m).
+\end{equation}
+\end{lemma}
+The meaning is that the limiting upper exponent can be made arbitrarily small by reducing $\alpha$. Let $P$ project onto the eigenspaces above $\tau$ of $m^{-1}\sum P_i$, of rank at most $(\alpha+m^{-1/2})m/\tau$. Expand the input slots into $P$ and $I-P$. For at most $\gamma m$ complementary slots, discard the output projections. By symmetry in each of the two sets of slots, the squared norm is bounded by
+\[
+ \binom{\operatorname{rank}P+m}{m}\binom{m+\lfloor\gamma m\rfloor}{\lfloor\gamma m\rfloor}.
+\]
+Indeed integrate the squared scalar product with repeated unit vectors in each subspace, using the sphere resolution of the symmetric power (unitary invariance and trace), then use the Carlen--Lieb--Loss permanent inequality~\cite{CLL} $|\langle v,\bigotimes z_i\rangle|\le1$ for unit vectors.
+
+For the other terms let $z_1,\ldots,z_m$ be independent uniform phases.
+Set $w=m^{-1/2}(z_1,\ldots,z_m)$. In the following expectation only
+tensors using each letter exactly once survive:
+\[
+ v=\frac{m^m}{m!}\E\left[\overline{\prod_j z_j}\,w^{\otimes m}\right].
+\]
+For any $l>\gamma m$ complementary slots, the product of the norms of their images is at most $(\tau/\gamma)^{l/2}$ by the arithmetic-geometric mean, since $\sum_i\|P_i(I-P)w\|^2\le m\tau$. First take $\gamma$ small, then $\tau$ so small the latter terms even summed over $2^m$ choices are exponentially small, then $\alpha$ small. The entropy cost of choosing at most $\gamma m$ slots tends to zero per factor. This proves \eqref{lowrank}.
+
+\subsection{Projection onto shapes}
+\begin{proof}[Proof of Proposition~\ref{prop:macro}]
+Decompose each word by shapes in $V^{\otimes N}$ and set $r=\lfloor\sqrt m\rfloor$. Call a shape wide-tail if $s=\sum_{j>r}\lambda_j>\beta N$. Such shapes have $\log d_\lambda\ge c\beta N\log m$ for fixed $\beta>0$ and large $m$: hooks in the tail are at most $N/r+m$, the others at most $N+m$. Thus on a wide-tail shape the norm of $K$ is at most $\exp(-c'\beta N\log m)$ by the fourth trace. If at least $\beta m$ shapes are wide-tail, use $\|f\|^2=|X|^m/T\le e^{O(m^3)}$
+by \eqref{counts} and Theorem~\ref{thm:T}. The spectral saving is then
+$\exp(-\Omega_\beta(m^3\log m))$.
+
+For the other shape tuples we show that the squared projected norm of $f$ has upper log at most $(o_{\beta\to0}(1)+o_m(1))m^3$. First work with $v^{\otimes N}$. The projection onto shape $\lambda$ is dominated in positive order by
+\[
+ d_m(\lambda)\int U^{\otimes N} R_s (U^*)^{\otimes N}\,dU ,
+\]
+where $d_m(\lambda)$ is the dimension of the unitary module, $U$ is Haar and $R_s$ retains words with at most $s$ letters outside the first $r$. Indeed $R_s$ commutes with permutations, and its range contains the highest weight line of weight $\lambda$ in the unitary factor, so Schur--Weyl duality and trace prove the assertion. Use identity on wide-tail rows. The cost per remaining row satisfies
+\[
+ d_m(\lambda)\le (N+m)^{rm}\binom{m^2+s-1}{s}^{1/2}.
+\]
+Use Weyl's dimension formula for pairs involving the first $r$ rows and the Cauchy identity (dimension of $\operatorname{Sym}^s(\C^{m-r}\otimes\C^{m-r})$) for the rest.
+
+Expand the $R_s$ by sets of exceptional slots, costing $\exp((o_{\beta\to0}(1)+o_m(1))m^3)$ choices. At most $2\beta m^3$ slots are exceptional including the wide-tail rows. At all but $\sqrt{2\beta}\,N$ symbols use \eqref{lowrank} with $\alpha=\sqrt{2\beta}$, and elsewhere $\|v\|\le e^{m/2}$. This proves the bound for $v^{\otimes N}$.
+
+Restriction to balanced rows commutes with the shape projections, and the coordinate conversion to $f$ costs at most $1/\bal=e^{O(N\log m)}$ in norm. In fact if $q=|X|/m^N$ is the probability of balance for a single
+uniform word, restriction followed by conversion to the orthonormal
+coordinates for $u^{\otimes m}$ multiplies the vector by $q^{m/2}/\bal$.
+Finally there are at most $(N+1)^{m^2}$ shape tuples. For fixed $\xi,\delta$, choose $\beta$ small enough and apply \eqref{high} on the $\xi m$ rows. This proves the assertion.
+\end{proof}

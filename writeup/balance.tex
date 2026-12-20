@@ -1,0 +1,249 @@
+\section{Conditioning on balance}\label{sec:balance}
+Until now we could estimate a marked permutation separately at
+each symbol. Conditioning destroys that independence. The device
+that restores it is the identity
+$\int_{-\pi}^{\pi}e^{ijx}\,dx/(2\pi)=\one_{\{j=0\}}$ for integers $j$.
+We apply it once to each required letter count. Write
+$\T=\mathbb R/(2\pi\mathbb Z)$, with probability measure
+$dx/(2\pi)$ on each circle. For a positive integer $a$ write
+$\pi_a=e^{-a}a^a/a!$ for the probability that a Poisson variable of
+mean $a$ equals $a$. This scalar is distinct from the random
+permutations indexed by symbols below.
+\subsection{The Fourier identity for the frame}
+Before conditioning, write $\sigma_s$ for the independent permutation
+at symbol $s$. Balance is the event that
+$\sum_s\one_{\{\sigma_s(i)=y\}}=m$ for every $i,y$.
+For $\theta\in\T^{m\times m}$ put $W_{iy}=e^{i\theta_{iy}}$.
+The block matrix $W\otimes J_N$ replaces each entry by an
+$N\times N$ constant block. Define the two characteristic functions
+and their comparison ratio (where $\psi\ne0$) by
+\[
+ \varphi(\theta)=\frac{\per W}{m!},\qquad
+ \psi(\theta)=\frac{\per(W\otimes J_N)}{(m^3)!},\qquad
+ e^{\mathcal{H}}=\frac{\varphi^N}{\psi},\qquad \pi_m=e^{-m}m^m/m!.
+\]
+We use $\mathcal{H}$ itself only with a specified branch of the logarithm.
+In the main text $d\theta$ denotes probability Haar measure unless
+the normalization is written explicitly. Fourier inversion gives
+\begin{equation}\label{inv}
+ \bal=\int e^{-im\sum_{iy}\theta_{iy}}\,\varphi(\theta)^N\,d\theta .
+\end{equation}
+Let $\mathcal A_{\mathbf t}$ apply $\bigotimes_i L_{t_i}^{1/2}$ to
+each component indexed by $\mathbf S$ of sizes $\mathbf t$, and let
+$P_{\mathbf t}$ project the ordered index lists to the symbol degrees
+$\mathbf t$ as in Section~\ref{sec:frame}. Use the ordered-list norm
+with squared weights $1/\prod_i t_i!$. If $M_{s,\mathbf S}$ is the
+tensor in Section~\ref{sec:marks} for column $s$ (equal to $\varphi$
+when unmarked), put
+\[
+ V_{\mathbf t}(\theta)=P_{\mathbf t}\mathcal A_{\mathbf t}
+       \left(\bigotimes_{s=1}^N M_{s,\mathbf S}\right)_{\mathbf S}.
+\]
+Here each tensor is reordered by rows before applying the row operators.
+\begin{lemma}[Fourier inequality for the energy]\label{lem:fourier}
+For any set $\mathcal I$ of degree lists and bounded measurable
+centres depending on the frequency and the row but not the symbol,
+\begin{equation}\label{vector}
+ \left(\sum_{\mathbf t\in\mathcal I}\mathcal E(\mathbf t)\right)^{1/2}
+ \le \frac1{\bal}
+ \left\|\int e^{-im\sum\theta}
+       \bigoplus_{\mathbf t\in\mathcal I}V_{\mathbf t}(\theta)\,d\theta
+ \right\|_2 .
+\end{equation}
+\end{lemma}
+Indeed, with zero centres this follows by inserting the Fourier
+indicator in the definition of $z_{\mathbf S}$ and using independence
+over $s$. With any centres $q_i$ independent of $s$, each extra term
+omits an ordered index in some row and is killed by $P_{\mathbf t}$.
+This argument holds at each $\theta$, even when the centres vary with
+$\theta$. It explains why the projection must be retained until after
+the choice of centres.
+
+\subsection{Estimates used in the integral}
+Theorem~\ref{thm:T} and \eqref{counts} give
+\begin{equation}\label{band}
+ \bal=c_m\exp(-m/2+3/4-1/(12m)+O(m^{-5/4})),\qquad
+ c_m=\frac{(N!)^{2m}}{(m!)^N(m^3)!}=\pi_m^N e^{O(m\log m)}.
+\end{equation}
+A \emph{gauge change} adds $\alpha_i+\beta_y$ to $\theta_{iy}$ modulo
+$2\pi$. It multiplies every permutation weight by the same phase, so
+it preserves both the integrand of \eqref{inv} and $\varphi^N/\psi$.
+Fix $\rho=m^{-1/2+1/20}$, $L_{\rm far}=m^{1-1/20}$. An angle is
+\emph{far} when its distance to $2\pi\mathbb Z$ exceeds
+$\rho$. We distinguish the number of far entries as written from the
+smallest number achievable by a gauge change. Let $\mathcal R$ denote
+the set with at most $L_{\rm far}$ far angles in some gauge.
+Write $\varphi_q$ for the normalized phase permanent at size $q$,
+and $\beta_0$ for the small absolute line bound of Lemma~\ref{lem:err}.
+We use three estimates:
+\begin{enumerate}
+\item At size $n'$ and on the region of phases with every line satisfying $\sum |e^{i\theta}-1|\le \beta_0 n'$ and $|\sum\sin\theta|\le s$ for fixed $s\ge1$, the integral of $|\varphi_{n'}|^{\kappa(n')^2}$ is at most $\pi_{n'}^{(n')^2}e^{Cs^2n'}$ for $1\le\kappa\le2$. This is Lemma~\ref{lem:tailint} at $L=0$.
+\item By Theorem~\ref{thm:tail}, off $\mathcal R$ the integral of $|\varphi|^N$ is $\le\pi_m^N e^{-m^{1+1/20}/30}$. On $\mathcal R$ Theorem~\ref{thm:FY} changes $\varphi^N e^{-im\sum\theta}d\theta$ to
+\[
+ c_m e^{\mathcal{H}} \prod_{ij} \frac{e^{m(e^{i\theta_{ij}}-1-i\theta_{ij})}}{\pi_m}\,\frac{d\theta_{ij}}{2\pi}
+\]
+inside integrals of gauge-invariant functions. This follows by the identical gauge averaging in the comparison formula; here and only here the factors $d\theta/(2\pi)$ are written explicitly.
+\item Let $p_{\rm Pois}(x)=\exp(m(e^{ix}-1-ix))$. Write
+$M_{\rm arc}=\int_{-\rho}^{\rho}p_{\rm Pois}(x)\,dx$ and let $\nu$
+be the probability law with density $p_{\rm Pois}(\theta)\,d\theta/M_{\rm arc}$
+along the curve of Lemma~\ref{lem:P}. Use $\E_\nu$ also for independent
+copies. After comparison, on pieces with at most $L_{\rm far}$ actual far coordinates deform the near coordinates to the positive contour of Lemma~\ref{lem:P}. Both permanents are nonzero in the deformation region. By Theorem~\ref{thm:H} the deformation does not cross a pole. After division by $\bal$, the total variation of the resulting measure, including the pieces left real with more than $L_{\rm far}$ actual far coordinates, is $O(1)$. Indeed the estimate of Proposition~\ref{prop:re} on the contour is $\E_\nu e^{\Re \mathcal{H}}\le e^{-m/2+C}$; for $j$ far coordinates the additional cost is at most $\binom Nj e^{Cj-jm^{1/10}/4}$ by the proof of Theorem~\ref{thm:few}. For more than $L_{\rm far}$ use the proof of Corollary~\ref{cor:many}: the absolute product measure costs at most $\exp(Cm-L_{\rm far}m^{1/10}/4)$ there, while the bound of Proposition~\ref{prop:pt} in the good gauge is $\exp(o(m))$. The latter follows directly from the bound $O(L_{\rm far}+m^2\rho^3+1)$ for $\Re \mathcal{H}$ on real phases in that gauge.
+\end{enumerate}
+
+\subsection{Restricting the squared deviation}
+Here is a useful refinement of item 3. On the deformed pieces set $Z=e^{i\theta}$ entrywise. Scale rows and columns to sums $m$ by Lemma~\ref{lem:scale}, giving $W$ with $W-1=o(1)$ off the exceptional cells and $|W|\le4$. We can restrict $D=\|W-J\|_F^2/m$ to a large absolute constant at a total variation cost $e^{-cN}$. In fact
+\[
+ \|W-J\|_F\le C\|Z-J\|_F .
+\]
+To see this, write $W_{ij}=Z_{ij}e^{a_i+b_j}$ with $\sum a_i=\sum b_j$ and $\|a\|_\infty+\|b\|_\infty=o(1)$ from the scaling lemma. The linearized map at $J$ from $(a,b)$ to the changes of the line means has least singular value at least one on that subspace. The averaged derivative on the segment differs in operator norm by $o(1)$: diagonal terms use the maximum absolute line mean of deviations in modulus, and cross terms have both absolute row and column sums $o(1)$. The original line-mean errors have Euclidean norm at most $\sqrt{2/m}\|Z-J\|_F$, which gives the assertion.
+
+The exceptional cells contribute $O(L_{\rm far})=o(m)$ to $\|Z-J\|_F^2$. On each remaining coordinate of the positive contour the absolute measure has bounded exponential moment for $c m|Z_{ij}-1|^2$, by $d\nu\le 2|p_{\rm Pois}(x)|dx/M_{\rm arc}$ and $|\Im\theta|=O(\rho^2)$ in Appendix~\ref{app:near}. Markov's inequality proves the restriction: the other factors cost $e^{o(N)}$, using the Taylor coefficient bounds $A_k$ (sums of absolute derivatives of order $k$ through a fixed cell, with multiplicity factorials removed) to obtain $\sup\Re \mathcal{H}=o(N)$ by Lemmas~\ref{lem:A} and~\ref{lem:T} ($A_2,A_3,A_4=O(1)$, fixed higher $A_k=O_k(m)$ and uniform truncation), and $O(j)$ variation on the far entries.
+
+\section{Small total degree}\label{sec:low}
+\begin{proposition}[Small degrees after conditioning]\label{prop:small}
+The contribution to \eqref{energy} of $A\le m^{1.02}$ is $O(1)$.
+\end{proposition}
+\begin{proof}
+Apply \eqref{vector} to these degree lists. We split the integral
+according to $\mathcal R$ before estimating its norm.
+
+\emph{Outside the comparison region.}
+Let $a_0=\lfloor m^{1.02}\rfloor$. At most $a_0$ symbols are marked.
+Use zero centres. The number of ways to place the marks, the frame
+norms and the scaled point masses together cost at most
+$\exp(O(a_0\log m))$: there are $m^3$ possible locations, the scaling
+costs $m^{A/2}$, and \eqref{frame} bounds the row factors.
+By H\"older and Theorem~\ref{thm:tail},
+\[
+ \int_{\mathcal R^c}|\varphi|^{N-a_0}\,d\theta
+ \le \left(\pi_m^N e^{-m^{1.05}/30}\right)^{1-a_0/N}.
+\]
+The logarithm of this bound after division by $\bal$ and inclusion
+of the preceding costs is at most $-m^{1.05}/30+O(a_0\log m)$.
+
+\emph{On the comparison region.}
+Divide each single-symbol tensor by $\varphi$ and centre by the
+one-letter marginals of the normalized complex permutation law. Each
+normalized tensor is invariant under multiplying rows and columns by
+scalars, since every permutation uses each row and column exactly once.
+Consequently the vector multiplying $\varphi^N$ is gauge invariant.
+Apply Theorem~\ref{thm:FY} componentwise, then deform the near coordinates.
+The normalized moments are holomorphic throughout the deformation by
+Theorem~\ref{thm:H}. No phase-dependent adjoint or absolute value has
+been taken at this stage.
+
+On the real pieces with too many far entries, work in a gauge with
+at most $L_{\rm far}$ exceptions. There and on the discarded large-$D$ contour
+pieces the crude bound $\exp(O(a_0\log m))$ still holds, by the minor
+comparison in Section~\ref{sec:marks}. The variation bounds in
+Section~\ref{sec:balance} make these terms negligible.
+
+On the remaining contours we may discard the orthogonal projections
+for an upper bound. The scaled matrix has $D\le R$ for fixed $R$, and
+we use the complex normalized version of Lemma~\ref{marked}. Single-mark
+symbols vanish. Choose $L$ so large that $C_R L^{-1/4}\le1/2$ in
+\eqref{sparse}. Lemma~\ref{small} bounds the squared norm up to $Lm$;
+above it, \eqref{sparse} bounds the sum by $\sum_{A>Lm}2^{-A}$.
+The normalized contour has bounded total variation, so the triangle
+inequality gives the claimed bound.
+\end{proof}
+
+\section{Intermediate degrees and completion of the proof}\label{sec:rest}
+\begin{proposition}[All degrees above the small range]\label{prop:middle}
+The sum of $\mathcal E(\mathbf t)$ over $A>m^{1.02}$ is $o(1)$.
+\end{proposition}
+We keep the real angles here. There are too many marks to estimate
+the outer integral by ignoring every marked symbol, but enough marks
+to absorb a factor $\exp(O(m\log m))$. The proof separates words
+of high degree before estimating the remaining integral.
+\subsection{Exposing the high-degree words}
+Fix a small constant $\delta>0$ to be chosen below. In a given degree list let the $b$ rows with $t_i>\delta N$ be the high rows. By Proposition~\ref{prop:macro} we may impose both $b\le\xi m$ and $\sum_i t_i\le\epsilon m^3$ for arbitrary fixed small $\xi,\epsilon>0$: violation of the latter entails at least $\epsilon m/2$ rows of degree $\ge\epsilon N/2$. We are only considering total degree $>m^{1.02}$.
+
+Group by the set of high rows. Replace their spectral factors by $e^{-c_\delta N}I$ per row in positive order, summing their degrees first (the total-degree lower bound is automatic if $b>0$). Thus we may fix their words under $u^b$ and bound the remaining squared norms uniformly, paying $e^{-c_\delta bN}$, with the choices of high rows still to be summed. Inconsistent fixed words give zero. Otherwise the initial, unconditioned probability density of these fixed rows relative to $u^b$ is
+\[
+ |X|^b/(m)_b^N \le \exp(C b^2 N/m).
+\]
+Here $|X|\le m^N$ and $\log(m^b/(m)_b)=O(b^2/m)$.
+Square this factor at the end. For each symbol $s$ use the remaining $n=m-b$ rows and the $n$ available columns; every column is omitted for exactly $bm$ symbols by balance. The conditional permutations are independent before imposing the remaining balances. Fourier inversion in the $n$ by $m$ rectangle, with divisor $\bal$ (not a conditional probability), now gives exactly the restricted density's frame coefficients. We may enlarge the low degree sums to $G+B\le\epsilon m^3$, $t_i\le\delta N$, retaining the lower cutoff when $b=0$.
+
+In particular, for fixed high rows the remaining integrand is a
+product over symbols as in \eqref{vector}, except that the available
+columns may depend on $s$. This is why the centres in
+Lemma~\ref{marked} use the full rows, not their available restrictions.
+
+\subsection{The volume of the phase region}
+Gauge the phase rectangle to minimize $D$ in Lemma~\ref{marked}; each line sum is then real and nonnegative. The gauge multiplies a symbol weight by a scalar of modulus one. Choices can be made measurably, or equivalently use the pointwise bounds below on the projected frame norm, which is independent of gauge. Two elementary estimates are
+\begin{align}
+ \sum_s D_s &\ge cND,\label{rect}\\
+ \int e^{-a ND}\,d\theta &\le \bal\exp(C_a N+O(bm\log m)),\quad a>0 \text{ fixed}.\label{vol}
+\end{align}
+For \eqref{rect} average the squared rectangle differences in the proof of Lemma~\ref{marked} over all ordered rows and columns with replacement. This average is at least $D/n$ by the pivot construction and at most $16$ times the minimum mean-square phase error by the triangle inequality. Each pair of columns survives at least $N-2bm$ times; apply the upper comparison on the surviving squares.
+
+For \eqref{vol} round the minimizing gauge to a mesh $m^{-3}$, costing $e^{O(m\log m)}$ choices and $O(1)$ in the exponent. Integrate each coordinate using $\int e^{-am|e^{ix}-1|^2}dx/(2\pi)\le C_a/\sqrt m$ and use \eqref{band}. In particular the volume of $D\le R$ is $\le \bal\exp(C_R N+O(bm\log m))$.
+
+Write $\phi_s$ for the normalized permanent on the available square
+of symbol $s$, and put $P_*=\max_s|\phi_s|$.
+\begin{lemma}[Integral of the largest available permanent]\label{lem:sharp}
+Fix $R,R'>0$. For any consistent choice of $b\le R'$ exposed
+balanced words,
+\begin{equation}\label{sharp}
+ \int_{D\le R} P_*^N\,d\theta\le \bal\exp(O_{R,R'}(m\log m)).
+\end{equation}
+Restricting the integral further to arrays with at least one bad
+row in the minimizing gauge saves an additional factor $e^{-c_*N}$
+for an absolute $c_*>0$.
+\end{lemma}
+Indeed after the minimizing gauge remove all lines whose sum of absolute deviations exceeds $\beta_0 m/4$; there are $O_R(1)$ by Cauchy--Schwarz. Round the gauge as in \eqref{vol}. For each available square expose in the uniform permutation all images or preimages incident to these lines. The remaining minor has size $n'=m-O_{R,R'}(1)$, line sine sums $O_{R,R'}(1)$ and absolute line deviations within $\beta_0 n'$. Bound the normalized permanent by the maximum modulus on such minors. Apply Lemma~\ref{lem:tailint} with $\kappa=N/(n')^2$ and integrate the discarded cells trivially. Summing over the gauge net, the symbols and the possible minors costs $e^{O_{R,R'}(m\log m)}$, as does replacing $\pi_{n'}^{(n')^2}$ by $\bal$.
+
+For the extra factor, first pair a bad row with a row having mean squared error $O_R(1/m)$, which exists by averaging. On the available columns the mean of the phase ratios of the two rows has modulus at most $1/2+o(1)$. Averaging over swaps of the two images as in Lemma~\ref{marked} saves an absolute factor $<1$ before the minor maximum: the mean squared swap multiplier is $(1+|\text{mean ratio}|^2)/2+O(1/n)$. Expose both images before the other lines, then raise to the $N$th power. This proves the strengthened estimate.
+
+\subsection{Large deviation or many exposed words}
+Use the triangle inequality in the direct sum of frames for the low rows as before. Write $Z(\theta)$ for its pointwise norm after discarding the fixed target projections, excluding $1/\bal$ and the fixed high-row density. Use zero centres on bad rows and the row centres of Lemma~\ref{marked} on good rows. By \eqref{net}--\eqref{bad} and \eqref{rect},
+\begin{equation}\label{large}
+ Z(\theta)^2\le
+ \exp\{-cND+\eta N(1+b+D)+C\delta\log(e/\delta) DN+O(m\log m)\}
+ \sum_{G\le\epsilon m^3}[C_\eta (G/m^3)^{1/4}]^G.
+\end{equation}
+
+For a fixed set of $b$ high rows, the
+contribution on a phase domain $\mathcal D$ is bounded in squared norm by
+\begin{equation}\label{cost}
+ e^{-c_\delta bN+Cb^2N/m}
+ \left(\frac1{\bal}\int_{\mathcal D} Z(\theta)\,d\theta\right)^2 ,
+\end{equation}
+with a supremum over consistent exposed words understood. Domain
+decompositions are made before squaring, using the triangle inequality.
+Here and below the constants in $O(m\log m)$ can depend on fixed parameters. Choose $\epsilon$ small enough after $\eta$ that the sum is bounded by $2$. Choose $\delta$ small enough to absorb the bad-row cost in $cND/4$, then $\eta$ small compared with $c$ and $c_\delta$.
+
+For large fixed $R$, on $D>R$ retain part of the negative exponential for \eqref{vol}, using the rest to pay its $e^{C_aN}$ and the $\eta N$ term. On $D\le R$ but $b>R'$ use \eqref{vol} and choose $R'$ sufficiently large depending on $R,c_\delta$. In both cases the squared integral divided by $\bal^2$, multiplied by the high-row factors, is exponentially small in $N$; $O(bm\log m)=o(bN)$ and $C b^2N/m$ is absorbed by taking $\xi$ small. The choice of $R$ uses only the absolute damping constant, so can precede the choice of $\delta$.
+
+\subsection{Bounded deviation and few exposed words}
+Here $D\le R$, $b\le R'$, and $B\le 4R\delta N$. First treat $b\ge1$ or at least one bad row. For $G\ge\lambda N$ with fixed $\lambda>0$, the sum in \eqref{large} over these $G$ is $e^{-\Omega_\lambda(N\log m)}$ (split at $m^{5/2}$). This suffices even with the volume bound. For $G<\lambda N$ there are at least $(1-\lambda-4R\delta)N$ unmarked symbols. Retain their exact factors instead of the damping. Hence
+\[
+ Z_{G<\lambda N}\le
+ P_*^{(1-\lambda-4R\delta)N}
+ \exp\{\eta N(1+b+R)+C\delta\log(e/\delta) RN+O(m\log m)\}.
+\]
+
+For $0\le u\le1$, writing $V_R$ for the volume of $\{D\le R\}$,
+the precise interpolation on a domain $\mathcal D\subseteq\{D\le R\}$ is
+\[
+ \frac1{\bal}\int_{\mathcal D} P_*^{(1-u)N}\,d\theta
+ \le \left(\frac1{\bal}\int_{\mathcal D}P_*^N\,d\theta\right)^{1-u}
+     (V_R/\bal)^u .
+\]
+In the bound for $Z$ the cost for bad rows is actually zero when none are present. Integrate the power of $P_*$ by H\"older between \eqref{sharp} and the volume of $D\le R$. If there is a bad row, the negative constant from \eqref{sharp} absorbs $C\delta\log(e/\delta)R+C_R(4R\delta+\lambda)$ by first taking $\delta$ small depending on $R$ and then $\lambda$ small. With no bad row omit $4R\delta$ everywhere in this display and the H\"older loss; then $b\ge1$ and the high-row gain absorbs $C_R\lambda$. In both cases $\eta$ can be taken sufficiently small compared with $c_*,c_\delta$ and $1/(1+R)$; the part proportional to $b$ is paid by the high-row gain. This gives exponential decay after the high-row factors. The $2^m$ choices of high rows are harmless.
+
+\paragraph{No exposed or bad rows.} Suppose finally that $b=0$ and there are no bad rows. If $|\varphi|<c_0$ for a sufficiently small fixed $c_0$ depending on $R$, the same split at $\lambda N$ applies with $P_*<c_0$ and only the volume estimate. Otherwise normalize the marked tensors by $\varphi$ and take their true marginal centres, extracting $\varphi^N$. By \eqref{sparse} and its continuation above $N$, the sum of squared norms for $m^{1.02}<G\le\epsilon m^3$ is at most $\exp(-\Omega(m^{1.02}\log m))$ after decreasing $\epsilon$ if necessary (split again at $m^{5/2}$). The loss in \eqref{sharp} is smaller. All these estimates are for norms before squaring the integrated vector, so they also bound cross terms by the triangle inequality.
+
+\begin{proof}[Conclusion of Proposition~\ref{prop:middle}]
+The choices can thus be made in order: $R$, $\delta$, $R'$, $\lambda,c_0$, $\eta$, $\xi,\epsilon$, with $\eta$ subject also to the absolute upper bounds in the large-$D$ step. The macroscopic-degree estimate works for any resulting fixed positive cutoffs.
+Proposition~\ref{prop:macro} removes both excluded large-degree ranges.
+For the remaining intermediate degrees the estimates above give $o(1)$,
+even after summing over the choices of high rows.
+\end{proof}
+\begin{proof}[Proof of Theorem~\ref{thm:energy}]
+Proposition~\ref{prop:middle} handles $A>m^{1.02}$. Proposition~\ref{prop:small}
+bounds all lower degrees, including the constant term. Summing
+\eqref{energy} proves \eqref{goal}.
+\end{proof}

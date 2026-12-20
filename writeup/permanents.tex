@@ -1,0 +1,111 @@
+\section{Permanent estimates near the all-ones matrix}\label{app:perJ}
+Two estimates are needed. The first controls changes of minors
+under the exchange of a column. The second extracts the quadratic
+term in the logarithm, whose real part controls the comparison ratio.
+
+\noindent\textbf{Notation.} $J$ is the all-ones $m\times m$ matrix. $V_\C$ is the space of complex $m\times m$ matrices with all row and column sums $0$.
+For a matrix $E$: $\|E\|_\infty=\max|E_{iv}|$, $\|E\|_F^2=\sum|E_{iv}|^2$, $\|E\|_1=\sum|E_{iv}|$; $E_i$ is row $i$, $E^v$ is column $v$, $|\cdot|$ the Euclidean norm and $\|\cdot\|_1$ the $\ell^1$ norm of a row or column.
+$\mathcal A_n(\delta)$ is the set of $n\times n$ complex matrices with $|a_{ij}-1|\le\delta$. $B[R,S]$ is the submatrix on rows $R$, columns $S$; $B_{-iv}$ is $B$ without row $i$ and column $v$.
+$C$ denotes absolute constants, which may change from line to line.
+
+\begin{theorem}[A near-ones permanent and its minors]\label{thm:E}
+There are absolute constants $C,m_0$ such that for $m\ge m_0$ and every $E\in V_\C$ with $\|E\|_\infty\le\frac1{20}$,
+\[
+\per(J+tE)\ne0\ (0\le t\le1),\qquad \Big|\log\frac{\per(J+E)}{m!}\Big|\le C\,\frac{\|E\|_F^2}{m^2},
+\]
+the logarithm being continued along $t\in[0,1]$ from $0$. Moreover, with $B=J+E$, for all $i,v$,
+\[
+\Big|\frac{m\,\per(B_{-iv})}{\per B}-1\Big|\le C\Big(\frac{|E_{iv}|}{m}+\frac{\|E_i\|_1+|E^v|^2+|E_i|^2}{m^2}+\frac{\|E\|_F^2}{m^3}\Big).
+\]
+\end{theorem}
+
+\subsection{Two elementary lemmas}
+\begin{lemma}[One-column identity]\label{lem:ratio}
+Let $A,A'$ be $n\times n$ and differ only in one column, with entries $c_k$ and $c'_k$ there, and let $\pi_k$ be the permanent of $A$ without that column and row $k$. Then
+$\per A=\sum_kc_k\pi_k$, $\per A'=\sum_kc'_k\pi_k$, so if $\per A\neq0$,
+\[\frac{\per A'}{\per A}-1=\frac{\sum_k(c'_k-c_k)\pi_k}{\sum_kc_k\pi_k}.\]
+The same holds for rows.
+\end{lemma}
+\begin{lemma}[Uniform flatness under a line change]\label{lem:unif}
+Let $\delta\le\frac1{20}$. For every $n\ge1$ and $A,A'\in\mathcal A_n(\delta)$ differing in one line: $\per A\ne0$ and $|\per A'/\per A-1|\le3\delta$.
+\end{lemma}
+\begin{proof}
+Induction on $n$. For $n=1$: $|c'/c-1|\le2\delta/(1-\delta)\le3\delta$. Let $n\ge2$ and let $A,A'$ differ in a column. The matrices whose permanents are $\pi_k$ and $\pi_l$ lie in $\mathcal A_{n-1}(\delta)$ and,
+after reordering rows, differ in one row; so $\pi_k=\pi_1(1+\eta_k)$ with $|\eta_k|\le3\delta$, $\pi_1\ne0$. Then $\sum_kc_k\pi_k=\pi_1\sum_kc_k(1+\eta_k)$ and
+$|\sum_kc_k(1+\eta_k)|\ge n(1-\delta-3\delta-3\delta^2)>0$, while $|\sum_k(c'_k-c_k)(1+\eta_k)|\le 2n\delta(1+3\delta)$. By Lemma~\ref{lem:ratio} the ratio differs from $1$ by at most
+$(2\delta+6\delta^2)/(1-4\delta-3\delta^2)\le3\delta$, since $18\delta+9\delta^2\le1$.
+\end{proof}
+
+\subsection{Flatness of the minors}
+Fix $B=J+E$ with $E\in V_\C$, $\|E\|_\infty\le\delta\le\frac1{20}$. For $0\le j<m$ let $\kappa_j$ be the supremum of $|\per M'/\per M-1|$ over pairs $M,M'$ of $(m-j)\times(m-j)$ submatrices of $B$
+that share all rows and all but one column, or all columns and all but one row.
+\begin{proposition}[Exchange of a line in a small deletion]\label{prop:kappa}
+$\kappa_j\le3\delta$ for all $j$, and $\kappa_j\le Cj\delta/m$ for $1\le j\le 3$, $m\ge m_0$.
+\end{proposition}
+\begin{proof}
+The first bound is Lemma~\ref{lem:unif}. Let $M=B[R,S\cup\{v\}]$, $M'=B[R,S\cup\{w\}]$, $|R|=n=m-j$. With $\pi_k=\per B[R\setminus k,S]=\pi_*(1+\eta_k)$, $|\eta_k|\le\kappa_{j+1}$, Lemma~\ref{lem:ratio} gives
+\[\frac{\per M'}{\per M}-1=\frac{\sum_{k\in R}(E_{kw}-E_{kv})+\sum_{k\in R}(E_{kw}-E_{kv})\eta_k}{\sum_{k\in R}(1+E_{kv})(1+\eta_k)}.\]
+Because columns of $E$ sum to zero, the first sum equals $-\sum_{k\notin R}(E_{kw}-E_{kv})$, of modulus $\le2j\delta$. The second is at most $2n\delta\kappa_{j+1}$, and the denominator has modulus $\ge0.79\,n$. Hence
+\[\kappa_j\le 2.6\,\frac{j\delta}{m-j}+0.13\,\kappa_{j+1}\qquad(\text{using }2.6\,\delta\le0.13).\]
+Iterating $L=\lceil\log(3m)/\log 7\rceil$ times and using $\kappa_{j+L}\le3\delta$,
+$\kappa_j\le\sum_{s<L}0.13^s\,2.6\,(j+s)\delta/(m-j-s)+0.13^L\,3\delta\le Cj\delta/m$.
+\end{proof}
+
+\subsection{From flatness to the permanent estimate}
+Fix a row $i$ and columns $v\ne w$; put $R=[m]\setminus i$, $S=[m]\setminus\{v,w\}$, $p_v=\per B_{-iv}$, $\pi_k=\per B[R\setminus k,S]$ ($k\ne i$).
+Lemma~\ref{lem:ratio} (column $w$ of $B_{-iv}$ replaced by column $v$), and $\sum_{k\ne i}(E_{kv}-E_{kw})=E_{iw}-E_{iv}$, give
+\begin{equation}\label{eq:pvw}
+\frac{p_w}{p_v}-1=\frac{E_{iw}-E_{iv}+\sum_{k\ne i}(E_{kv}-E_{kw})\eta_k}{\sum_{k\ne i}(1+E_{kw})(1+\eta_k)},\qquad \pi_k=\bar\pi(1+\eta_k),
+\end{equation}
+where $\bar\pi$ is the mean of the $\pi_k$. Next, for $k,l\ne i$, Lemma~\ref{lem:ratio} for rows (the two matrices differ in one row: row $l$ versus row $k$, restricted to $S$) gives, with
+$\pi'_u=\per B[R\setminus\{k,l\},S\setminus u]=\pi'_*(1+\eta'_u)$, $|\eta'_u|\le\kappa_3\le C\delta/m$, and $\sum_{u\in S}(E_{lu}-E_{ku})=E_{kv}+E_{kw}-E_{lv}-E_{lw}$:
+\[\Big|\frac{\pi_k}{\pi_l}-1\Big|\le\frac{C}{m}\Big(|E_{kv}|+|E_{kw}|+|E_{lv}|+|E_{lw}|+\frac\delta m(\|E_k\|_1+\|E_l\|_1)\Big).\]
+Since $1/(1+\eta_k)$ is the mean over $l$ of $\pi_l/\pi_k$, and all these ratios are within $3\delta$ of $1$,
+\[|\eta_k|\le\frac Cm\Big(|E_{kv}|+|E_{kw}|+\frac{\|E^v\|_1+\|E^w\|_1}m+\frac\delta m\|E_k\|_1+\frac\delta{m^2}\|E\|_1\Big).\]
+Insert this in the sum in \eqref{eq:pvw}. By Cauchy--Schwarz ($\|E^v\|_1^2\le m|E^v|^2$, $\sum_k\|E_k\|_1^2\le m\|E\|_F^2$, $\|E\|_1\le m\|E\|_F$),
+\begin{align*}
+\Big|\sum_{k\ne i}(E_{kv}-E_{kw})\eta_k\Big|
+ &\le\frac Cm\Big(|E^v|^2+|E^w|^2+\frac{\delta}{\sqrt m}(|E^v|+|E^w|)\|E\|_F\Big)\\
+ &\le\frac Cm\Big(|E^v|^2+|E^w|^2+\frac{\delta^2}{m}\|E\|_F^2\Big).
+\end{align*}
+The denominator in \eqref{eq:pvw} has modulus $\ge0.79(m-1)$, so
+\[\Big|\frac{p_w}{p_v}-1\Big|\le\frac Cm(|E_{iv}|+|E_{iw}|)+\frac C{m^2}\Big(|E^v|^2+|E^w|^2+\frac{\|E\|_F^2}m\Big).\]
+Let $\bar p$ be the mean of the $p_v$ and $p_v=\bar p(1+\varepsilon_v)$, so $\sum_v\varepsilon_v=0$ and, averaging over $w$ as before,
+\begin{equation}\label{eq:eps}
+|\varepsilon_v|\le C\Big(\frac{|E_{iv}|}m+\frac{\|E_i\|_1}{m^2}+\frac{|E^v|^2}{m^2}+\frac{\|E\|_F^2}{m^3}\Big).
+\end{equation}
+Expanding along row $i$ and using $\sum_vE_{iv}=0=\sum_v\varepsilon_v$,
+\[\per B=\sum_v(1+E_{iv})p_v=\bar p\,m\,(1+s_i),\qquad s_i=\frac1m\sum_vE_{iv}\varepsilon_v ,\]
+hence $m\,p_v/\per B=(1+\varepsilon_v)/(1+s_i)$. By \eqref{eq:eps} and $\|E_i\|_1^2\le m|E_i|^2$, $\|E^v\|_1\le m\delta$,
+\begin{equation}\label{eq:s}
+|s_i|\le C\Big(\frac{|E_i|^2}{m^2}+\frac1{m^3}\sum_v|E_{iv}||E^v|^2+\frac{\|E_i\|_1\|E\|_F^2}{m^4}\Big),\qquad
+\sum_i|s_i|\le C\frac{\|E\|_F^2}{m^2}.
+\end{equation}
+This gives the second claim of the theorem (using $|s_i|\le C|E_i|^2/m^2+C\|E\|_F^2/m^3$).
+
+For the first claim let $g(t)=\log(\per(J+tE)/m!)$; $\per(J+tE)\ne0$ by Lemma~\ref{lem:unif}. Apply the above to $tE$ and write $s_i(t)$, $\varepsilon_v(t)$ (for row $i$):
+\[g'(t)=\sum_{i,v}E_{iv}\frac{\per (J+tE)_{-iv}}{\per(J+tE)}=\frac1m\sum_i\frac{\sum_vE_{iv}(1+\varepsilon_v(t))}{1+s_i(t)}=\frac1t\sum_i\frac{s_i(t)}{1+s_i(t)} .\]
+By \eqref{eq:s} for $tE$, $|g'(t)|\le Ct\|E\|_F^2/m^2$, and $g(0)=0$. \qed
+
+\subsection{Second-order term with an explicit remainder}
+For $E\in V_\C$ put
+\[\Omega(E)=\sum_v\|E^v\|_1|E^v|^2+\frac1m\sum_i\|E_i\|_1|E_i|^2+\frac1m\|E\|_1\|E\|_F^2 .\]
+\begin{theorem}[Quadratic term and cubic remainder]\label{thm:E2}
+Under the hypotheses of Theorem~\ref{thm:E},
+\[\Big|\log\frac{\per(J+E)}{m!}-\frac{\sum_{i,v}E_{iv}^2}{2m(m-1)}\Big|\le C\,\frac{\Omega(E)}{m^3}.\]
+\end{theorem}
+\noindent For entries of size $m^{-1/2}$ one has $\Omega\asymp m^{3/2}$, so after multiplication by $N=m^2$ the remainder is $O(\sqrt m)$.
+\begin{proof}
+Keep the notation of the preceding proof ($i,v,w$ fixed, $a_v=|E^v|^2$). The sum $\sum_{k\ne i}\eta_k$ vanishes, and $\sum_{k\neq i}E_{kw}=-E_{iw}$, so the denominator of \eqref{eq:pvw} is $(m-1)(1+d)$ with
+$|d|\le (|E_{iw}|+|\sum_{k\ne i}E_{kw}\eta_k|)/(m-1)$; the last sum is bounded exactly like the sum in the numerator, by $\frac Cm(a_v+a_w+\|E\|_F^2/m)$. Hence
+\[\frac{p_w}{p_v}=1+\frac{E_{iw}-E_{iv}}{m-1}+O\Big(\frac{|E_{iv}||E_{iw}|+|E_{iw}|^2+a_v+a_w+\|E\|_F^2/m}{m^2}\Big).\]
+Averaging over $w$ (row $i$ of $E$ sums to $0$) and inverting, $\varepsilon_v=E_{iv}/(m-1)+\zeta_v$ with
+\[|\zeta_v|\le C\Big(\frac{|E_{iv}|^2}{m^2}+\frac{|E_{iv}|\,\|E_i\|_1}{m^3}+\frac{|E_i|^2}{m^3}+\frac{|E^v|^2}{m^2}+\frac{\|E\|_F^2}{m^3}\Big).\]
+Therefore $s_i=\frac1m\sum_vE_{iv}\varepsilon_v=\sigma_i+\omega_i$ with $\sigma_i=\sum_vE_{iv}^2/(m(m-1))$ and, using $\sum_i|E_{iv}|^3\le\|E^v\|_1|E^v|^2$,
+$\sum_i|\omega_i|\le C\,\Omega(E)/m^3$. Also $\sum_i|s_i|^2\le C\,\Omega(E)/m^3$: by \eqref{eq:s} it suffices to bound the squares of the three terms there, and
+$|E_i|^4\le\frac1{20}\|E_i\|_1|E_i|^2$, $(\sum_v|E_{iv}||E^v|^2)^2\le m^2\sum_v|E_{iv}||E^v|^2$, $\|E_i\|_1^2\|E\|_F^4\le m^3\|E_i\|_1\|E\|_F^2$.
+Apply this to $tE$ ($\Omega$ is homogeneous of degree 3): $g'(t)=\frac1t\sum_is_i(t)/(1+s_i(t))=t\sum E_{iv}^2/(m(m-1))+O(t^2\Omega(E)/m^3)$, and integrate.
+\end{proof}
+\noindent\textbf{Truncation of the cumulant series.} By Lemma~\ref{lem:unif}, $f(\theta)=\log(\per(e^{i\theta})/m!)$ is holomorphic on $\{\theta\in\C^{m\times m}:\|\theta\|_\infty<\frac1{21}\}$ and $|f|\le m$ there
+(change one row at a time). Restricting to complex lines, its homogeneous part of degree $k$ satisfies $|f_k(\theta)|\le m(21\|\theta\|_\infty)^k$. So for $\|\theta\|_\infty\le m^{-1/2+\varepsilon}$ the series
+$N\log\varphi=\sum_kN\kappa_k(i\theta)/k!$ can be cut at a fixed order $K(\varepsilon,A)$ with error $O(m^{-A})$, also for complex $\theta$.

@@ -1,0 +1,108 @@
+\section{Comparison with a Poisson table}\label{app:phase}
+
+The appendices evaluate $\bal$ in \eqref{inv} without using the
+single-skeleton estimate. The issue is cancellation: taking absolute
+values in the original integral loses an exponential factor. We first
+average over row and column shifts. This leaves a ratio of permanents
+against a product measure. We then deform each factor separately, so
+the remaining complex phase is confined to the ratio.
+
+Unless a local matrix size is specified, $N=m^2$ and $n=m^3$ in the
+appendices. Write $J_q$ for the all-ones matrix of size $q$, $J=J_m$,
+and $\T=\mathbb R/(2\pi\mathbb Z)$. For arrays,
+$\langle\theta,Y\rangle=\sum_{iv}\theta_{iv}Y_{iv}$; exponentiation
+of a phase array is entrywise. A line means a row or column.
+Here $d\theta$ denotes ordinary
+Lebesgue measure: factors of $2\pi$ are displayed explicitly.
+The notation $p(\vartheta)$ below denotes a function of one angle,
+not the probability $\bal$. In these appendices $M$ denotes a contour
+mass rather than a representation dimension.
+
+$T(m)$ is the number of $N$-tuples of permutations of $[m]$ whose permutation matrices sum to $mJ$
+(the number of bands is $T(m)(m!)^N$). $\varphi(\theta)=\per(e^{i\theta})/m!$ for $\theta\in\mathbb R^{m\times m}$.
+$\pi_m=e^{-m}m^m/m!$. $p(\vartheta)=\exp(m(e^{i\vartheta}-1-i\vartheta))$, the characteristic function of a centred Poisson($m$) variable.
+
+\subsection{Exact comparison with a random contingency table}
+Let $\psi(\theta)=\per(e^{i\theta}\otimes J_N)/n!$, where $e^{i\theta}\otimes J_N$ is the $n\times n$ matrix made of $N\times N$ constant blocks $e^{i\theta_{iv}}$.
+Equivalently $\psi(\theta)=\E e^{i\langle\theta,Y\rangle}$, where $Y_{iv}$ is the number of points of the $i$-th block sent into the $v$-th block by a uniform random bijection between two
+$n$-sets, each split into $m$ blocks of size $N$.
+For a function $F$ on the torus $\mathbb T^{N}=(\mathbb R/2\pi\mathbb Z)^{m\times m}$ put
+\[\E_p[F]=\frac1{(2\pi\,\pi_m)^{N}}\int_{\mathbb T^{N}}F(\theta)\prod_{i,v}p(\theta_{iv})\,d\theta\]
+(a complex ``expectation'' of total mass $1$).
+\begin{theorem}[Poisson comparison on an invariant set]\label{thm:FY}
+Let $\mathcal R\subseteq\mathbb T^N$ be measurable, invariant under $\theta_{iv}\mapsto\theta_{iv}+\alpha_i+\beta_v$, with $\psi\ne0$ on $\mathcal R$ and $\varphi^N/\psi$ bounded on $\mathcal R$. Then
+\[\frac1{(2\pi)^N}\int_{\mathcal R}\varphi(\theta)^Ne^{-im\sum\theta}\,d\theta=\frac{(N!)^{2m}}{(m!)^{N}\,n!}\ \E_p\Big[\mathbf 1_{\mathcal R}\,\frac{\varphi^N}{\psi}\Big].\]
+In particular, if this holds with $\mathcal R=\mathbb T^N$ then
+$\displaystyle T(m)=\frac{(N!)^{2m}}{n!}\,\E_p\Big[\frac{\varphi^N}{\psi}\Big]$.
+\end{theorem}
+\begin{proof}
+Let $Z_{iv}$ be independent Poisson($m$) variables. Write $P_{\rm marg}$
+for the probability that every row and column sum of $Z$ equals $N$.
+For $g_{iv}=\alpha_i+\beta_v$ ($\alpha\in[-\pi,\pi]^m$, $\beta\in[-\pi,\pi]^{m-1}$, $\beta_m=0$), averaging over $(\alpha,\beta)$,
+\begin{align*}
+D(\theta)&:=\operatorname{avg}_g\prod p(\theta_{iv}+g_{iv})\\
+ &=\E\big[e^{i\langle\theta,Z-mJ\rangle}\mathbf 1\{\text{all line sums of }Z\text{ are }N\}\big]\\
+ &=P_{\rm marg}\,e^{-im\sum\theta}\psi(\theta),
+\end{align*}
+because the conditional law of $Z$ given its line sums is proportional to $\prod1/z_{iv}!$, which is the law of $Y$.
+$\Psi=\varphi^Ne^{-im\sum\theta}$ and $D$ are invariant under $\theta\mapsto\theta+g$. Hence
+\begin{align*}
+\int_{\mathcal R}\Psi\,d\theta
+ &=\int_{\mathcal R}\frac\Psi D\operatorname{avg}_g\prod p(\theta+g)\,d\theta\\
+ &=\operatorname{avg}_g\int_{\mathcal R}\frac{\Psi}{D}(\theta+g)\prod p(\theta+g)\,d\theta
+ =\int_{\mathcal R}\frac\Psi D\prod p(\theta)\,d\theta .
+\end{align*}
+Finally $P_{\rm marg}\cdot\PP(Y=mJ)=\pi_m^N$ and $\PP(Y=mJ)=(N!)^{2m}/((m!)^Nn!)$; and $T(m)=(m!)^N(2\pi)^{-N}\int_{\mathbb T^N}\Psi$.
+\end{proof}
+
+The same identity holds with a bounded gauge-invariant multiplier
+on both sides, since it factors out of the gauge average. With
+$\mathcal{H}=N\log\varphi-\log\psi$ near the origin, every row and column
+scaling cancels in $e^{\mathcal{H}}$. This cancellation will allow us to work
+with matrices of constant line sums in Appendix~\ref{app:frozen}.
+
+\subsection{A one-variable contour on which the weight is positive}
+\begin{lemma}[A positive contour for one variable]\label{lem:P}
+Let $\tilde p(\vartheta)=p(\vartheta)\exp(ia\vartheta-b\vartheta^2)$ with real $a,b$, $|a|,|b|\le1$, and let $\rho=m^{-1/2+\varepsilon}$, $0<\varepsilon<\frac1{10}$, $m\ge m_0(\varepsilon)$.
+There is an analytic curve $\gamma:\ x\mapsto x+iy(x)$, $x\in[-\rho,\rho]$, with $y(\pm\rho)=0$ and $|y|\le C(\rho^2+1/m)$, such that $F(\vartheta)=\int_{-\rho}^{\vartheta}\tilde p$ is real and strictly increasing along $\gamma$.
+Consequently, for every $\Phi$ holomorphic near the region between $[-\rho,\rho]$ and $\gamma$,
+\[\int_{-\rho}^{\rho}\tilde p(\vartheta)\Phi(\vartheta)\,d\vartheta=\int_0^{M}\Phi(\vartheta(t))\,dt,\qquad M=\int_{-\rho}^{\rho}\tilde p>0,\]
+where $\vartheta(t)$ is the point of $\gamma$ with $F=t$.
+\end{lemma}
+\begin{proof}
+Put $\eta=m^{-1/2-2\varepsilon}$. For $|x|\le\rho$, $|s|\le\eta$: $|\arg\tilde p(x+is)|\le C(m\rho\eta+m\rho^3+\rho)=o(1)$ and $|\tilde p(x+is)|/|\tilde p(x)|=1+o(1)$, so $\Re\tilde p(x+is)\ge\frac12|\tilde p(x)|$.
+Hence $y\mapsto\Im F(x+iy)=\Im F(x)+\int_0^y\Re\tilde p(x+is)\,ds$ is strictly increasing on $[-\eta,\eta]$.
+Since $\tilde p(-\bar\vartheta)=\overline{\tilde p(\vartheta)}$, $\int_{-x}^x\tilde p$ is real, so $\Im F(x)=\Im F(-|x|)$, and
+$|\Im F(-|x|)|\le\int_{-\rho}^{-|x|}|\tilde p(s)|\,|\arg\tilde p(s)|\,ds\le C(\rho^2+\frac1m)|\tilde p(x)|$ (the modulus $|\tilde p(s)|=e^{m(\cos s-1)-bs^2}$ is explicit).
+So there is a unique root $y(x)$, $|y(x)|\le2C(\rho^2+\frac1m)<\eta$, analytic in $x$ by the implicit function theorem, and $y(\pm\rho)=0$.
+Along $\gamma$, $dF=\tilde p\,(1+iy')dx$ is real, so $y'=-\Im\tilde p/\Re\tilde p$ and $dF/dx=|\tilde p|^2/\Re\tilde p>0$. The last statement is Cauchy's theorem and the change of variable $t=F$.
+\end{proof}
+So on the box $[-\rho,\rho]^N$ the complex weight $\prod\tilde p(\theta_{iv})d\theta_{iv}$ becomes Lebesgue measure on a real box, i.e.\ independent \emph{real} uniform variables $t_{iv}$,
+and a holomorphic integrand $e^{\mathcal{H}(\theta)}$ becomes $e^{\mathcal{H}(\theta(t))}$.
+
+\subsection{Cumulant expansion for complex functions}
+We use cumulants to estimate the logarithm of an exponential average.
+For bounded complex random variables $Y_1,\ldots,Y_r$, their joint
+cumulant $\kappa(Y_1,\ldots,Y_r)$ is the coefficient of $t_1\cdots t_r$
+in $\log\E\exp(\sum_j t_jY_j)$ near zero, taking $\log 1=0$.
+Write $\kappa_r(Y)$ when all arguments equal $Y$. For example
+$\kappa_1(Y)=\E Y$ and $\kappa_2(Y)=\E Y^2-(\E Y)^2$, without complex
+conjugation. In this subsection $n$ counts independent coordinates.
+Let $X=(X_1,\dots,X_n)$ have independent components in $S=S_1\times\dots\times S_n$. For $f:S\to\C$ and $V\subseteq[n]$, $\Delta_V(f)$ is the supremum of the modulus of the mixed difference of $f$ in the
+coordinates of $V$, as in Isaev--McKay--Zhang~\cite[(3.2)]{IMZ}. Their Theorem 3.1 states: if $f$ is real, bounded, and
+$\max_j\sum_{V\ni j,|V|=\ell}\Delta_V(f)\le\alpha$ for $\ell=1,\dots,s$, then $\E e^{f(X)}=(1+\delta)^n\exp\big(\sum_{r=1}^s\kappa_r(f(X))/r!\big)$ with $|\delta|\le e^{(100\alpha)^{s+1}}-1$.
+This real-valued estimate does not apply directly to $\mathcal{H}$. The following lemma gives the complex version needed here.
+\begin{lemma}[Complex cumulant estimate]\label{lem:C}
+Let $u,v:S\to\mathbb R$ be bounded with $\max_j\sum_{V\ni j,|V|=\ell}(\Delta_V(u)+\Delta_V(v))\le\alpha$ for $\ell=1,\dots,s$. Put $P(\lambda)=\sum_{r=1}^s\kappa_r(u+\lambda v)/r!$ (a polynomial in $\lambda$),
+$\epsilon=e^{n(100\alpha)^{s+1}}-1\le1$ and
+\[B=\sup\{P(x)-\Re P(x+iy):\ |x|\le1,\ 0\le y\le2\}.\]
+Then
+\[\E e^{u+iv}=e^{P(i)}(1+\eta),\qquad|\eta|\le\epsilon^{1/4}\,(1+2e^{B})^{3/4}.\]
+\end{lemma}
+\begin{proof}
+$h(\lambda)=\E e^{u+\lambda v}$ is entire and $g=he^{-P}$ too. For real $x\in[-1,1]$ the quoted theorem applies to $u+xv$ and gives $|g(x)-1|\le\epsilon$.
+For $\lambda=x+iy$ in the square $Q=(-1,1)\times(0,2)$, $|h(\lambda)|\le h(x)$, so $|g(\lambda)|\le g(x)e^{P(x)-\Re P(\lambda)}\le2e^B$.
+$\log|g-1|$ is subharmonic in $Q$, at most $\log\epsilon$ on the bottom side and at most $\log(1+2e^B)$ on the rest of the boundary. The harmonic measure of a side of a square seen from its centre $i$ is $\frac14$.
+\end{proof}
+\noindent $B$ only involves mixed cumulants containing at least two copies of $v$. By the cumulant bound of the same theorem and multilinearity,
+$B\le C_s\,n\,\alpha_v^2$ when $\Delta_V(v)$ satisfies the hypothesis with $\alpha_v$ in place of $\alpha$. Appendix~\ref{app:peak} checks the required bound on these cumulants.

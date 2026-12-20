@@ -1,0 +1,366 @@
+\section{Balancing a partial stack}\label{rect:central}
+
+Our goal is to replace the unknown probability $p$ by the explicit
+table probability $\tableprob$ times a correction. We also need a
+bound for the same integral with marks, represented by a multiplier
+$V$. We treat both versions of the stack together:
+\begin{itemize}
+\item $1\le k\le m-2$: $k$ recorded rows and one row repeated
+$r=m-k$ times before deleting forbidden letters;
+\item $k=m-1$: all missing letters prescribed, with no dummy row.
+\end{itemize}
+For each cell $e$ of the \emph{unexpanded} array set $W_e=e^{i\theta_e}$.
+Write $\langle\mu,\theta\rangle=\sum_e\mu_e\theta_e$.
+The coefficient of the monomial with exponent table $\mu$ is $p$
+in $\Phi$ and $\tableprob$ in $\psi$. Thus Fourier inversion gives
+\[
+ p=\int e^{-i\langle\mu,\theta\rangle}\Phi(e^{i\theta})\,d\theta .
+\]
+Use probability Haar measure throughout this section. Fix
+$\rho=m^{-9/20}$ and $L=m^{19/20}$. In counting exceptions an ordinary
+cell has weight $w=1$ and a dummy cell weight $w=r$, its multiplicity.
+In the model without a dummy row all weights are one. Let $\mathcal R$
+mean that in some row and column gauge the total weight of angles
+outside $[-\rho,\rho]$ is at most $L$. Invariance means that multiplying
+each row and column by its own unit phase leaves the value unchanged.
+An invariant multiplier $V$ below
+may be vector valued. Its norm on sparse discs means the supremum with
+arbitrary unit entries on exceptions of total weight at most $L$ and
+$|W-1|\le 100\rho$ elsewhere.
+
+\begin{proposition}[Partial-stack balance and transfer]\label{rect:trans}
+In either model, uniformly in $k,h$, for every gauge-invariant
+multiplier $V$ holomorphic in the free variables on the sparse discs,
+\begin{align}
+ \int_{\mathcal R^c}|\Phi|&\le \tableprob\exp(-c m^{21/20}),\label{rect:outer}\\
+ \left\|\int_{\mathcal R} e^{-i\langle\mu,\theta\rangle}
+       \Phi(e^{i\theta})V(e^{i\theta})\,d\theta\right\|
+ &\le O(p)\sup_{\rm sparse}\|V\|,\label{rect:transfer}
+\end{align}
+where the first bound does not involve $V$. For $r\ge2$,
+\begin{equation}\label{rect:balance}
+ p=C_{k,h}\exp(F_{k,h}+o(1/m))
+\end{equation}
+uniformly. In either model $p=\tableprob\exp(O(m))$.
+\end{proposition}
+
+The proof first removes the angles outside $\mathcal R$. Inside,
+averaging over row and column phases replaces $\Phi$ by the ratio
+$R=\Phi/\psi$ against independent cell measures. We bound changes of
+$\log R$ before averaging the ordinary rows, then the repeated row.
+Only the scalar case $V=1$ needs a coefficient calculation.
+
+\subsection{Geometry and the outer integral}
+We give details also for use with $b$ recorded rows already exposed,
+$0\le b\le m/10$. Delete these rows and their assigned columns at each
+symbol, retaining the original exclusions. Assume the exposed words are
+balanced. Write $P_s$ for the modulus of the resulting normalized
+permanent, $D_s$ for its squared distance to rank-one phases divided by
+its size. Let $D$ be the minimum squared distance on the whole remaining
+expanded array divided by $m$. In a minimizing gauge the line sums are
+real and nonnegative and all copies of the dummy row may use the same
+shift (optimize row shifts for fixed columns). In this gauge let
+$A_\ell=\sum_{e\in\ell}(1-\cos\theta_e)$ for an expanded line $\ell$
+and $A$ be the sum over all expanded cells. Thus $2A=mD$.
+
+Fix $R_0>0$ as a cutoff for $D$. We compare all integral bounds
+with the probability $\tableprob$ from Section~\ref{rect:formula}.
+First,
+\begin{equation}\label{rect:vol}
+ \sum_s D_s\ge cND,\qquad
+ \int e^{-aND}\le \tableprob\exp(O_a(N)+O(bm\log m))\quad(a>0).
+\end{equation}
+Indeed the average squared two-by-two determinant is comparable to the
+minimum mean squared error by the pivot and triangle arguments of
+Section~\ref{sec:rest}. Each column is lost at most $bm+h$ times
+($bm+m$ in the no-dummy model). Determinants with two dummy rows vanish,
+and those with one retain at least half their copies. This proves the
+first assertion. For the second, round shifts to a mesh $m^{-3}$,
+costing $\exp(O(m\log m))$ choices and $O(1)$ in the exponent, and
+integrate the $(k-b)m$ ordinary angles at cost $O_a(m^{-1/2})$ each.
+In particular $D\le R_0$ has volume at most $\tableprob\exp(O_{R_0}(N)+O(bm\log m))$.
+By the damping of Lemma~\ref{marked}, for $b=0$ a sufficiently large
+fixed $R_0$ makes the integral over $D>R_0$ at most $\tableprob e^{-N}$.
+
+Here are sharper estimates for $D\le R_0$ and $b\le B_0$ fixed.
+Let $\mathcal J$ in the next display denote a set of symbols whose factors
+are discarded, not the all-ones matrix.
+Call the array irregular if any expanded line in the minimizing gauge
+has sum of absolute deviations from one greater than $\beta m$, with
+$\beta$ a sufficiently small absolute constant. With $P_{\max}=\max_sP_s$,
+\begin{align}
+ \int_{D\le R_0} P_{\max}^N &\le \tableprob\exp(O_{R_0,B_0}(m\log m)),\label{rect:max}\\
+ \int_{\rm irregular,\ D\le R_0}\prod_{s\notin\mathcal J}P_s
+ &\le \tableprob\exp(-c_\beta N)\quad (|\mathcal J|\le uN).\label{rect:bad}
+\end{align}
+In the second estimate even the pointwise maximum over $\mathcal J$ is allowed,
+for $u$ a sufficiently small positive constant depending on $R_0,\beta$.
+
+To see this, flag the $O_{R_0,\beta}(1)$ lines exceeding $\beta m$.
+For each available square expose the permutation at all flagged lines
+as in Appendix~\ref{app:tail}, allowing also two extra lines and their
+partners. The common maximum $P'$ over the possible remaining minors
+dominates $P_{\max}$ (allow zero extra lines). After rounding the gauge,
+the remaining lines have sine sums $O_{R_0,B_0,\beta}(1)$ and small
+absolute deviations. Use Lemma~\ref{lem:err} at size $m-O(1)$.
+In its exponent one may use any sufficiently large fixed threshold
+$A_\ell\ge K$ for bad lines instead of $9$: the same proof replaces
+the good-line constants by constants depending on $K$. Put $x_e=1-\cos\theta_e$. Thus there is
+decay $-(m-O(1))x_e$ per retained cell, halved at worst on bad lines,
+up to $O_{R_0,B_0,\beta,K}(m)$ in total.
+There are $O_{R_0,K}(m)$ cells on bad lines and only $O_{R_0,B_0,\beta}(m)$
+ordinary cells lost. Integrate the ordinary cells as in
+Lemma~\ref{lem:tailint}, dropping dummy factors. Summing over gauges,
+line sets and minors gives \eqref{rect:max} also for $P'$.
+
+On an irregular line the mean has modulus at most $1-c\beta^2$ by
+Cauchy--Schwarz and the choice of gauge. Pair it with a parallel line
+of mean squared deviation $O_{R_0}(1/m)$. These lines survive together
+for a fixed positive fraction of symbols: for a dummy row choose a
+surviving copy, and for columns use the loss count above. Deleting
+$O(1)$ entries changes a line mean by $O(1/m)$. The mean ratio of the
+two lines therefore has modulus at most $1-c'\beta^2$. Averaging over
+the swap of the two images before the other exposures bounds $P_s$
+by $(1-c''\beta^2)P'$ for those symbols, by the cosine calculation in
+Appendix~\ref{app:tail}. Hence the product is at most
+$e^{-c_\beta' N}(P')^{(1-u)N}$. Interpolate between \eqref{rect:max}
+for $P'$ and the volume bound by H\"older to get \eqref{rect:bad}.
+
+It remains to prove \eqref{rect:outer} on regular arrays with $b=0$.
+Apply Lemma~\ref{lem:err} separately to each available square, taking
+the $N$th root and multiplying. Line sine sums are bounded after the
+one deletion and rounding. An ordinary cell is retained $N-h$ times,
+a dummy cell at least $(r-1)(N-h)$ times. Outside the expanded lines
+with $A_\ell\ge K$, ordinary cells thus have coefficient at least $m-O(1)$
+in the negative exponent. On all cells it is at least $cmw_e$, in
+unexpanded coordinates, apart from an overall $O_{R_0,K}(m)$ error.
+Here a bad minor line is also bad before deletion, and a cell is
+charged at most twice. On the complement of $\mathcal R$ reserve half
+of the decay at a set of far cells of weight at least $L$, minimal by
+inclusion, saving $\exp(-c m\rho^2L)$. There are at most
+$\exp(O(L\log m))$ choices, and only $O_{R_0,K}(m)+O(L)$ ordinary
+cells need the weaker scalar integral. Integrating as above proves
+\eqref{rect:outer}.
+
+\subsection{A derivative estimate with one repeated row}
+Let $\partial_e$ denote differentiation in the unexpanded variable
+$W_e$, so all its copies change together.
+\begin{lemma}[Cancellation in the logarithmic derivative]\label{lem:grad}
+For either model with no exposed rows, suppose the entries are
+bounded by a fixed constant and the average of $|W-1|$ in every
+expanded line is sufficiently small. Then $\Phi,\psi$ are nonzero and
+\begin{equation}\label{rect:grad}
+ |\partial_e\log R|\le C_0 w_e .
+\end{equation}
+\end{lemma}
+In this subsection $C_0$ and implicit constants are absolute.
+We include the argument because separately estimating the two
+logarithms would lose a factor $m$.
+
+First scale the expanded $p'\times m$ matrix ($p'=m$ or $m-1$)
+to row means and column means one. The scaling proof works for
+complex entries: use factors $e^{a_i+b_y}$ with equal averages $\bar a=\bar b$.
+The linearization at ones is $(a+\bar b,b+\bar a)$ onto pairs of
+equal means, with bounded inverse in maximum norm. In a small ball
+the derivative differs from this by $O(\max_\ell\operatorname{avg}_\ell
+|W-1|+\|(a,b)\|_\infty)$. Subtracting the inverse linearization times
+the error is a contraction on a ball of radius a constant times the
+initial error. Equal rows receive equal factors.
+
+We record a minor estimate. For a square $A$ of size $q$ with bounded
+entries and sufficiently small line means of $|A-1|$, let $M$ be the
+maximum of $(\gamma q)^j|\per A'|$ over minors deleting $j$ rows and
+columns, with a small fixed $\gamma>0$. If the line bound is $\eta$,
+expanding $J=A+(J-A)$ gives $q!\le M(1+\eta/\gamma)^q$.
+For $j\ge q/2$ the expression is at most
+$q^q\gamma^{q/2}(1+\eta)^q$, too small for $\gamma$ and then $\eta$
+sufficiently small. If $0<j<q/2$ maximizes, add one row and one column
+back. Each sibling in the parent expansion differs from the maximizer
+by at most $2\eta M/(\gamma(\gamma q)^j)$, by expanding the differing
+column. The parent therefore exceeds $\gamma q M/(\gamma q)^j$
+in modulus, a contradiction. Thus $M=|\per A|>0$.
+
+If also all line means differ from one by at most $\sigma$, the ratios
+of normalized minors deleting one or two lines of each kind to the
+normalized permanent are $1+O(\sigma+1/q)$. Indeed let $\Delta_j$
+be the maximum absolute difference of siblings at depth $j$ times
+$(\gamma q)^j/M$. Subtract a common cofactor in the differing-line
+expansion to obtain
+\[
+ \Delta_j\le O_\gamma(\sigma+j/q)+(2\eta/\gamma)\Delta_{j+1}.
+\]
+Iterate using $\Delta_j\le2$, then expand parents and use their line
+sums. At arbitrary depth the normalized ratio is at most $\gamma^{-j}$.
+
+Use these facts after scaling, keeping the scaling fixed in taking a
+derivative. The available squares have $\sigma=O(1/m)$. So does the
+blow-up for $\psi$: relative to the expanded matrix the dummy row
+multiplicity changes from $r$ to $r-t$ in units of $N$, and the
+columns have equal sizes. For an ordinary cell the leading logarithmic
+derivative of $\Phi$ is
+$(N-mh)/m+h(m-1)/(m-1)=m$, and for a dummy cell it is
+$(N-mh)r/m+h(r-1)=md$. Without a dummy row the ordinary expression
+is $m$ as well. The leading term for $\psi$ is the product of the two
+margins divided by $n$, exactly the same in each case. Relative errors
+$O(1/m)$ and bounded scaling factors give \eqref{rect:grad}.
+
+Two consequences will be useful. On a sufficiently small fixed
+polydisc about ones,
+\begin{equation}\label{rect:quadratic}
+ |\log R(W)|\le C_0'\sum_e w_e |W_e-1|^2
+\end{equation}
+with the branch zero at ones. The gradient vanishes there; Cauchy's
+estimate in arbitrary unit sup-norm directions bounds the absolute
+row sums of the Hessian by $O(w_e)$. Use symmetry and $2ab\le a^2+b^2$.
+Further, changing exceptions of total weight $l\le L$ to ones costs
+at most $e^{O(l)}$ in modulus ratio, by integration along segments.
+
+\subsection{Eliminating the ordinary variables first}
+By the gauge average of Theorem~\ref{thm:FY}, now with independent
+Poisson means $\mu_e$, the integral in \eqref{rect:transfer} equals
+\begin{equation}\label{rect:pois}
+ \tableprob\int_{\mathcal R} R V\prod_e
+ \frac{\exp(\mu_e(e^{i\theta_e}-1-i\theta_e))}{\pi_{\mu_e}}\,d\theta_e .
+\end{equation}
+Indeed the means factor into a row and a column factor, so conditioning
+on the margins gives precisely $\psi$. Each normalized scalar measure
+has mass one, variation $1+O(1/\mu_e)$ and variation outside
+$[-a,a]$ at most $O(\sqrt{\mu_e})e^{-c\mu_e a^2}$, by the scalar
+estimate in Appendix~\ref{app:tail}. On $\mathcal R$, apply
+\eqref{rect:quadratic} in a witnessing gauge, resetting exceptions.
+For the best gauge the same bound $|R|\le\exp(O(L+mD))$ follows by
+choosing the witnessing gauge with small squared norm: in that gauge
+the rank-one best fit differs from ones by $o(1)$ uniformly, since
+each line has mean deviation $o(1)$. More explicitly, the fit has
+mean squared distance $o(1)$ from ones by the triangle inequality;
+after a common rotation its two factors have mean distance $o(1)$
+from one, and linewise optimization then gives uniform distance $o(1)$.
+The original exceptional set still suffices in the best gauge.
+Since $mD\le\sum w_e|W_e-1|^2$ in the actual coordinates, this cost
+is absorbed by reducing the Poisson decay parameters by a constant
+times $w_e$, losing only $e^{O(m)}$ in product variation.
+Thus weight $>L$ of actual far cells costs $e^{-\Omega(m^{21/20})}$
+times the sparse supremum, by a union bound on minimal subsets.
+
+For clarity we detail a holomorphic averaging argument in place of
+a cumulant expansion. Truncate the ordinary measures to $|\theta|\le\rho$
+and divide by their masses; the discarded scalar variation is
+$e^{-\Omega(m^{1/10})}$. We use the following elementary contraction.
+Relative change means $|f(z')/f(z)-1|$ for points differing only in
+the specified coordinate.
+\begin{lemma}[Averaging one complex coordinate]\label{lem:contraction}
+If a complex measure of mass one and variation at most $1.1$ is
+supported in the concentric $1/32$ subdisc, and $f$ is holomorphic and nonvanishing
+with relative changes at most $1/8$ along each coordinate of a
+polydisc, integrating one coordinate preserves these properties.
+Moreover the normalized integral of $fV$ divided by the integral of
+$f$ has norm at most $\sup\|V\|$ for holomorphic $V$.
+\end{lemma}
+Indeed the tilted measure has mass one and variation below two.
+For a scalar test bounded by one, rotate so its average is real and
+nonnegative. If the central value is $a$, Schwarz--Pick bounds the
+change by $(1-|a|^2)/31$ on the support. This proves contraction,
+also by duality for vectors. Apply it to the relative difference of
+two slices to preserve the relative change bound. Nonvanishing follows
+directly by comparison with the centre. Iteration also contracts
+logarithmic derivatives in parameters not integrated out.
+
+Let $G(v)$ be the ordinary truncated average of $R$ at dummy row $1+v$;
+omit $v$ if absent. More generally replace each ordinary $W_e-1$ by
+$\lambda(W_e-1)$, giving $G_\lambda$. For $|\lambda|\le c_1/\rho$
+and $\|v\|_\infty\le c_2$, small fixed constants, \eqref{rect:grad}
+ensures the preceding argument on ordinary discs of radius $64\rho$
+in the unscaled increments. Hence $G_\lambda\ne0$ and
+$|\partial_y\log G_\lambda|\le O(r)$ on this dummy polydisc. Column
+symmetry and invariance under common dummy scaling give zero gradient
+at $v=0$. The same Hessian argument as in \eqref{rect:quadratic} gives
+\begin{equation}\label{rect:dummy}
+ |\log(G_\lambda(v)/G_\lambda(0))|\le O(r)\sum_y |v_y|^2
+\end{equation}
+on a smaller fixed disc. Similarly $|\log G_\lambda(0)|=O(m^2)$
+by integrating the $\lambda$ derivative from zero using contraction.
+
+In the central integral truncate the dummy angles at $\rho/\sqrt r$
+and normalize. This costs $e^{-\Omega(m^{1/10})}|G_1(0)|$ in the
+integral with $V=1$, by \eqref{rect:dummy}: the absolute dummy product
+with extra factor $\exp(O(r)\sum |v_y|^2)$ has mass $O(1)$ since
+$md\ge mr/2$ and there are only $m$ factors. The same bound holds
+for a multiplier after ordinary contraction, times its supremum.
+For $|\lambda|\le c_1/\rho$, average $G_\lambda(\lambda v)$ over
+these normalized dummy laws, obtaining $J(\lambda)$. On dummy increment
+discs of radius $64\rho/\sqrt r$, the log gradient in the scaled
+argument is $O(r|\lambda|\rho/\sqrt r)$ by Cauchy and its vanishing
+at zero. Thus the log change along one dummy coordinate is
+$O(|\lambda|^2\rho^2)$, small enough for contraction. Consequently
+$J$ has a holomorphic logarithm vanishing at zero, bounded by $O(m^2)$:
+each successive dummy elimination changes the logarithm at remaining
+zeros by $O(1)$, using the branch near one. At $\lambda=1$ each such
+change is actually $O(1/m)$ by the following argument. On the
+$64\rho/\sqrt r$ discs the integrated relative change is $O(\rho^2)$;
+its linear term averages to an exponentially small quantity, while
+the quadratic remainder averages to $O(\rho^2/(md\,\rho^2/r))=O(1/m)$
+by Cauchy's estimate and the scalar absolute second moment. Hence
+$|G_1(0)|\asymp |J(1)|$.
+
+For a nonempty actual exceptional set of weight $l\le L$, freeze its
+entries first. Compare to the integrand with exceptional entries set
+to one. Their ratio times $V$ is a holomorphic multiplier bounded by
+$e^{O(l)}\sup\|V\|$. Contract in the other ordinary variables. Fixing
+the exceptional ordinary entries at one instead of averaging under
+their near laws changes the resulting reference value by at most
+$2^l$, by relative stability. Now use \eqref{rect:dummy} with exceptional
+dummy increments zero and integrate other near dummy entries in
+absolute value. This costs $O(|J(1)|)$ as above. The exceptional
+measures contribute $e^{-\Omega(lm^{1/10})}$, summable even with
+the choices of sets. Truncation normalizations differ from one by
+exponentially little. Thus the central scalar answer divided by $\tableprob$
+is $J(1)$ up to exponentially small relative error and the earlier
+absolute $e^{-\Omega(m^{21/20})}$; the vector answer is bounded by
+the same scale times the sparse supremum.
+
+\subsection{Six derivatives suffice}
+Cauchy's inequality bounds the part of $\log J(1)$ of degree at least
+seven by $O(m^2\rho^7)=O(m^{-23/20})$. At each fixed lower degree we
+may restore the full scalar moments with exponentially small error:
+the jets below have polynomial size and there are polynomially many
+terms. The moments of $W-1$ at mean $a$ are
+\[
+ e_j(a)=\sum_{\ell=0}^j\binom j\ell(-1)^{j-\ell}(a)_\ell/a^\ell.
+\]
+In particular $e_1=0$, so at most three distinct cells occur.
+In the no-dummy model one need not evaluate these derivatives:
+\eqref{rect:last}, the formula for $p$ there and Theorem~\ref{thm:T}
+give $p/\tableprob=\exp(O(m))$ by Stirling, so the absolute errors are negligible.
+
+For reproducibility, here is the exact calculation for $r\ge2$.
+For a list of $j$ differentiated cells let $a_i,b_y$ be its row and
+column multiplicities and $v$ the number of distinct columns. The
+derivatives at ones for the three models are
+\[
+ D_{\rm table}=\frac{(Nd)_{a_*}\prod_{i\ne *}(N)_{a_i}
+            \prod_y(N-h)_{b_y}}{(n)_j},\qquad
+ D_\ell=\frac{(r-\ell)_{a_*}}{(m-\ell)_j}\quad(\ell=0,1).
+\]
+The latter is zero if an ordinary row or a column repeats; for
+$\ell=1$ the omitted column must be absent. These follow by counting
+injections. Compute log derivatives $L$ by the product rule
+$D'=L'D$ (here $D$ denotes the generating function), distinguishing
+the first slot. The log derivative for $R$ is
+$(N-mh)L_0+h(m-v)L_1-L_{\rm table}$ for the given list.
+Invert the recursion to get the derivatives for $R$.
+For $s$ ordered distinct cells of multiplicities $j_i\ge2$, multiply
+by $\prod e_{j_i}(\mu_i)/(s!\prod j_i!)$. Sum over row and column
+partitions of the $s$ cells, rejecting repeated pairs. Designate
+at most one row block dummy; with $u$ ordinary row blocks the
+multiplicity is $(k)_u(m)_v$. Finally take the formal logarithm
+through degree six.
+
+The accompanying \texttt{correction.py} performs this finite rational
+calculation. With $B=(m)_6(m-1)_6(n)_6$ it clears the denominator
+$(Bmd)^6$ and subtracts \eqref{rect:F} with that same denominator.
+Every remaining monomial $m^i d^j t^l$ satisfies
+$i+\max(j-6,0)\le184$. Since $(Bmd)^6\asymp m^{186}d^6$,
+$1\le d\le m$ and $0\le t\le1$, the residual is $O(m^{-2})$.
+Thus $\log J(1)=F_{k,h}+O(m^{-23/20})$. Restoring the outer integral
+proves Proposition~\ref{rect:trans} and hence the asserted estimate for
+$U$ by \eqref{rect:p} and \eqref{rect:last}.

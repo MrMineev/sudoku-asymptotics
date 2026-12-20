@@ -1,0 +1,136 @@
+\clearpage
+\section{Rectangles of whole boxes}\label{sec:boxes}
+
+We prove Theorem~\ref{thm:boxes}. Shortening a band by removing
+\emph{whole} boxes does not single out any symbol. This is what
+distinguishes the problem from a strip that cuts through a box.
+We can use the symmetry argument of Section~\ref{sec:reduction} on
+both sides, even though neither side need have length $m$ in boxes.
+
+\subsection{A single line of boxes}
+Call $j$ boxes in a band or in a stack a \emph{line of length $j$}.
+Its validity test concerns only rows in the first case and only
+columns in the second. In the notation of Section~\ref{rect:formula},
+$T_j$ counts ordered lists of $j$ balanced words with distinct letters
+at every symbol. In a band use the row words of the boxes, and in
+a stack use the column words. Each word is uniform on $X$ before
+the test, and the words of different boxes are independent. Thus
+\begin{equation}\label{eq:lineprob}
+ p_j=T_j/x^j,\qquad
+ \frac{p_j}{p_{*,j}}=\frac{T_j}{T_{*,j}}=1+o(1/m)
+ \quad(1\le j\le m),
+\end{equation}
+uniformly. The estimate is the $h=0$ case of
+\eqref{rect:p} and Proposition~\ref{rect:trans} for $j\le m-2$.
+For $j=m-1,m$ use $T_{m-1}=T_m$ and Theorem~\ref{thm:T}.
+
+Let $F_j$ be the indicator of the test on $X^j$ divided by $p_j$.
+This is the density of the valid lists relative to $u^{\otimes j}$.
+Write $F_{j,d}$ for its marginal on any $d$ words. It is important
+to condition on validity at length $j$ itself: we have not assumed
+that a uniform valid list can be obtained by truncating a longer one.
+With $K_0=K-\Pi$ as in Section~\ref{sec:reduction}, set
+\[
+ \tau_{j,d}=(|K_0|^{1/2})^{\otimes d}F_{j,d},\qquad
+ w_{j,d}=\|\tau_{j,d}\|_2\qquad(1\le d\le j).
+\]
+\begin{lemma}[Uniform line bound]\label{lem:line}
+For every $1\le j\le m$ we have $w_{j,1}=0$. For some absolute
+$C$ and all sufficiently large $m$,
+\[
+ \sum_{d=2}^j\binom md w_{j,d}^2\le C
+ \qquad(1\le j\le m).
+\]
+\end{lemma}
+\begin{proof}
+Permuting the symbols simultaneously in all words preserves the test
+and acts transitively on $X$. Thus $F_{j,1}=1$, which $K_0$ kills.
+For $j<m$ the bound is Proposition~\ref{rect:energybound} with $j$
+recorded words and no forbidden groups. For $j=m$ it is
+\eqref{Wd} and Theorem~\ref{thm:energy}.
+\end{proof}
+
+\subsection{Joint validity}
+In the independent filling of the $\ell k$ boxes let $R$ be the event
+of no row repeats and $C_{\rm col}$ that of no column repeats.
+Different bands involve disjoint boxes, as do different stacks.
+Consequently $\PP(R)=p_k^\ell$ and $\PP(C_{\rm col})=p_\ell^k$.
+Define the ratio
+\[
+ Q_{\ell,k}=\frac{\PP(R\cap C_{\rm col})}{p_k^\ell p_\ell^k}.
+\]
+\begin{lemma}[Dependence with two variable sides]\label{lem:both}
+Uniformly for $1\le\ell,k\le m$, $Q_{\ell,k}=1+O(m^{-4})$.
+\end{lemma}
+\begin{proof}
+Let $x_{ij},y_{ij}$ be the row and column words in box $(i,j)$.
+The normalized joint probability is
+\[
+ Q_{\ell,k}=\E
+ \prod_{i=1}^\ell F_k(x_{i1},\ldots,x_{ik})
+ \prod_{j=1}^k F_\ell(y_{1j},\ldots,y_{\ell j}).
+\]
+Expand the transition $K=\Pi+K_0$ in each box. As in
+Proposition~\ref{prop:graphs}, the empty graph contributes one.
+A vertex of degree $d>0$ contributes $\tau_{k,d}$ on the band
+side or $\tau_{\ell,d}$ on the stack side. By Lemma~\ref{lem:line}
+degree one gives zero. Thus a nonempty contributing graph has
+$a\ge2$ active bands and $b\ge2$ active stacks.
+
+The star contraction in Proposition~\ref{prop:graphs} saves
+$M^{-\max(a,b)/2}$ relative to the product of the tensor norms,
+where $M=N(N-3)/2$. Indeed each $F_j$ has simultaneous symbol
+symmetry, and the range of $|K_0|^{1/2}$ is unchanged. Thus the
+same minimum dimension in Lemma~\ref{lem:dim} applies to either
+choice of the side on which to select edges.
+
+For fixed active vertices apply Cauchy--Schwarz over graphs, separating
+the band and stack norms. In the sum of squared band norms, drop the
+constraints at stacks. The choices now separate across bands and each
+band costs at most
+\[
+ \sum_{d=2}^b\binom bd w_{k,d}^2\le C(b/m)^2,
+\]
+since $\binom bd/\binom md\le(b/m)^2$ for $d\ge2$.
+Likewise each stack costs at most $C(a/m)^2$. Including the choices
+of vertices, the total absolute contribution at $a,b$ is at most
+\[
+ \binom{\ell}{a}\binom{k}{b}
+ M^{-\max(a,b)/2} C^{(a+b)/2}(b/m)^a(a/m)^b
+ \le \bigl(e\sqrt C\,M^{-1/4}\bigr)^{a+b}.
+\]
+Here we enlarged both binomial tops to $m$ and used
+$(b/a)^a(a/b)^b\le1$. The base is $O(1/m)$, so the double
+geometric sum starts at order $m^{-4}$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:boxes}]
+Each of the $(N!)^{\ell k}$ fillings is equally likely. Multiplying
+by $p_k^\ell p_\ell^k Q_{\ell,k}$ gives the exact count. Apply
+Lemma~\ref{lem:both} and then \eqref{eq:lineprob}: replacing the
+probabilities changes the logarithm by $(\ell+k)o(1/m)=o(1)$ uniformly.
+This last step gives a relative $o(1)$ error, not a claim of
+$O(m^{-4})$ for the explicit factorial formula.
+\end{proof}
+
+\paragraph{Full width.}
+Since $(N!)^m p_{*,m}=(m!)^N T_*=B_*$, setting $k=m$ in
+\eqref{eq:boxes} gives $B_*^\ell(T_{*,\ell}/x^\ell)^m$,
+precisely the full-width formula. Transposition exchanges $\ell$ and $k$.
+
+\paragraph{A check with neither side full.}
+For $m=3$ and $\ell=k=2$ the board has six rows and six columns
+but uses nine symbols. The exact count from \texttt{check.py} is
+\[
+ S_{2,2}(3)=21\,411\,158\,320\,742\,400,\qquad
+ Q_{2,2}=\frac{S_{2,2}(3)}{(9!)^4p_2^4}=\frac{4\,001\,425}{4\,000\,752}.
+\]
+To reproduce it, fix the upper left box by relabelling symbols and
+run over all $9!$ fillings of the lower right box. The two other
+boxes are now independent: for each symbol, its horizontal neighbour
+forbids one row and its vertical neighbour forbids one column. Count
+assignments in each box by placing symbols in order and tracking the
+set of occupied cells. Multiply the two counts, sum over the lower
+right box and restore the $9!$ choices for the upper left box.
+Here $p_2=94\,080/1\,680^2=1/30$, so the two tests are close to
+independent but not exactly so.

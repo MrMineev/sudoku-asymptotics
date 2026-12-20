@@ -1,0 +1,105 @@
+\section{The outer Fourier integral}\label{app:tail}
+An array can look far from zero simply because a constant has been
+added to each row or column. Such changes do not reduce the modulus of
+the permanent. We therefore count far angles only after the best
+choice of these shifts. Here $\theta$ denotes the original angle array
+and $\vartheta$ a representative after shifting.
+
+\noindent Notation: $N=m^2$, $\varphi(\theta)=\per(e^{i\theta})/m!$, $\pi_m=e^{-m}m^m/m!$, $\|x\|$ the distance to $2\pi\mathbb Z$, $x_c=1-\cos\vartheta_c$,
+$E=e^{i\vartheta}-1$, and for a line $\ell$: $A_\ell=\sum_{c\in\ell}x_c$, $S_\ell=\sum_{c\in\ell}\sin\vartheta_c$; $A=\sum_cx_c$.
+A \emph{gauge} is $g_{iv}=\alpha_i+\beta_v$; $|\varphi|$ is gauge invariant. $\ell^*_\rho(\theta)$ is the minimum over gauges of $\#\{c:\|(\theta-g)_c\|>\rho\}$.
+Fix $0<\varepsilon<\frac1{12}$, $\rho=m^{-1/2+\varepsilon}$, $L_0=m^{1-\varepsilon}$ and $\mathcal R=\{\ell^*_\rho\le L_0\}$.
+\begin{theorem}[Decay outside the comparison region]\label{thm:tail}For $m\ge m_0(\varepsilon)$,
+\[(2\pi)^{-N}\int_{\T^N\setminus\mathcal R}|\varphi(\theta)|^N\,d\theta\ \le\ \pi_m^N\,\exp(-m^{1+\varepsilon}/30).\]
+\end{theorem}
+
+We use Theorem~\ref{thm:G} with constants $\beta_0,C_G$; the estimate
+remains true if $\beta_0$ is decreased. We also need the following
+consequence of the unmarked case of Lemma~\ref{marked}:
+\begin{equation}\label{decay}
+ |\varphi(\theta)|^N\le\exp(-c r^2 m\,\ell^*_r(\theta))
+ \qquad(0<r\le\pi).
+\end{equation}
+In fact the squared distance to any rank-one phase matrix is at
+least $4r^2\ell^*_r/\pi^2$ by the chord bound on the unit circle.
+Divide by $m$ in the definition of $D_s$ and raise the damping
+bound to the power $N$. This use of Lemma~\ref{marked} requires
+only the swap argument in Step~1, not any contour estimate.
+
+Constants: $C_3=9$; $\beta_0$ small enough that the absolute constants of Lemma~\ref{lem:err} work; $\rho'=h=\beta_0/60$; $\rho_2=\rho'/8$.
+
+\subsection{Integrating the error term}
+For $s\ge1$ let $\mathcal G_s(m)$ be the set of $\vartheta\in\T^{m\times m}$ such that every line of $E$ has $\ell^1$ norm $\le\beta_0m$ and $|S_\ell|\le s$ for all lines.
+A line is \emph{bad} if $A_\ell\ge C_3$.
+\begin{lemma}[The error from bad lines]\label{lem:err}If $\beta_0$ is small enough, $m$ large and $s\le m^{1/4}$, then for $\vartheta\in\mathcal G_s(m)$
+\[|\varphi(\vartheta)|^N\le2\exp\Big(-mA+C_5\big(s^2m+A\big)+\tfrac m4\sum_{\ell\ \rm bad}A_\ell\Big).\]
+\end{lemma}
+\begin{proof}By Theorem~\ref{thm:G}, $|\varphi|^N\le2\exp(-mA+C_G[A+A^2/m+\sum S_\ell^2+N\mathcal R(E/m)])$, and $\sum S_\ell^2\le2ms^2$.
+Facts: $|E_c|^2=2x_c$; $x_c\le|E_c|$, so $A_\ell\le\beta_0m$, $A\le\beta_0m^2$; $b_\ell=\|E_\ell\|_1/m\le\min(\beta_0,\sqrt{2A_\ell/m})$, so $b_\ell\le b_g:=\sqrt{2C_3/m}$ for good lines; $|r_u|,|s_v|\le(A_\ell+s)/m$.
+
+$A^2/m$: $A\le C_3m+\sum_{\rm bad\ rows}A_i$, so $A^2/m\le2C_3^2m+2\beta_0m\sum_{\rm bad\ rows}A_i$.
+
+$N\sum|w|^3=\sum|E|^3/m\le4A/m$.
+
+$N\sum_vb_v|s_v|^2\le\sum_vb_v(A_v+s)^2$. Good $v$: $\le b_g(C_3+s)^2$ each, total $\le Cs^2\sqrt m$. Bad $v$: $\le2\beta_0A_v^2+2\beta_0s^2\le(2\beta_0^2m+2\beta_0s^2)A_v$.
+
+$N\sum_vb_v\sum_u|w_{uv}|^2=2\sum_vb_vA_v\le2A$.
+
+Let $q_u=\sum_vb_v|E_{uv}|=g_u+h_u$ (good and bad columns). $g_u\le b_g\|E_u\|_1\le2\sqrt{C_3A_u}$; $h_u\le\beta_0\sum_{v\ \rm bad}|E_{uv}|\le\beta_0\min(\beta_0m,\sqrt{2mA_u})$.
+
+$N\sum_vb_v\sum_u|w_{uv}|\gamma_u=\sum_uq_u^2\le2\sum g_u^2+2\sum h_u^2\le8C_3A+2\beta_0^2\,m\sum_{v\ \rm bad}2A_v$ (Cauchy--Schwarz over the at most $m$ bad columns).
+
+$N\sum_vb_v\sum_u|w_{uv}||r_u|\le\sum_u(A_u+s)(g_u+h_u)$. The $g$ part: good $u$, $\le Csm$ in total; bad $u$, $\le Cs A_u^{3/2}\le Cs\sqrt{\beta_0m}A_u$.
+The $h$ part: good $u$, $\le(C_3+s)\beta_0\sum_{v\ \rm bad}\|E_v\|_1\le Cs\sqrt m\sum_{v\ \rm bad}A_v$ (as $\sqrt{A_v}\le A_v$); bad $u$, $\le A_u\beta_0^2m+s\beta_0\sqrt{2m}A_u$.
+
+The row terms of $\mathcal R$ are the same with rows and columns exchanged. Every coefficient of $m\sum_{\rm bad}A_\ell$ is $O(\beta_0)+O(s/\sqrt m)$.
+\end{proof}
+\begin{lemma}[Integrated bound with far angles]\label{lem:tailint}Let $s\le m^{1/4}$, $\kappa\in[1,2]$, $L\ge0$ an integer. Then
+\[\int_{\mathcal G_s(m)}\mathbf 1\big[\#\{c:\|\vartheta_c\|>\rho\}\ge L\big]\,|\varphi(\vartheta)|^{\kappa N}d\vartheta\le(2\pi\pi_m)^N\exp\big(Cs^2m-L\,m^{2\varepsilon}/25\big).\]
+\end{lemma}
+\begin{proof}By Lemma~\ref{lem:err} (and $A-\frac14\sum_{\rm bad}A_\ell\ge0$, so the power $\kappa$ may be dropped up to the factor $2e^{2C_5s^2m}$), sum over the set $B$ of bad lines ($\le4^m$ choices) and the set $F$ of $L$ cells with $\|\vartheta_c\|>\rho$ ($\le N^L$ choices). A cell on no line of $B$ has weight $e^{-(m-C_5)x}$, a cell on a line of $B$ has weight at most $e^{-(m/2-C_5)x}$, and $\sum_{c\ \text{on}\ B}x_c\ge\frac12\sum_{\ell\in B}A_\ell\ge\frac12C_3|B|$. So the cells on $B$ contribute at most
+$e^{-mC_3|B|/8}\prod e^{-(m/4-C_5)x_c}$. Now $\int_{\T}e^{-\lambda x}=2\pi e^{-\lambda}I_0(\lambda)\le2\pi\pi_m(1+C/m)\sqrt{m/\lambda}$ for $\lambda\ge m/9$, and restricting to $\|\vartheta\|>\rho$ multiplies this by at most $2e^{-\lambda(1-\cos\rho)/2}\le e^{-m^{2\varepsilon}/24}$.
+The cells on $B$ ($\le|B|m$ of them) lose a factor $\le3^{|B|m}\le e^{mC_3|B|/8}$. Total: $(2\pi\pi_m)^Ne^{Cm+Cs^2m}\,4^m\,N^Le^{-Lm^{2\varepsilon}/24}$.
+\end{proof}
+
+\subsection{Gauges}
+\begin{lemma}[Small shifts to balance the sine sums]\label{lem:gauge}Let $\vartheta$ be a $p\times q$ real matrix, $m-m^{1/2}\le p,q\le m$, in which every line has at most $hm$ cells with $\|\vartheta_c\|>\rho'$. Then there is a gauge $g$ with $\|g\|_\infty\le12(\rho'+h)$ such that all line sums of $\sin(\vartheta-g)$ are at most $\frac12$ in modulus.\end{lemma}
+\begin{proof}Let $\sigma=\max_\ell|S_\ell|/\min(p,q)\le\rho'+h$, $T=\sum_c\sin\vartheta_c$, and shift by $\alpha_i=S_i/q-T/(2pq)$, $\beta_v=S_v/p-T/(2pq)$; then $|\alpha_i+\beta_v|\le3\sigma$ and $q\alpha_i+\sum_v\beta_v=S_i$, $p\beta_v+\sum_i\alpha_i=S_v$.
+Since $|\sin(x-\delta)-\sin x+\delta|\le\delta^2+|\delta|(1-\cos x)$, the new sums satisfy $|S'_\ell|\le9\sigma^2m+3\sigma A_\ell$, with $A_\ell\le m\bar\rho^2/2+2hm$ if the cells that were within $\rho'$ are now within $\bar\rho$.
+As long as $\bar\rho\le13(\rho'+h)$ this gives $\sigma'\le\sigma/2$. Iterating, the total shift is at most $6(\rho'+h)$ per row or column constant, so $\bar\rho\le\rho'+12(\rho'+h)$ throughout, and after $2\log_2m$ steps $|S_\ell|\le\frac12$.
+\end{proof}
+\noindent In the resulting gauge every line of $E$ has $\ell^1$ norm at most $m(13\rho'+12h)+2hm\le\beta_0m/2$. Let $\Gamma$ be the set of gauges with $\alpha_i,\beta_v\in\frac1{8m}\mathbb Z\cap[-\pi,\pi]$; $|\Gamma|\le(51m)^{2m}$.
+Rounding a gauge to $\Gamma$ changes each cell by at most $\frac1{4m}$, each $S_\ell$ by at most $\frac14$, each line norm by at most $\frac14$.
+
+\subsection{The three regions outside the comparison set}
+Let $\mathcal A$ be the set of $\theta$ having a gauge in which every line has at most $hm$ cells with $\|\cdot\|>\rho'$.
+
+\emph{Case 1: $\theta\in\mathcal A\setminus\mathcal R$.} By Lemma~\ref{lem:gauge} and rounding there is $g\in\Gamma$ with $\theta-g\in\mathcal G_1(m)$, and $\theta-g$ has more than $L_0$ cells outside $[-\rho,\rho]$ since $\theta\notin\mathcal R$.
+So $\int_{\mathcal A\setminus\mathcal R}|\varphi|^N\le|\Gamma|\cdot(2\pi\pi_m)^N\exp(Cm-L_0m^{2\varepsilon}/25)$ by Lemma~\ref{lem:tailint} with $L=\lceil L_0\rceil$ and translation invariance.
+
+\emph{Case 2: $\ell^*_{\rho_2}(\theta)\ge C_1m\ln m$.} By \eqref{decay}, $|\varphi|^N\le e^{-c\rho_2^2C_1m^2\ln m}\le\pi_m^Ne^{-m^2}$ for $C_1$ large.
+
+\emph{Case 3: $\theta\notin\mathcal A$, $\ell^*_{\rho_2}(\theta)<C_1m\ln m$.} Take a gauge with fewer than $C_1m\ln m$ cells outside $[-\rho_2,\rho_2]$ and call $\vartheta^0$ the gauged matrix. Let $H$ be the set of lines with more than $hm/8$ such cells; $|H|\le t_0:=16C_1\ln m/h$.
+
+\emph{A spread line.} Suppose every line $\ell\in H$ had a number $s_\ell$ with at most $hm/2$ cells of $\ell$ at distance $>\rho'/2$ from $s_\ell$. Subtracting $s_\ell$ on each $\ell\in H$ gives a gauge in which every line has at most $hm/2+hm/8+|H|\le hm$ cells outside $[-\rho',\rho']$,
+contradicting $\theta\notin\mathcal A$. So some $\ell_0\in H$ is \emph{spread}: for every $s$, more than $hm/2$ cells of $\ell_0$ are at distance $>\rho'/2$ from $s$. By the symmetry $\per(M)=\per(M^T)$ assume $\ell_0$ is a row $i_0$. Fix a row $j\notin H$.
+For each column $a$, taking $s=\vartheta^0_{i_0a}$, there are more than $hm/2$ columns $b$ with $\|\vartheta^0_{i_0a}-\vartheta^0_{i_0b}\|>\rho'/2$; discarding the pairs with $\|\vartheta^0_{ja}\|>\rho_2$ or $\|\vartheta^0_{jb}\|>\rho_2$ (at most $hm^2/4$ pairs) leaves at least $hm^2/4$ ordered pairs $(a,b)$ with
+\begin{equation}\label{eq:D}\|\Delta_{ab}\|\ge\rho'/2-2\rho_2=\rho'/4,\qquad\Delta_{ab}=\theta_{i_0a}+\theta_{jb}-\theta_{i_0b}-\theta_{ja}.\end{equation}
+\emph{Swap.} Let $\sigma$ be uniform in $S_m$ and $\sigma'$ be $\sigma$ with its values at $i_0,j$ exchanged. Averaging $\sigma$ and $\sigma'$, with $(a,b)=(\sigma(i_0),\sigma(j))$,
+\[\varphi(\theta)=\E\Big[\tfrac12\big(e^{i(\theta_{i_0a}+\theta_{jb})}+e^{i(\theta_{i_0b}+\theta_{ja})}\big)\prod_{i\ne i_0,j}e^{i\theta_{i\sigma(i)}}\Big].\]
+Let $\mathfrak c$ record $(a,b)$, the values of $\sigma$ on the rows of $H$ and the rows mapped by $\sigma$ to the columns of $H$. Given $\mathfrak c$, the rest of $\sigma$ is a uniform bijection from a set $R'$ of rows to a set $C'$ of columns, $|R'|=|C'|=m'\ge m-t_0-2$, disjoint from the lines of $H$. Hence
+\[|\varphi(\theta)|\le\E_{\mathfrak c}\big[|\cos\tfrac12\Delta_{ab}|\,|\varphi_{R'\times C'}(\theta)|\big]\le\big(\E\cos^2\tfrac12\Delta_{ab}\big)^{1/2}\big(\E_{\mathfrak c}|\varphi_{R'\times C'}|^2\big)^{1/2},\]
+where $\varphi_{R'\times C'}$ is the normalised permanent of the submatrix. By \eqref{eq:D}, $\E\cos^2\frac12\Delta_{ab}\le1-c_4$, $c_4=h\rho'^2/200$. By Jensen ($N/2\ge1$),
+\[|\varphi(\theta)|^N\le(1-c_4)^{N/2}\,\E_{\mathfrak c}|\varphi_{R'\times C'}(\theta)|^N .\]
+\emph{Gauge.} Let $M_0$ be the submatrix of $\vartheta^0$ on the lines not in $H$; each of its lines has at most $hm/8$ cells outside $[-\rho_2,\rho_2]$. By Lemma~\ref{lem:gauge} and rounding there is $g\in\Gamma$ (zero on the lines of $H$, composed with the first gauge) such that in $\theta-g$ restricted to $M_0$ all line sine sums are at most $1$ and all line norms of $E$ at most $\beta_0m/2+1$.
+Every $R'\times C'$ is $M_0$ with at most $t_0+2$ rows and columns removed, so $(\theta-g)|_{R'\times C'}\in\mathcal G_{t_0+3}(m')$.
+
+\emph{Integration.} Sum over $H$ ($\le(2m)^{t_0}$), $i_0$, $j$, $g\in\Gamma$; for fixed $\mathfrak c$ integrate the cells outside $R'\times C'$ trivially (at most $2(t_0+2)m$ cells, a factor $2\pi$ each) and apply Lemma~\ref{lem:tailint} at size $m'$ with $\kappa=N/m'^2$, $L=0$:
+\begin{align*}
+\int_{\rm Case\ 3}|\varphi|^N
+ &\le(1-c_4)^{N/2}(2m)^{t_0+2}|\Gamma|(2\pi)^{N-m'^2}(2\pi\pi_{m'})^{m'^2}e^{Cm\ln^2m}\\
+ &\le(2\pi\pi_m)^Ne^{-c_4N/2+Cm\ln^2m},
+\end{align*}
+using $\pi_{m'}/\pi_m=\exp(O((t_0+2)/m))$ by Stirling and $\pi_m^{-2(t_0+2)m}\le e^{Cm\ln^2m}$.
+
+The three cases cover $\T^N\setminus\mathcal R$, and Case 1 dominates: $|\Gamma|e^{Cm-m^{1+\varepsilon}/25}\le e^{-m^{1+\varepsilon}/30}$. \qed

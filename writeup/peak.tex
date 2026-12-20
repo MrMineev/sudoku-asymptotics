@@ -1,0 +1,110 @@
+\section{Evaluation of the band count}\label{app:peak}
+
+We now compute the contribution of the central box in the comparison
+integral. Fix $0<\varepsilon<1/12$ and $\rho=m^{-1/2+\varepsilon}$.
+Write $\nu$ for the probability law on $\gamma$ from
+Appendix~\ref{app:near}, $M=\int_{-\rho}^{\rho}p$, and
+$E_c=e^{i\theta_c}-1$. We expand in these increments rather than in
+the angles because the first moment of each increment vanishes under
+the full complex measure. This removes every term in which a cell
+occurs just once.
+
+\begin{theorem}[Central contribution to the band count]\label{thm:peak}
+$\displaystyle\E_p\big[\mathbf 1_{[-\rho,\rho]^N}e^{\mathcal{H}}\big]=\exp\Big(-\frac m2+\frac34-\frac1{12m}+O(m^{-3/2+4\varepsilon})\Big).$
+\end{theorem}
+\begin{theorem}[Asymptotic number of skeletons]\label{thm:T}
+
+\[
+ T(m)=\frac{(N!)^{2m}}{(m^3)!}
+       \exp\!\left(-\frac m2+\frac34-\frac1{12m}+O(m^{-5/4})\right).
+\]
+\end{theorem}
+\subsection{Cumulants on the positive contour}
+\emph{Contour deformation.} By Cauchy's theorem in each coordinate (Lemma~\ref{lem:P}; $e^{\mathcal{H}}$ is holomorphic on $\|\theta\|_\infty\le2\rho$),
+$\E_p[\mathbf 1_{[-\rho,\rho]^N}e^{\mathcal{H}}]=(M/(2\pi\pi_m))^N\,\E_\nu e^{\mathcal{H}(\theta)}$, the $\theta_c$ independent with law $\nu$, and $(M/(2\pi\pi_m))^N=1+O(e^{-m^{2\varepsilon}/4})$ (Lemma~\ref{lem:mom}).
+
+\emph{Step 1: coefficients.} Lemma~\ref{lem:A} holds with $A_5\le C$ as well (\texttt{chkS.py 5}: 91 types, worst order $m^0$). For an ordered tuple $t$ of $D$ cells, put $E^t=\prod_{j=1}^D E_{t_j}$
+and let $D_t$ be the mixed derivative in those coordinates at $E=0$.
+Write the Taylor series of $\mathcal{H}$ in the variables $E$ as $\sum_D\frac1{D!}\sum_{t\in{\rm cells}^D}D_tE^t$.
+Since $\theta_c=-i\log(1+E_c)$, each $\theta^B$ is a series in monomials with the same support, so $A'_k:=\max_j\sum_{t\ni j,|t|=k}|D_t|\le C_k\sum_{k'\le k}A_{k'}$:
+\begin{equation}\label{eq:A}A'_k\le C\ (k\le5),\qquad A'_k\le C_km\ (k\ge6).\end{equation}
+Explicitly $D_t=N\,\mathcal C_\varphi(t)-\mathcal C_\psi(t)$, $\mathcal C(t)=\sum_\pi(-1)^{|\pi|-1}(|\pi|-1)!\prod_{S\in\pi}w(S)$ over set partitions of the positions, with
+$w_\varphi(S)=1/(m)_{|S|}$ if the cells of $S$ are distinct and form a partial matching and $0$ otherwise, and $w_\psi(S)=\prod_{\rm rows}(N)_{r_i}\prod_{\rm cols}(N)_{c_v}/(n)_{|S|}$ ($r_i,c_v$ the numbers of positions of $S$ in row $i$, column $v$).
+(Expand $\varphi=\E\prod(1+E_{i\sigma(i)})$ and $\psi=\E\prod_c(1+E_c)^{X_c}$ and take logarithms.) As in Lemma~\ref{lem:T}, $\mathcal{H}=\mathcal{H}_K+O(m^{-30})$ on $\|\theta\|_\infty\le22\rho$ for the truncation $\mathcal{H}_K$ at degree $K=K(\varepsilon)$ in $E$.
+
+\emph{Step 2: cumulant expansion.} Parametrise by the uniform variables $t_c\in[0,M]$; $u=\Re \mathcal{H}$, $v=\Im \mathcal{H}$ are bounded real functions of independent variables. On $\gamma$: $|E_c|\le3\rho$, $|\Im\theta_c|\le C\rho^2$. As in Proposition~\ref{prop:re}, for $\ell\le7$,
+$\max_j\sum_{V\ni j,|V|=\ell}(\Delta_V(u)+\Delta_V(v))\le C\sum_kA'_k(12\rho)^k+m^{-10}\le\alpha:=Cm^{-1+2\varepsilon}$, using \eqref{eq:A}.
+For $v$ alone the bound is $\alpha_v=C\rho^3$: a monomial of even degree $k$ in $\theta$ has real coefficient and its imaginary part (and that of its mixed differences) is $O(\rho^{k+1})$ since $|\Im\theta|\le C\rho^2$; monomials of odd degree have degree $\ge3$.
+Apply Lemma~\ref{lem:C} with $s=7$. Its error parameter satisfies
+$\epsilon\le2N(100\alpha)^8=O(m^{-6+16\varepsilon})$.
+To control $B$ in that lemma, put $f_x=u+xv$. For $2\le r\le7$,
+\cite[Theorem~3.1]{IMZ} gives $|\kappa_r(f)|\le C_rN\alpha^r$ for
+real $f$ satisfying the mixed-difference bounds with parameter $O(\alpha)$.
+Apply this to $f_x+z(\alpha/\alpha_v)v$ for real $|x|,|z|\le1$.
+Each coefficient of a polynomial of bounded degree is bounded by a
+constant times its supremum on $[-1,1]$. Reading off the coefficient of
+$z^k$ therefore gives
+\[
+ |\kappa(\underbrace{f_x,\ldots,f_x}_{r-k},
+          \underbrace{v,\ldots,v}_{k})|
+ \le C_rN\alpha^{r-k}\alpha_v^k .
+\]
+Only $k\ge2$ occurs in the real-part difference defining $B$, so
+$B\le CN\alpha_v^2=o(1)$. Taking the fourth root of the error
+parameter as in Lemma~\ref{lem:C} yields
+\[\E_\nu e^{\mathcal{H}}=\exp\Big(\sum_{r=1}^7\frac{\kappa_r(\mathcal{H})}{r!}\Big)\big(1+O(m^{-3/2+4\varepsilon})\big),\]
+$\kappa_r$ the cumulants of the complex random variable $\mathcal{H}(\theta)$. Replacing $\mathcal{H}$ by $\mathcal{H}_K$ changes them by $O(m^{-10})$.
+
+\emph{Step 3: power counting.} $\kappa_r(\mathcal{H}_K)=\sum\prod_i\frac{D_{t_i}}{|t_i|!}\,\kappa(E^{t_1},\dots,E^{t_r})$ over $r$-tuples of tuples. The $E_c$ are independent with $\E_\nu E^a=e_a+O(e^{-m^{2\varepsilon}/3})$, $e_a=\E_pE^a=\sum_r\binom ar(-1)^{a-r}(m)_r/m^r$;
+$e_1=0$ and $|e_a|\le C_am^{-\lceil a/2\rceil}$ (as in Lemma~\ref{lem:mom}). A joint cumulant vanishes unless the supports are connected; up to exponentially small terms it vanishes unless every cell is used at least twice; and it is at most $C m^{-\lceil\sum|t_i|/2\rceil}$.
+The number-weighted sum $\sum|\prod D_{t_i}|$ over connected tuples of sizes $(k_1,\dots,k_r)$ is at most $C\,N\prod_iA'_{k_i}$ (choose a cell, then the tuples one by one, each meeting an earlier one). With $q=\#\{i:k_i\ge6\}$ and \eqref{eq:A}
+the contribution of the sizes $(k_i)$ is $O(N\,m^{q-\lceil\sum k_i/2\rceil})$. If $\sum k_i\ge9$ this is $O(m^{-2})$: $q=0$ gives $m^{-3}$, $q=1$ gives $m^{-2}$, $q=2$ forces $\sum k_i\ge12$, and $q\ge3$ gives $m^{2+q-3q}$. Since $k_i\ge2$ ($D_t=0$ for $|t|=1$), $r\ge5$ forces $\sum k_i\ge10$.
+
+\emph{Step 4: the terms with $\sum k_i\le8$.} They are finitely many explicit rational functions of $m$ (with the moments $e_a$). \texttt{chkK8.py 8} sums them for $r\le4$ in exact Laurent series arithmetic in $1/m$ with tracked truncation order:
+\[\sum_{r\le4}\frac1{r!}\kappa_r\Big|_{\sum k_i\le8}=-\frac m2+\frac34-\frac1{12m}+O(m^{-2}),\]
+the terms with $\sum k_i\in\{7,8\}$ contributing $O(m^{-2})$.
+For completeness, the table gives all contributions that are nonzero
+through order $m^{-1}$. The entry in row $(D,r)$ includes the factor
+$1/r!$, with $D$ the total degree in $E$.
+\begin{center}
+\begin{tabular}{@{}ccrrr@{}}
+\toprule
+$D$ & $r$ & $[m]$ & $[1]$ & $[m^{-1}]$\\
+\midrule
+2&1&$-1/2$&$1/2$&$1/2$\\
+3&1&0&0&$-8/3$\\
+4&1&0&0&$5/2$\\
+4&2&0&$1/4$&$-3/4$\\
+5&2&0&0&$1$\\
+6&2&0&0&$-1/2$\\
+6&3&0&0&$-1/6$\\
+\midrule
+\multicolumn{2}{l}{Total}&$-1/2$&$3/4$&$-1/12$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Together with Step~3 this proves Theorem~\ref{thm:peak}.\qed
+
+\subsection{Combining the regions}
+Let $\mathcal R=\{\ell^*_\rho\le L_0\}$, $L_0=m^{1-\varepsilon}$. By Theorem~\ref{thm:FY} on $\mathcal R$ (hypotheses: Theorem~\ref{thm:H}(1) and Proposition~\ref{prop:pt}),
+\[\frac{T(m)}{(m!)^N}=\frac1{(2\pi)^N}\int_{\mathbb T^N}\varphi^Ne^{-im\sum\theta}=c_m\,\E_p\Big[\mathbf 1_{\mathcal R}\frac{\varphi^N}\psi\Big]+\frac1{(2\pi)^N}\int_{\mathbb T^N\setminus\mathcal R}\varphi^Ne^{-im\sum\theta},\]
+with $c_m=\frac{(N!)^{2m}}{(m!)^Nn!}=\pi_m^Ne^{O(m\ln m)}$.
+The last integral is at most $\pi_m^Ne^{-m^{1+\varepsilon}/30}$ (Theorem~\ref{thm:tail}). $\mathcal R$ is the disjoint union of $[-\rho,\rho]^N$ (mod $2\pi$), the sets $B_F$, $1\le|F|\le L_0$, which contribute $O(e^{-m/2-m^{2\varepsilon}/4})$ (Theorem~\ref{thm:few}), and a set with more than $L_0$ coordinates outside $[-\rho,\rho]$, which contributes $O(e^{-m})$ (Corollary~\ref{cor:many}).
+With Theorem~\ref{thm:peak} and $\varepsilon=\frac1{20}$: $T(m)=\frac{(N!)^{2m}}{n!}e^{-m/2+3/4-1/(12m)+O(m^{-5/4})}$.
+\qed
+
+\subsection{Reproducing the finite calculations}
+The two programs accompanying this paper use exact arithmetic.
+They do not estimate the analytic remainder. In the source directory,
+with SymPy and python-flint installed, run
+\begin{verbatim}
+python3 chkS.py 5
+python3 chkK8.py 8
+\end{verbatim}
+The first groups multisets of cells by row and column relabelling.
+For sizes $2,3,4,5$ it finds $4,10,33,91$ types respectively,
+with maximum order $m^0$ after including the count at a fixed cell.
+The second computes the Laurent coefficients in Step~4. The sum of
+degrees seven and eight has valuation two in $1/m$. The estimates
+for degrees nine and higher are those of Step~3, not an extrapolation
+from the table.
