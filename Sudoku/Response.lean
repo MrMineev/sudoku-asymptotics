@@ -43,21 +43,24 @@ theorem Regular.nonzero {A : Square ℂ n} (ha : Regular A L) : A.permanent ≠ 
   · intro i; linarith [ha.budget.rows i]
   · intro j; linarith [ha.budget.cols j]
 
-private theorem entry_response {A : Square ℂ (n + 1)} (ha : Regular A L)
+private theorem entry_response {A : Square ℂ (n + 1)} {D : ℝ}
+    (ha : Mild A (((n+1:ℕ):ℝ)/128) L D)
     (i j : Fin (n + 1)) :
     ‖((n + 1 : ℕ) : ℂ) ^ 2 * ((minor A i j).permanent / A.permanent) -
-      ((n + 1 : ℕ) : ℂ)‖ ≤ 196608 * L := by
-  have hp := ha.nonzero
-  have h := mean_minor_error ha (by ring) i j
+      ((n + 1 : ℕ) : ℂ)‖ ≤ 196608 * L + 196736 * D := by
+  have hp : A.permanent ≠ 0 := permanent_ne_zero_of_means
+    (fun i ↦ by linarith [ha.budget.rows i]) (fun j ↦ by linarith [ha.budget.cols j])
+  have h := residual_minor_error ha (by ring) i j
   rw [show ((n + 1 : ℕ) : ℂ) ^ 2 * ((minor A i j).permanent / A.permanent) -
       ((n + 1 : ℕ) : ℂ) = ((n + 1 : ℕ) : ℂ) *
       (((n + 1 : ℕ) : ℂ) * (minor A i j).permanent - A.permanent) / A.permanent by
       field_simp, norm_div, norm_mul, Complex.norm_natCast]
   exact (div_le_iff₀ (norm_pos_iff.mpr hp)).mpr h
 
-theorem response_bound {A : Square ℂ n} (ha : Regular A L) (V : Square ℂ n) :
+theorem residual_response {A : Square ℂ n} {D : ℝ}
+    (ha : Mild A ((n:ℝ)/128) L D) (V : Square ℂ n) :
     ‖(n : ℂ) ^ 2 * response A V - (n : ℂ) * ∑ j, ∑ i, V i j‖ ≤
-      196608 * L * ∑ j, ∑ i, ‖V i j‖ := by
+      (196608 * L + 196736 * D) * ∑ j, ∑ i, ‖V i j‖ := by
   cases n
   · simp
   rename_i n
@@ -76,6 +79,11 @@ theorem response_bound {A : Square ℂ n} (ha : Regular A L) (V : Square ℂ n) 
   apply le_trans _ (mul_le_mul_of_nonneg_right he (norm_nonneg (V i j)))
   rw [← norm_mul]
   exact le_of_eq (congrArg norm (by simp only [div_eq_mul_inv]; ring))
+
+theorem response_bound {A : Square ℂ n} (ha : Regular A L) (V : Square ℂ n) :
+    ‖(n : ℂ) ^ 2 * response A V - (n : ℂ) * ∑ j, ∑ i, V i j‖ ≤
+      196608 * L * ∑ j, ∑ i, ‖V i j‖ := by
+  simpa using residual_response ha V
 
 end
 end

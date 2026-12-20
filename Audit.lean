@@ -324,6 +324,11 @@ run_cmd do
       ``Sudoku.Rect.share_sum, ``Sudoku.Rect.outer_product, ``Sudoku.Rect.view_penalty,
       ``Sudoku.Rect.absolute_outer, ``Sudoku.Rect.central_error, ``Sudoku.Rect.relative_error,
       ``Sudoku.Rect.interior_of_central, ``Sudoku.Rect.statement_of_central,
+      ``Sudoku.residual_minor_error, ``Sudoku.residual_response,
+      ``Sudoku.Rect.scale_array, ``Sudoku.Rect.sum_view, ``Sudoku.Rect.sum_table,
+      ``Sudoku.Rect.Centred.view_mild, ``Sudoku.Rect.Centred.table_mild,
+      ``Sudoku.Rect.Centred.drift_bound, ``Sudoku.Rect.drift_deriv, ``Sudoku.Rect.slope,
+      ``Sudoku.Rect.segment_bound, ``Sudoku.Rect.quadratic, ``Sudoku.Rect.sparse_bound,
       ``Sudoku.balance_inversion, ``Sudoku.band_iff_fourier, ``Sudoku.permanent_ratio,
       ``Sudoku.permanent_ne_zero, ``Sudoku.column_flatness, ``Sudoku.row_flatness,
       ``Sudoku.exchange_column, ``Sudoku.exchange_row, ``Sudoku.normalized_minor] do
