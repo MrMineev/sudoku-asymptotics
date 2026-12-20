@@ -73,8 +73,15 @@ squared norm for each mask with at most two marks per symbol. It uses
 [empty rows](Sudoku/RectanglePadding.lean) to apply the square proof's
 two-copy contraction without changing the Gram sum. Each singly marked
 symbol retains a factor $O(1/m)$ beyond the per-mark cost.
-Larger symbol multiplicities, the sum over masks, higher total degrees
-and high rows remain open.
+
+[`Stack.disc_energy`](Sudoku/RectangleMajorant.lean) removes the restriction
+on multiplicities. For three or more marks, [only unique requests for
+available letters](Sudoku/RectangleLinks.lean) enter the deletion argument.
+At most one unique request can be unavailable. [Averaging that loss](Sudoku/RectangleLevy.lean)
+costs at most $(2e)^A$ for $A$ marks in total, without assuming that the
+forbidden letters are independent. [Column variation](Sudoku/RectangleVariation.lean)
+controls the squared letter cost by $O(a+m^{1/10})$ for a symbol with
+$a\ge 3$ marks. Summing the masks, higher total degrees and high rows remain open.
 
 ## Square formula
 

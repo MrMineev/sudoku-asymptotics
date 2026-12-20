@@ -89,9 +89,10 @@ theorem centred_single (hm : 2 ≤ m) (hk : k < m) {L : ℝ} (hL : 0 ≤ L) (hl 
   rw [single_response (a s) _ _ _ _ _ hi hn]
   exact impulse_error hm (a s) hL hl hc _ _
 
-theorem scaled_disc (hg : 10^16 ≤ growth m) (hk : k < m)
+theorem scaled_disc_norm (hg : 10^16 ≤ growth m) (hk : k < m)
     (hz : Disc (64*radius m) (cutoff m) z) :
-    ∃ a, (∀ l, a l ≠ 0) ∧ ∃ L, 0 ≤ L ∧ L ≤ 7 ∧ Centred (gauge a z) L := by
+    ∃ a, (∀ l, a l ≠ 0) ∧ (∀ l, ‖a l‖ ≤ 5/4) ∧
+      ∃ L, 0 ≤ L ∧ L ≤ 7 ∧ Centred (gauge a z) L := by
   let δ := 64*radius m + 6*cutoff m/(m:ℝ)
   have hp : 0 < growth m := by linarith
   have hr : 0 ≤ 64 * radius m := by unfold radius; positivity
@@ -118,8 +119,14 @@ theorem scaled_disc (hg : 10^16 ≤ growth m) (hk : k < m)
     unfold δ at hs
     linarith [h₁ e h,show 0 ≤ 6*cutoff m/(m:ℝ) by positivity]
   let b := Fin.castLEEmb hk.le
-  obtain ⟨a,ha,_,hc⟩ := scale_array hk hd hs b (hz.unfold_bound hr hk b) he
-  exact ⟨a,ha,_,by positivity,by linarith,hc⟩
+  obtain ⟨a,ha,hu,hc⟩ := scale_array hk hd hs b (hz.unfold_bound hr hk b) he
+  exact ⟨a,ha,hu,_,by positivity,by linarith,hc⟩
+
+theorem scaled_disc (hg : 10^16 ≤ growth m) (hk : k < m)
+    (hz : Disc (64*radius m) (cutoff m) z) :
+    ∃ a, (∀ l, a l ≠ 0) ∧ ∃ L, 0 ≤ L ∧ L ≤ 7 ∧ Centred (gauge a z) L := by
+  obtain ⟨a,ha,_,hc⟩ := scaled_disc_norm hg hk hz
+  exact ⟨a,ha,hc⟩
 
 theorem disc_single (hm : 2 ≤ m) (hg : 10^16 ≤ growth m) (hk : k < m)
     (hz : Disc (64*radius m) (cutoff m) z) (f : Placement m h) :
