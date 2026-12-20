@@ -62,6 +62,28 @@ independent uniform boxes. It does not use $S(m)$.
 | [GraphSum](Sudoku/GraphSum.lean) | Summation of support-size bounds gives a fourth-power error |
 | [Reduction](Sudoku/Reduction.lean) | Given the band estimate, the target is equivalent to $Q\to1$ |
 
+## Far Fourier tail
+
+For a matrix $z$ of unit phases let $D$ be a lower bound on the **squared**
+Frobenius distance from every matrix $a_i b_j$ of unit phases. For $m>0$,
+[`integrand_decay`](Sudoku/PhaseDistance.lean) proves
+
+$$\left|\frac{\operatorname{per}(z)}{m!}\right|^{m^2}
+\le \exp(-mD/128).$$
+
+The proof [averages two Laplace expansions](Sudoku/Rectangle.lean) differing
+by a column swap. The gain depends on the squared modulus of a two-by-two
+determinant. Summing these defects over all ordered rectangles gives an
+energy of at least $m^2D$. An [induction](Sudoku/Damping.lean) deletes
+two rows and columns at a time, choosing the columns so that cancellation
+pays for the energy lost.
+
+If every rank-one phase approximation has error at least $\rho$ in at
+least $K$ entries, take $D=K\rho^2$. When $K\rho^2\ge128m(4\log m+3)$,
+[`far_tail`](Sudoku/FarTail.lean) bounds the contribution of any such
+mesh subset to $T_m$ by $\frac{((m^2)!)^{2m}}{(m^3)!}\exp(-m^2)$.
+This standalone estimate complements the full outer-region bound below.
+
 ## Permanent estimates
 
 [MeanFlatness](Sudoku/MeanFlatness.lean) proves that a complex $n\times n$

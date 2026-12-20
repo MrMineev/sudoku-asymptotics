@@ -303,6 +303,10 @@ run_cmd do
       ``Sudoku.Network.graph_estimate, ``Sudoku.Q_tendsto_one,
       ``SudokuTarget.sudoku_asymptotic, ``SudokuTarget.count_ratio,
       ``Sudoku.balance_inversion, ``Sudoku.band_iff_fourier, ``Sudoku.permanent_ratio,
+      ``Sudoku.swap_expansion, ``Sudoku.swap_bound, ``Sudoku.loss_sum, ``Sudoku.loss_bound,
+      ``Sudoku.permanent_damping, ``Sudoku.PhaseDistanceAtLeast.energy,
+      ``Sudoku.PhaseOutliers.distance, ``Sudoku.integrand_decay, ``Sudoku.skeleton_cost,
+      ``Sudoku.distance_tail, ``Sudoku.far_tail,
       ``Sudoku.permanent_ne_zero, ``Sudoku.column_flatness, ``Sudoku.row_flatness,
       ``Sudoku.exchange_column, ``Sudoku.exchange_row, ``Sudoku.normalized_minor] do
     let deps ← collectAxioms name
