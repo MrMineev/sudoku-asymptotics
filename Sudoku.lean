@@ -47,5 +47,6 @@ public import Sudoku.ExposedEnergy
 public import Sudoku.CoverSpan
 public import Sudoku.SparseCost
 public import Sudoku.SpectralTest
+public import Sudoku.PermutationPair
 public import Sudoku.Fourier
 public import Sudoku.Submatrices

@@ -248,6 +248,9 @@ run_cmd do
       ``Sudoku.Compression.channel_dimension, ``Sudoku.Compression.cost_small,
       ``Sudoku.Compression.invariant_average, ``Sudoku.Compression.cyclic_bound,
       ``Sudoku.Compression.orbit_frame, ``Sudoku.Compression.spectral_test,
+      ``Sudoku.Compression.pair_coeff, ``Sudoku.Compression.coeff_bound,
+      ``Sudoku.Compression.diagonal_bound, ``Sudoku.Compression.thin_diagonal,
+      ``Sudoku.Compression.thin_permutation,
       ``Sudoku.balance_inversion, ``Sudoku.band_iff_fourier, ``Sudoku.permanent_ratio,
       ``Sudoku.permanent_ne_zero, ``Sudoku.column_flatness, ``Sudoku.row_flatness,
       ``Sudoku.exchange_column, ``Sudoku.exchange_row, ``Sudoku.normalized_minor] do
