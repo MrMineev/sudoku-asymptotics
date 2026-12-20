@@ -1,8 +1,8 @@
 # Counting labelled Sudoku squares
 
-**Work in progress.** Lean verifies the exact counting identities and a
-conditional reduction, not the proposed asymptotic itself. The underlying
-research draft has not been independently verified.
+**Work in progress.** Lean proves the single-band asymptotic and reduces
+the full count to asymptotic independence of bands and stacks. The latter
+is still open in Lean. The research draft has not been independently verified.
 
 Let $N=m^2$. Write $S(m)$ for the number of $N\times N$ grids with symbols
 $1,\ldots,N$ and no repeats in any row, column or aligned $m\times m$ box.
@@ -312,19 +312,32 @@ powers of the logarithm. [SparseCumulants](Sudoku/SparseCumulants.lean)
 combines their derivatives by the product rule and proves the constant
 and linear coefficients vanish.
 
-## Remaining proof obligations
+[LastThree](Sudoku/LastThree.lean) evaluates degrees two and three together
+as $-m/2+1/2-13/(6m)+o(1/m)$. For degrees four through six,
+[WordMatching](Sudoku/WordMatching.lean) expresses derivatives as counts of
+partial matchings. [CompressedJets](Sudoku/CompressedJets.lean) groups the
+tuples by multiplicity and row and column equalities, leaving 4, 7 and 25
+terms per log power.
 
-[`Sudoku.Mesh.statement_of_sparse`](Sudoku/SparseCumulants.lean) takes two explicit
-hypotheses. Neither is an axiom or a proved theorem.
+Set $x=1/m$. [ScaledCumulant](Sudoku/ScaledCumulant.lean) clears the
+denominators after subtracting $1/4+25x/12$ from the last three coefficients
+combined. The common multiplier is $933120x^{12}D(x)^6$, where $D(0)=1$.
+The kernel verifies that the resulting integer polynomial vanishes modulo
+$B^{14}$ at $B=2^{1024}$ and that each coefficient below degree 14 has
+absolute value less than $B$. [LowCoefficients](Sudoku/LowCoefficients.lean)
+therefore gives divisibility by $X^{14}$, leaving an $O(x^2)$ error after
+division. This completes [`Sudoku.band_estimate`](Sudoku/BandEstimate.lean).
 
-1. **`SparseEstimate`**: $\sum_{j=2}^6 \mathrm{sparseCoeff}(m,j)=-m/2+3/4-1/(12m)+o(1/m)$.
-   This implies `PeakEstimate`, which is
-   [equivalent](Sudoku/PeakReduction.lean) to `BandEstimate`.
-2. **`GraphEstimate`**: for some constant $C$, eventually the sum of absolute
-   diagram weights with $a$ active bands and $b$ active stacks is at most
-   $(C/m)^{a+b}$ for all $2\le a,b\le m$. The spectral energy bound and its
-   application to these weights remain to be proved. Lean already shows
-   that this estimate implies $|Q-1|\le 4(C/m)^4$ for all sufficiently large $m$.
+## Remaining proof obligation
+
+[`Sudoku.statement_iff_Q`](Sudoku/BandEstimate.lean) proves the target is
+equivalent to $Q\to1$ without any hypotheses. One sufficient condition,
+[`GraphEstimate`](Sudoku/GraphSum.lean), is that for some constant $C$,
+eventually the sum of absolute diagram weights with $a$ active bands and
+$b$ active stacks is at most $(C/m)^{a+b}$ for all $2\le a,b\le m$.
+The spectral energy bound and its application to these weights remain
+to be proved. Lean already shows that this estimate implies
+$|Q-1|\le 4(C/m)^4$ for all sufficiently large $m$.
 
 ## Build
 
