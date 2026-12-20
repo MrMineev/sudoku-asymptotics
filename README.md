@@ -62,7 +62,19 @@ one-cell response minus a centre common to all symbols. Averaging the
 [unfinished box orders](Sudoku/RectangleColours.lean) absorbs the cost
 of forbidden letters. Applying [letter cancellation](Sudoku/RectangleLeafGram.lean)
 on both sides of the row Gram matrix supplies an extra inverse power of $m$.
-The multiword sparse-disc bound, higher total degrees and high rows remain open.
+
+For two marks at one symbol, [`Stack.disc_pair`](Sudoku/RectangleDouble.lean)
+proves $O(m^{-3})$ for different requested letters and $O(m^{-2})$ for
+equal ones. At most one letter is forbidden, so for different letters we
+can expand first along the other column and preserve cancellation in the
+column requesting an allowed letter.
+[`Stack.disc_energy_two`](Sudoku/RectanglePairEnergy.lean) bounds the
+squared norm for each mask with at most two marks per symbol. It uses
+[empty rows](Sudoku/RectanglePadding.lean) to apply the square proof's
+two-copy contraction without changing the Gram sum. Each singly marked
+symbol retains a factor $O(1/m)$ beyond the per-mark cost.
+Larger symbol multiplicities, the sum over masks, higher total degrees
+and high rows remain open.
 
 ## Square formula
 
