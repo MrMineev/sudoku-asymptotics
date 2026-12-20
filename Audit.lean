@@ -364,6 +364,11 @@ run_cmd do
       ``Sudoku.Rect.difference_jet, ``Sudoku.Rect.word_exp_eq, ``Sudoku.Rect.ratio_jet,
       ``Sudoku.Rect.weighted_perm, ``Sudoku.Rect.support_shape, ``Sudoku.Rect.repeated_arithmetic,
       ``Sudoku.Rect.polynomial_arithmetic, ``Sudoku.Rect.statement_of_arithmetic,
+      ``Sudoku.Rect.row_count, ``Sudoku.Rect.rowRep_exists, ``Sudoku.Rect.rowRep_unique,
+      ``Sudoku.Rect.unique_pattern, ``Sudoku.Rect.choices_eq, ``Sudoku.Rect.pattern_sizes,
+      ``Sudoku.Rect.modelTerm_eq, ``Sudoku.Rect.modelTerm_map, ``Sudoku.Rect.model_agrees,
+      ``Sudoku.Rect.sum_patterns, ``Sudoku.Rect.arithmetic_compressed,
+      ``Sudoku.Rect.statement_of_compressed,
       ``Sudoku.balance_inversion, ``Sudoku.band_iff_fourier, ``Sudoku.permanent_ratio,
       ``Sudoku.permanent_ne_zero, ``Sudoku.column_flatness, ``Sudoku.row_flatness,
       ``Sudoku.exchange_column, ``Sudoku.exchange_row, ``Sudoku.normalized_minor] do
