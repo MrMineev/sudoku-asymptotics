@@ -68,8 +68,13 @@ def OnSupport (S : Finset (Finset (Cell m))) (f : Finset (Cell m) → ℝ)
   ∀ E ∈ S, f E ≠ 0 → energy v (E.image Prod.fst).card ≤
     (((E.image Prod.fst).card:ℝ)/m * D)^2
 
+def OnStacks (S : Finset (Finset (Cell m))) (f : Finset (Cell m) → ℝ)
+    (w : ℕ → ℝ) (R : ℝ) :=
+  ∀ E ∈ S, f E ≠ 0 → energy w (E.image Prod.snd).card ≤
+    (((E.image Prod.snd).card:ℝ)/m * R)^2
+
 theorem fixed_support (hc : 0 ≤ c) (hr : 0 ≤ R) (hd : 0 ≤ D)
-    (hw : Restricted w m R) (hv : OnSupport S f v D) (hf : OneSided S f w v c)
+    (hw : OnStacks S f w R) (hv : OnSupport S f v D) (hf : OneSided S f w v c)
     {A B : Finset (Fin m)} (hs : ∀ E ∈ S, active E = (A,B)) :
     ∑ E ∈ S, |f E| ≤ (c*R)^A.card * ((B.card:ℝ)/m)^A.card *
       ((A.card:ℝ)/m * D)^B.card := by
@@ -82,7 +87,9 @@ theorem fixed_support (hc : 0 ≤ c) (hr : 0 ≤ R) (hd : 0 ≤ D)
     positivity
   obtain ⟨E,hE,hne⟩ := hn
   have ha := hv E hE hne
+  have hb := hw E hE hne
   rw [(he E hE).1] at ha
+  rw [(he E hE).2] at hb
   have bound {v : ℕ → ℝ} {r : ℝ} {U V : Finset (Fin m)}
       (h : energy v V.card ≤ ((V.card:ℝ)/m * r)^2) {p q : Endpoint m}
       (hi : Function.Injective (fun e ↦ (p e,q e)))
@@ -91,7 +98,7 @@ theorem fixed_support (hc : 0 ≤ c) (hr : 0 ≤ R) (hd : 0 ≤ D)
     rw [← pow_mul,Nat.mul_comm,pow_mul]
     exact (sum_vertex_sq v hi hs).trans (pow_le_pow_left₀
       (sum_nonneg fun _ _ ↦ by positivity) h _)
-  have hl := bound (hw B.card (by simpa using card_le_univ B)) (fun _ _ h ↦ h) he
+  have hl := bound hb (fun _ _ h ↦ h) he
   have ht := bound ha (fun _ _ h ↦ Prod.ext (congrArg Prod.snd h) (congrArg Prod.fst h))
     (fun E h ↦ (he E h).symm)
   calc
@@ -126,7 +133,7 @@ theorem stack_cost (hm : 0 < m) (hd : 0 ≤ D) (a : ℕ) :
     _ = _ := by rw [← exp_nat_mul,← exp_nat_mul]; unfold x; congr 1; field_simp
 
 theorem fixed_bands (hm : 0 < m) (hc : 0 ≤ c) (hr : 0 ≤ R) (hd : 0 ≤ D)
-    (hw : Restricted w m R) (hv : OnSupport S f v D) (hf : OneSided S f w v c)
+    (hw : OnStacks S f w R) (hv : OnSupport S f v D) (hf : OneSided S f w v c)
     (a : ℕ) (hs : ∀ E ∈ S, (E.image Prod.fst).card = a) :
     ∑ E ∈ S, |f E| ≤ (c*R*exp (exp 1 * D))^a := by
   let U := (univ : Finset (Fin m))
@@ -150,35 +157,46 @@ theorem fixed_bands (hm : 0 < m) (hc : 0 ≤ c) (hr : 0 ≤ R) (hd : 0 ≤ D)
     have hg : OneSided (S.filter fun E ↦ active E = (A,B)) f w v c :=
       fun E h ↦ hf E (mem_filter.mp h).1
     simpa only [(mem_powersetCard.mp h).2] using
-      fixed_support hc hr hd hw (fun E h ↦ hv E (mem_filter.mp h).1) hg
+      fixed_support hc hr hd (fun E h ↦ hw E (mem_filter.mp h).1)
+        (fun E h ↦ hv E (mem_filter.mp h).1) hg
         (A := A) (B := B) (fun E h ↦ (mem_filter.mp h).2)
+
+theorem supported_sum (hm : 0 < m) (hc : 0 ≤ c) (hr : 0 ≤ R) (hd : 0 ≤ D)
+    (hw : OnStacks S f w R) (hv : OnSupport S f v D) (hf : OneSided S f w v c)
+    (r : ℕ) (hs : ∀ E ∈ S, r ≤ (E.image Prod.fst).card)
+    (hx : c*R*exp (exp 1 * D) ≤ 1/2) :
+    ∑ E ∈ S, |f E| ≤ 2 * (c*R*exp (exp 1 * D))^r := by
+  let x := c*R*exp (exp 1 * D)
+  have hn : 0 ≤ x := by unfold x; positivity
+  let bands (E : Finset (Cell m)) := (E.image Prod.fst).card
+  have ht (E) (h : E ∈ S) : bands E ∈ Ico r (m+1) :=
+    mem_Ico.mpr ⟨hs E h,Nat.lt_succ_of_le
+      (by simpa [bands] using card_le_univ (E.image Prod.fst))⟩
+  rw [← sum_fiberwise_of_maps_to ht]
+  calc
+    _ ≤ ∑ a ∈ Ico r (m+1), x^a := by
+      apply sum_le_sum
+      intro a _
+      exact fixed_bands hm hc hr hd (fun E h ↦ hw E (mem_filter.mp h).1)
+        (fun E h ↦ hv E (mem_filter.mp h).1)
+        (fun E h ↦ hf E (mem_filter.mp h).1)
+        a (fun E h ↦ (mem_filter.mp h).2)
+    _ ≤ 2 * x^r := by
+      rw [sum_Ico_eq_sum_range]
+      simp_rw [pow_add,← mul_sum]
+      rw [mul_comm 2]
+      apply mul_le_mul_of_nonneg_left _ (pow_nonneg hn _)
+      have h : 0 ≤ ∑ i ∈ range (m+1-r), x^i := sum_nonneg fun _ _ ↦ pow_nonneg hn _
+      change x ≤ 1/2 at hx
+      nlinarith [mul_neg_geom_sum x (m+1-r),pow_nonneg hn (m+1-r)]
 
 theorem asymmetric_sum (hm : 0 < m) (hc : 0 ≤ c) (hr : 0 ≤ R) (hd : 0 ≤ D)
     (hw : Restricted w m R) (hv : OnSupport S f v D) (hf : OneSided S f w v c)
     (hs : ∀ E ∈ S, E.Nonempty) (hx : c*R*exp (exp 1 * D) ≤ 1/2) :
     ∑ E ∈ S, |f E| ≤ 2 * (c*R*exp (exp 1 * D)) := by
-  let x := c*R*exp (exp 1 * D)
-  have hn : 0 ≤ x := by unfold x; positivity
-  let bands (E : Finset (Cell m)) := (E.image Prod.fst).card
-  have ht (E) (h : E ∈ S) : bands E ∈ Ico 1 (m+1) :=
-    mem_Ico.mpr ⟨card_pos.mpr ((hs E h).image _),Nat.lt_succ_of_le
-      (by simpa [bands] using card_le_univ (E.image Prod.fst))⟩
-  rw [← sum_fiberwise_of_maps_to ht]
-  calc
-    _ ≤ ∑ a ∈ Ico 1 (m+1), x^a := by
-      apply sum_le_sum
-      intro a _
-      exact fixed_bands hm hc hr hd hw (fun E h ↦ hv E (mem_filter.mp h).1)
-        (fun E h ↦ hf E (mem_filter.mp h).1)
-        a (fun E h ↦ (mem_filter.mp h).2)
-    _ ≤ 2 * x := by
-      rw [sum_Ico_eq_sum_range,Nat.add_sub_cancel]
-      simp_rw [pow_add,pow_one,← mul_sum]
-      rw [mul_comm 2]
-      apply mul_le_mul_of_nonneg_left _ hn
-      have h : 0 ≤ ∑ i ∈ range m, x^i := sum_nonneg fun _ _ ↦ pow_nonneg hn _
-      change x ≤ 1/2 at hx
-      nlinarith [mul_neg_geom_sum x m,pow_nonneg hn m]
+  simpa only [pow_one] using supported_sum hm hc hr hd
+    (fun E _ _ ↦ hw _ (by simpa using card_le_univ (E.image Prod.snd))) hv hf 1
+    (fun E h ↦ card_pos.mpr ((hs E h).image _)) hx
 
 end
 end

@@ -490,6 +490,10 @@ run_cmd do
       ``Sudoku.Rect.Q_tendsto_one, ``Sudoku.Rect.count_ratio,
       ``Sudoku.Rect.mainTerm_eq, ``Sudoku.Rect.complete_bands,
       ``Sudoku.Rect.rectangle_asymptotic, ``Sudoku.Rect.height_ratio, ``Sudoku.Rect.uniform_ratio,
+      ``Sudoku.Whole.count_eq, ``Sudoku.Whole.line_bound, ``Sudoku.Whole.moment_one,
+      ``Sudoku.Whole.moment_flat, ``Sudoku.Whole.expansion, ``Sudoku.Rect.supported_sum,
+      ``Sudoku.Whole.dependence, ``Sudoku.Whole.exact_probabilities, ``Sudoku.Whole.mainTerm_eq,
+      ``Sudoku.Whole.count_ratio, ``Sudoku.Whole.uniform_ratio,
       ``Sudoku.balance_inversion, ``Sudoku.band_iff_fourier, ``Sudoku.permanent_ratio,
       ``Sudoku.permanent_ne_zero, ``Sudoku.column_flatness, ``Sudoku.row_flatness,
       ``Sudoku.exchange_column, ``Sudoku.exchange_row, ``Sudoku.normalized_minor] do
