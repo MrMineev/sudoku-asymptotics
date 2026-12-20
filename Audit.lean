@@ -236,6 +236,12 @@ run_cmd do
       ``Sudoku.Network.Masking.tensor_domination, ``Sudoku.Network.Masking.W_sectors,
       ``Sudoku.Network.Masking.sector_exposed, ``Sudoku.Network.Masking.empty_bound,
       ``Sudoku.Network.Masking.W_split,
+      ``Sudoku.SymbolAction.spokes_step, ``Sudoku.SymbolAction.large_star,
+      ``Sudoku.SymbolAction.pool_insert, ``Sudoku.SymbolAction.resolution,
+      ``Sudoku.SymbolAction.spokes_form, ``Sudoku.SymbolAction.pool_bound,
+      ``Sudoku.SymbolAction.block_rank, ``Sudoku.SymbolAction.block_cover,
+      ``Sudoku.SymbolAction.fourth_dimension, ``Sudoku.SymbolAction.small_remainder,
+      ``Sudoku.SymbolAction.spectral_cover, ``Sudoku.SymbolAction.cover_span,
       ``Sudoku.balance_inversion, ``Sudoku.band_iff_fourier, ``Sudoku.permanent_ratio,
       ``Sudoku.permanent_ne_zero, ``Sudoku.column_flatness, ``Sudoku.row_flatness,
       ``Sudoku.exchange_column, ``Sudoku.exchange_row, ``Sudoku.normalized_minor] do
