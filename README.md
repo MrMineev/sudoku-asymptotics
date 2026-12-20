@@ -447,8 +447,18 @@ lower bound on individual row sums. For $D=m^{-1}\sum|z_{ij}-1|^2$,
 [LetterSquares](Sudoku/LetterSquares.lean) gives a common majorant
 whose squared sum over letters is $O_\delta(a+D)$. Allowing a fixed
 set of representative letters to cost one instead adds at most the
-size of that set. Summing the repeated-letter patterns and controlling
-the row maps are still needed.
+size of that set.
+
+[LetterContraction](Sudoku/LetterContraction.lean) sums all multiplicity
+patterns by peeling one request or a pair of equal requests. A pair
+costs the product of the two row norms by Cauchy–Schwarz, and its
+letter is assigned weight one for the rest of the induction. For
+singleton weights $f$ the total cost beyond the row norms is at most
+$(2\sqrt{a+\sum_y f(y)^2})^a$ per symbol.
+[LetterTensor](Sudoku/LetterTensor.lean) iterates this bound through
+arbitrary families of symbols. [LetterReplicas](Sudoku/LetterReplicas.lean)
+applies it to two copies sharing row matrices, charging only the
+Hilbert–Schmidt norm of each matrix. The row norms still need bounds.
 
 ## Build
 

@@ -180,6 +180,9 @@ run_cmd do
       ``Sudoku.Network.variation_squares, ``Sudoku.Network.weight_squares,
       ``Sudoku.Network.free_squares, ``Sudoku.Network.relative_letter_product,
       ``Sudoku.Network.relative_letter_frequency,
+      ``Sudoku.Network.solo_pair, ``Sudoku.Network.solo_split,
+      ``Sudoku.Network.Letters.pair_bill, ``Sudoku.Network.Letters.contraction,
+      ``Sudoku.Network.Letters.tensor, ``Sudoku.Network.Letters.two_copies,
       ``Sudoku.balance_inversion, ``Sudoku.band_iff_fourier, ``Sudoku.permanent_ratio,
       ``Sudoku.permanent_ne_zero, ``Sudoku.column_flatness, ``Sudoku.row_flatness,
       ``Sudoku.exchange_column, ``Sudoku.exchange_row, ``Sudoku.normalized_minor] do
