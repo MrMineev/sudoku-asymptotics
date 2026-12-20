@@ -13,7 +13,7 @@ open scoped Classical
 noncomputable section
 variable {I J : Type} {m n d : ℕ}
 
-private def liftFibers (b : I → J) (t : Fin n → J) :
+def liftFibers (b : I → J) (t : Fin n → J) :
     {p // liftsTo b t p} ≃ ((j : J) → {i // t i = j} ↪ {x // b x = j}) where
   toFun p j :=
     { toFun := fun i ↦ ⟨p.val i.val,(congrFun p.property.2 i.val).trans i.property⟩
